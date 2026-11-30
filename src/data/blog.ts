@@ -6,6 +6,7 @@ import { coutRessaisieExtranets } from './articles/cout-ressaisie-extranets-cabi
 import { iaDevoirDeConseilCourtier } from './articles/ia-devoir-de-conseil-courtier'
 import { cgpDormantsPromoteur } from './articles/cgp-dormants-promoteur'
 import { suiviVentesCommercialisateur } from './articles/suivi-ventes-commercialisateur-immobilier'
+import { trouverCgpPromoteur } from './articles/trouver-cgp-promoteur'
 
 /**
  * Blocs d’un article. Le texte reste dans les données, les composants ne font que le mettre en forme.
@@ -51,7 +52,7 @@ export type Article = {
 }
 
 /** Du plus récent au plus ancien. */
-export const articles: Article[] = [cgpDormantsPromoteur, suiviVentesCommercialisateur, iaDevoirDeConseilCourtier, iaPromoteurParOuCommencer, coutRessaisieExtranets, agentIaPme, coutProcessusManuel]
+export const articles: Article[] = [trouverCgpPromoteur, cgpDormantsPromoteur, suiviVentesCommercialisateur, iaDevoirDeConseilCourtier, iaPromoteurParOuCommencer, coutRessaisieExtranets, agentIaPme, coutProcessusManuel]
 
 /** Titre complet d’un article, en une ligne (liste du blog, fil d’Ariane, balisage). */
 export function fullTitle(article: Article) {
