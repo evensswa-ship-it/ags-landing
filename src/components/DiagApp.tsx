@@ -121,6 +121,7 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
   const [answers, setAnswers] = useState<DiagAnswers>({})
   const [quizIndex, setQuizIndex] = useState(0)
   const [synthese, setSynthese] = useState('')
+  const [syntheseSig, setSyntheseSig] = useState('')
   const [profile, setProfile] = useState<DiagProfile | null>(null)
   const [pistes, setPistes] = useState<DiagPiste[]>([])
   const [apiNotice, setApiNotice] = useState(false)
@@ -162,8 +163,11 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ answers }),
       })
-      const data = (await response.json()) as { ok?: boolean; synthese?: string }
-      if (response.ok && data.ok && data.synthese) setSynthese(data.synthese)
+      const data = (await response.json()) as { ok?: boolean; synthese?: string; sig?: string }
+      if (response.ok && data.ok && data.synthese) {
+        setSynthese(data.synthese)
+        setSyntheseSig(data.sig ?? '')
+      }
       else {
         setApiNotice(true)
         setSynthese(fallbackSynthese(p, selected))
@@ -183,6 +187,7 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
     setProfile(null)
     setPistes([])
     setSynthese('')
+    setSyntheseSig('')
     setStep('quiz')
     window.scrollTo({ top: 0 })
   }
@@ -191,26 +196,25 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
     event.preventDefault()
     if (!profile) return
     setLeadStatus('sending')
-    const data: Record<string, string> = { _subject: diag.lead.subject }
-    new FormData(event.currentTarget).forEach((value, key) => {
-      data[key] = String(value)
-    })
-    setCompany((data.company ?? '').trim())
-    Object.assign(data, {
-      score_global: `${profile.global}/100 (${profile.level.label})`,
-      scores_par_axe: profile.axes.map((a) => `${a.long} : ${a.score}/100`).join(' · '),
-      objectif: diag.questions.find((q) => q.id === 'objectif')?.options[profile.objectif]?.label ?? '',
-      collaborateur_ia_possible: profile.agentReady ? 'oui' : 'non',
-      actions: pistes.map((p) => p.title).join(' · '),
-      synthese,
-      source: networkSlug || 'direct',
-      format: 'diag',
-    })
+    const form = new FormData(event.currentTarget)
+    const field = (key: string) => String(form.get(key) ?? '').trim()
+    setCompany(field('company'))
     try {
-      const response = await fetch(diag.lead.endpoint, {
+      // Le serveur recalcule le rapport, fabrique le PDF et l'envoie par email.
+      const response = await fetch('/api/diag/lead', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: field('firstName'),
+          email: field('email'),
+          company: field('company'),
+          website: field('website'),
+          rgpd: form.get('rgpd') === 'on',
+          answers,
+          synthese,
+          sig: syntheseSig,
+          src: networkSlug ?? '',
+        }),
       })
       setLeadStatus(response.ok ? 'success' : 'error')
       if (response.ok) track({ name: 'generate_lead', params: { form: 'diag' } })
@@ -459,13 +463,6 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
                     {diag.lead.success}
                   </p>
                   <div className="flex flex-wrap items-center gap-4" data-noprint="">
-                    <button
-                      type="button"
-                      onClick={() => window.print()}
-                      className="inline-flex min-h-12 items-center justify-center rounded-pill border border-mist/40 px-6 text-[1rem] font-medium text-ink transition-colors duration-200 hover:border-ink"
-                    >
-                      {diag.plan.print}
-                    </button>
                     <Button href={diag.plan.casUsage.href} variant="link">
                       {diag.plan.casUsage.label}
                     </Button>
@@ -485,6 +482,8 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
                       <input className={fieldClass} type="email" name="email" autoComplete="email" required />
                     </label>
                   </div>
+                  {/* Pot de miel : invisible pour un visiteur, rempli par les robots. */}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <label className={labelClass}>
                     {diag.lead.fields.company}
                     <input className={fieldClass} name="company" autoComplete="organization" />

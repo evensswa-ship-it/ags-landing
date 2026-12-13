@@ -440,7 +440,6 @@ export const diag = {
       title: 'Faire le bilan',
       text: 'Refaites ce diagnostic : vos axes ont-ils bougé ? Notez ce qui a marché, ce qui bloque, et la prochaine étape.',
     },
-    print: 'Enregistrer en PDF',
     casUsage: cta.useCases,
   },
 
@@ -452,12 +451,19 @@ export const diag = {
     footer: 'AGS & Co · Rouen · Paris · agsandco.fr',
     book: 'Réserver le diagnostic initial de 45 minutes :',
     bookHref: cta.primary.href,
+    /** Rapport PDF généré côté serveur et envoyé par email (src/lib/diag-pdf.tsx). */
+    fileName: 'Diag-IA-AGS-and-Co.pdf',
+    documentTitle: 'Diag IA · Rapport de maturité IA · AGS & Co',
+    networkMention: 'Proposé par AGS & Co, membre du réseau',
+    planIntro: 'Une action par semaine, dans cet ordre. La quatrième semaine, vous mesurez le chemin parcouru.',
+    cta: 'Réserver un diagnostic',
+    page: 'Page',
   },
 
   /** Tout le rapport est visible ; l'email débloque le plan sur 30 jours et le PDF. */
   lead: {
     title: 'Votre plan sur 30 jours',
-    text: 'Vos trois actions organisées semaine par semaine, et la version PDF de ce rapport. On vous envoie aussi le rapport PDF sous 24 h.',
+    text: 'Vos trois actions organisées semaine par semaine, et ce rapport complet en PDF, envoyé tout de suite dans votre boîte.',
     fields: {
       firstName: 'Prénom',
       email: 'Email professionnel',
@@ -466,10 +472,8 @@ export const diag = {
     rgpd: contact.form.rgpd,
     submit: 'Recevoir mon plan',
     sending: 'Envoi en cours…',
-    success: 'Merci. Le rapport PDF vous sera envoyé sous 24 h.',
+    success: 'C’est parti : votre rapport PDF arrive dans votre boîte d’ici quelques minutes. Pensez à vérifier les indésirables.',
     error: contact.form.error,
-    endpoint: contact.form.endpoint,
-    subject: 'Diag IA — rapport de maturité',
   },
 
   footer: {

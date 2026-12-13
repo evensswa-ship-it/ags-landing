@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  // Polices et logos du rapport PDF du Diag IA, lus sur disque par la fonction.
+  outputFileTracingIncludes: {
+    '/api/diag/lead': ['./src/assets/pdf/**/*'],
+  },
   async redirects() {
     return [
       // Sources exactes : `/offres` reste une vraie page, seules ses anciennes sous-pages redirigent.

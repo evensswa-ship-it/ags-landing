@@ -1,4 +1,5 @@
 import { diag } from '@/data/diag'
+import { signSynthese } from '@/lib/diag-sign'
 import { computeProfile, fallbackSynthese, isValidAnswers, selectPistes, type DiagAnswers } from '@/lib/diag'
 
 /**
@@ -121,9 +122,6 @@ export async function POST(request: Request) {
       )
     : null
 
-  return Response.json({
-    ok: true,
-    synthese: mistral ?? fallbackSynthese(profile, pistes),
-    source: mistral ? 'mistral' : 'local',
-  })
+  const synthese = mistral ?? fallbackSynthese(profile, pistes)
+  return Response.json({ ok: true, synthese, sig: signSynthese(synthese), source: mistral ? 'mistral' : 'local' })
 }
