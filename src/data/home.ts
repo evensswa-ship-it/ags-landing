@@ -68,6 +68,13 @@ export const ecosystem = {
       plate: true,
     },
     {
+      name: 'Rouen Business & Audace',
+      href: 'https://rba.business/',
+      linkLabel: 'Rouen Business & Audace, site officiel (nouvel onglet)',
+      logo: { src: '/ecosysteme/rba-rouen-business-audace.webp', width: 265, height: 138, display: 60 },
+      plate: true,
+    },
+    {
       name: 'Rouen Normandie Rugby',
       href: 'https://rouennormandierugby.fr/',
       linkLabel: 'Rouen Normandie Rugby, site officiel (nouvel onglet)',
