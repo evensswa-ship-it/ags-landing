@@ -1,139 +1,122 @@
-import { casUsage } from '@/data/cas-usage'
-import { diag, diagOpportunities } from '@/data/diag'
+import { diag, type DiagAxisId, type DiagPiste } from '@/data/diag'
 
 /**
- * Modèle de scoring du Diag IA. Cinq fonctions notées 0–100 d'après la question
- * qui les concerne ; la question « données » ne compte pas dans la maturité,
- * elle qualifie le socle. Les opportunités reprennent les cas d'usage du site
- * (source unique du wording) pour les deux fonctions les moins mûres.
+ * Modèle du Diag IA. Cinq axes notés 0–100 (moyenne de deux questions), un score global,
+ * un niveau, puis trois pistes à lancer seul. La question d'objectif ne compte pas :
+ * elle départage les axes à égalité. Règle de fond : la piste « collaborateur IA »
+ * n'apparaît que si les données et les processus tiennent (agentReady).
  */
 
-export type DiagFunctionId = 'commercial' | 'service-client' | 'admin-finance' | 'operations' | 'direction'
+export type DiagAnswers = Record<string, number>
 
-export type DiagAnswers = {
-  functions: Record<DiagFunctionId, number>
-  donnees: number
-}
-
-export type DiagFunctionScore = { id: DiagFunctionId; name: string; score: number }
+export type DiagAxisScore = { id: DiagAxisId; name: string; long: string; score: number; reading: string }
 
 export type DiagProfile = {
-  functions: DiagFunctionScore[]
+  axes: DiagAxisScore[]
   global: number
   level: { label: string; text: string }
-  readiness: number
-  weakest: [DiagFunctionId, DiagFunctionId]
+  objectif: number
+  /** Axes du plus faible au plus fort, égalités départagées par l'objectif. */
+  order: DiagAxisId[]
+  agentReady: boolean
 }
 
-const FUNCTION_IDS: DiagFunctionId[] = ['commercial', 'service-client', 'admin-finance', 'operations', 'direction']
+export const AXIS_IDS: DiagAxisId[] = ['vision', 'usages', 'competences', 'donnees', 'processus']
 
 const POINTS_MAX = 3
 
-export function clampPoints(value: unknown): number {
+/** Ordre de priorité à score égal, selon ce que le dirigeant attend d'abord de l'IA. */
+const PRIORITY_BY_OBJECTIF: Record<number, DiagAxisId[]> = {
+  0: ['competences', 'vision', 'usages', 'donnees', 'processus'],
+  1: ['usages', 'competences', 'donnees', 'vision', 'processus'],
+  2: ['processus', 'donnees', 'competences', 'usages', 'vision'],
+  3: ['vision', 'donnees', 'processus', 'usages', 'competences'],
+}
+
+function points(value: unknown): number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= POINTS_MAX ? value : 0
 }
 
 export function isValidAnswers(value: unknown): value is DiagAnswers {
   if (typeof value !== 'object' || value === null) return false
   const v = value as Record<string, unknown>
-  if (typeof v.functions !== 'object' || v.functions === null) return false
-  const f = v.functions as Record<string, unknown>
-  return FUNCTION_IDS.every((id) => typeof f[id] === 'number') && typeof v.donnees === 'number'
+  return diag.questions.every((q) => {
+    const answer = v[q.id]
+    return typeof answer === 'number' && Number.isInteger(answer) && answer >= 0 && answer <= POINTS_MAX
+  })
+}
+
+function readingFor(axis: DiagAxisId, score: number): string {
+  const [low, mid, high] = diag.axes[axis].reading
+  return score < 34 ? low : score < 67 ? mid : high
 }
 
 export function computeProfile(answers: DiagAnswers): DiagProfile {
-  const functions: DiagFunctionScore[] = FUNCTION_IDS.map((id) => {
-    const question = diag.questions.find((q) => q.id === id)
-    return {
-      id,
-      name: question?.fn ?? id,
-      score: Math.round((clampPoints(answers.functions[id]) / POINTS_MAX) * 100),
-    }
+  const axes: DiagAxisScore[] = AXIS_IDS.map((id) => {
+    const questions = diag.questions.filter((q) => q.axis === id)
+    const total = questions.reduce((sum, q) => sum + points(answers[q.id]), 0)
+    const score = Math.round((total / (questions.length * POINTS_MAX)) * 100)
+    return { id, name: diag.axes[id].name, long: diag.axes[id].long, score, reading: readingFor(id, score) }
   })
 
-  const global = Math.round(functions.reduce((sum, f) => sum + f.score, 0) / functions.length)
-  const readiness = clampPoints(answers.donnees)
-  const level = diag.score.levels.find((l) => global <= l.max) ?? diag.score.levels[diag.score.levels.length - 1]
+  const global = Math.round(axes.reduce((sum, a) => sum + a.score, 0) / axes.length)
+  const level = diag.levels.find((l) => global <= l.max) ?? diag.levels[diag.levels.length - 1]
+  const objectif = points(answers.objectif)
+  const priority = PRIORITY_BY_OBJECTIF[objectif]
+  const scoreOf = (id: DiagAxisId) => axes.find((a) => a.id === id)?.score ?? 0
 
-  const weakest = [...functions]
-    .sort((a, b) => a.score - b.score || FUNCTION_IDS.indexOf(a.id) - FUNCTION_IDS.indexOf(b.id))
-    .slice(0, 2)
-    .map((f) => f.id) as [DiagFunctionId, DiagFunctionId]
+  const order = [...AXIS_IDS].sort((a, b) => scoreOf(a) - scoreOf(b) || priority.indexOf(a) - priority.indexOf(b))
+  const agentReady = scoreOf('donnees') >= 67 && scoreOf('processus') >= 50
 
-  return { functions, global, level, readiness, weakest }
+  return { axes, global, level: { label: level.label, text: level.text }, objectif, order, agentReady }
 }
 
-export type DiagOpportunity = {
-  fn: string
-  title: string
-  agent: string
-  human: string
-  metric: string
-  functionId: DiagFunctionId
-}
-
-/** Deux cas d'usage pour la fonction la moins mûre, un pour la deuxième. */
-export function selectOpportunities(profile: DiagProfile): DiagOpportunity[] {
-  const picks: { functionId: DiagFunctionId; caseIndex: number }[] = [
-    { functionId: profile.weakest[0], caseIndex: diagOpportunities[profile.weakest[0]][0] },
-    { functionId: profile.weakest[0], caseIndex: diagOpportunities[profile.weakest[0]][1] },
-    { functionId: profile.weakest[1], caseIndex: diagOpportunities[profile.weakest[1]][0] },
-  ]
-
-  return picks.flatMap(({ functionId, caseIndex }) => {
-    const group = casUsage.groups.find((g) => g.name === (diag.questions.find((q) => q.id === functionId)?.fn ?? ''))
-    const useCase = group?.cases[caseIndex]
-    if (!useCase) return []
-    return [
-      {
-        fn: group?.name ?? '',
-        title: useCase.title,
-        agent: useCase.agent,
-        human: useCase.human,
-        metric: useCase.metric,
-        functionId,
-      },
-    ]
-  })
+function pisteFor(axis: DiagAxisId, score: number): DiagPiste | undefined {
+  const forAxis = diag.pistes.filter((p) => p.axis === axis)
+  return score < 50 ? forAxis[0] : forAxis[1]
 }
 
 /**
- * Gain estimé à partir du creusage : minutes hebdomadaires × 4,33 semaines,
- * 40 % récupérables — mêmes hypothèses prudentes que le calculateur.
+ * Trois pistes : les axes les plus faibles d'abord. Données faibles → une piste données
+ * est toujours présente. Données et processus prêts → la troisième piste devient
+ * « premier travail confié à un collaborateur IA ».
  */
-export function estimateGain(
-  followupId: DiagFunctionId,
-  volume: number,
-  minutes: number | null,
-): { hoursMonth: number; recoverableMonth: number } {
-  const config = diag.followups[followupId]
-  const minutesPerItem = config.minutes === null ? 1 : minutes || 0
-  if (!Number.isFinite(volume) || volume <= 0 || minutesPerItem <= 0) {
-    return { hoursMonth: 0, recoverableMonth: 0 }
+export function selectPistes(profile: DiagProfile): DiagPiste[] {
+  const scoreOf = (id: DiagAxisId) => profile.axes.find((a) => a.id === id)?.score ?? 0
+  let axes = profile.order.slice(0, 3)
+
+  if (scoreOf('donnees') < 50 && !axes.includes('donnees')) axes = [...axes.slice(0, 2), 'donnees']
+
+  const pistes = axes.flatMap((id) => {
+    const piste = pisteFor(id, scoreOf(id))
+    return piste ? [piste] : []
+  })
+
+  if (profile.agentReady) {
+    const agent = diag.pistes.find((p) => p.axis === 'agent')
+    if (agent) return [...pistes.slice(0, 2), agent]
   }
-  const hoursMonth = (volume * config.weeklyFactor * minutesPerItem) / 60
-  return { hoursMonth, recoverableMonth: hoursMonth * 0.4 }
+  return pistes
 }
 
 /** Synthèse de repli, quand l'IA n'est pas disponible. Même contrat que la route API. */
-export function fallbackSynthese(
-  profile: DiagProfile,
-  opportunities: DiagOpportunity[],
-  freeText: string,
-): string {
-  const [first, second] = profile.functions
-    .filter((f) => f.id === profile.weakest[0] || f.id === profile.weakest[1])
-  const opener = freeText.trim()
-    ? `Vous pointez « ${freeText.trim()} » : cela rejoint ce que montrent vos réponses.`
-    : `Vos réponses placent ${first.name} (${first.score}/100) et ${second.name} (${second.score}/100) en tête de vos marges de progression.`
+export function fallbackSynthese(profile: DiagProfile, pistes: DiagPiste[]): string {
+  const weakest = profile.axes.find((a) => a.id === profile.order[0])
+  const strongest = profile.axes.find((a) => a.id === profile.order[profile.order.length - 1])
+  const donnees = profile.axes.find((a) => a.id === 'donnees')
 
   return [
-    `${opener}`,
-    `Score global : ${profile.global}/100, niveau « ${profile.level.label} ». ${profile.level.text}`,
-    `Vos plus grosses marges sont sur ${first.name.toLowerCase()} : ${opportunities[0]?.title.toLowerCase()} est le premier chantier concret, avec une personne qui valide chaque décision.`,
-    profile.readiness <= 1
-      ? 'Avant tout outil, regroupez vos données clients et vos documents : c’est ce socle qui décidera de ce qu’un collaborateur IA pourra prendre en charge.'
-      : 'Votre socle de données tient : un premier collaborateur IA peut s’intégrer dans vos outils actuels, sans changement de matière.',
-    'Le rapport détaille les trois premières opportunités et un plan de 30 jours pour vérifier le gain sur un vrai processus.',
-  ].join(' ')
+    `Votre entreprise se situe au niveau « ${profile.level.label} » (${profile.global}/100). ${profile.level.text}`,
+    strongest && weakest && strongest.score > weakest.score
+      ? `Votre point d’appui : ${strongest.long.toLowerCase()}. Votre marge de progression : ${weakest.long.toLowerCase()}.`
+      : '',
+    donnees && donnees.score < 50
+      ? 'Avant tout collaborateur IA, vos données doivent tenir : c’est le chantier qui rendra les suivants utiles.'
+      : '',
+    pistes[0]
+      ? `Commencez par « ${pistes[0].title.charAt(0).toLowerCase()}${pistes[0].title.slice(1)} » (temps à prévoir : ${pistes[0].effort.toLowerCase()}).`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
 }

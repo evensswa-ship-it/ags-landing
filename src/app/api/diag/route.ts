@@ -1,4 +1,5 @@
-import { computeProfile, fallbackSynthese, isValidAnswers, selectOpportunities, type DiagAnswers } from '@/lib/diag'
+import { diag } from '@/data/diag'
+import { computeProfile, fallbackSynthese, isValidAnswers, selectPistes, type DiagAnswers } from '@/lib/diag'
 
 /**
  * Synthèse personnalisée du Diag IA. Appelle Mistral quand MISTRAL_API_KEY est
@@ -9,25 +10,22 @@ import { computeProfile, fallbackSynthese, isValidAnswers, selectOpportunities, 
 /** Vercel : le raisonnement Mistral peut prendre plus de 30 s. */
 export const maxDuration = 60
 
-const SYSTEM_PROMPT = `Tu rédiges la synthèse d'un diagnostic de maturité IA pour une PME française, au nom du cabinet AGS & Co (Rouen · Paris).
+const SYSTEM_PROMPT = `Tu rédiges la lecture d'un diagnostic général de maturité IA pour le dirigeant d'une PME française, au nom du cabinet AGS & Co (Rouen · Paris). Ce diagnostic sert l'acculturation du dirigeant : il doit comprendre où en est son entreprise et ce qu'il peut faire seul, maintenant.
 
-Règles de style, non négociables :
-- Ton premium, sobre, direct, business, concret. Vouvoiement. Rédige en français.
-- Une synthèse de 3 à 5 phrases courtes. Chaque phrase dit au dirigeant ce qu'il y gagne ou ce qu'il faut faire.
-- Interdits : promesses irréalistes, "révolutionner", "puissance de l'IA", "100% automatisé", "magique", le mot "problème", tout chiffre non fourni dans les données, tout exemple de client inventé.
-- Un collaborateur IA est un expert métier augmenté qui vérifie, prépare, relance, met à jour, et passe la main à une personne pour les décisions. Jamais un chatbot, jamais un "assistant".
-- Ne promets jamais de conformité ni de sécurité ; ne parle pas de financement.
-- Si une phrase libre du dirigeant est fournie, rebondis dessus en première phrase.
-- Lis les données avec exactitude : les scores vont de 0 (rien en place) à 100 (fonction mûre) ; socle_donnees va de 0 (données dispersées) à 3 (données centralisées et à jour). Ne conseille pas de structurer les données si socle_donnees vaut 2 ou 3.
-- Les priorités sont déjà calculées et affichées à côté de ta synthèse : le premier chantier est opportunites[0], dans fonctions_prioritaires[0], puis fonctions_prioritaires[1]. Ne recommande jamais une autre fonction comme priorité ; une fonction au score élevé est un acquis, pas un chantier.
-- Pas de délai ni de résultat promis (« dès demain », « immédiatement », « en quelques jours »).
-- Termine sur l'action la plus utile pour ce dirigeant, pas sur une formule commerciale (pas de « AGS & Co vous accompagne »).
+Règles, non négociables :
+- Ton premium, sobre, direct, concret. Vouvoiement. Rédige en français.
+- Exactement 4 phrases courtes, dans cet ordre :
+  1. Où en est l'entreprise (niveau), en lien avec objectif_du_dirigeant.
+  2. Son point d'appui : point_appui uniquement. S'il vaut null, dis qu'aucun axe n'est encore un appui et que c'est le moment de poser les bases dans le bon ordre. Ne présente jamais un autre axe comme un atout.
+  3. Ce qui freine : axe_a_renforcer, et pourquoi c'est lui d'abord.
+  4. Par quoi commencer : premiere_action, reprise telle quelle entre guillemets.
+- Les scores vont de 0 (rien en place) à 100 (axe mûr). Ne cite aucun score chiffré, sauf éventuellement le score global.
+- Les actions sont déjà calculées et affichées sous ta lecture. Ne recommande aucune autre action, aucun outil, aucun prestataire.
+- Si collaborateur_ia_possible vaut false, ne propose ni agent, ni collaborateur IA, ni automatisation : dis que le socle (données, processus, compétences) passe d'abord.
+- Si collaborateur_ia_possible vaut true, tu peux dire qu'un premier collaborateur IA devient envisageable : un expert métier augmenté qui prépare, vérifie, relance, et passe la main à une personne pour les décisions. Jamais un chatbot ni un "assistant".
+- Interdits : le mot "problème", promesses irréalistes, délais promis, "révolutionner", "puissance de l'IA", "magique", tout chiffre absent des données, tout exemple de client inventé, toute promesse de conformité ou de sécurité, le financement, toute formule commerciale finale.
 
 Réponds uniquement en JSON : {"synthese": "..."}`
-
-function text(value: unknown, max: number): string {
-  return typeof value === 'string' ? value.trim().slice(0, max) : ''
-}
 
 async function mistralSynthese(payload: Record<string, unknown>, key: string): Promise<string | null> {
   try {
@@ -100,21 +98,24 @@ export async function POST(request: Request) {
 
   const answers = body.answers as DiagAnswers
   const profile = computeProfile(answers)
-  const opportunities = selectOpportunities(profile)
-  const freeText = text(body.freeText, 400)
+  const pistes = selectPistes(profile)
+  const strongest = profile.axes.find((a) => a.id === profile.order[profile.order.length - 1])
+  const weakest = profile.axes.find((a) => a.id === profile.order[0])
+  const objectif = diag.questions.find((q) => q.id === 'objectif')?.options[profile.objectif]?.label
 
   const key = process.env.MISTRAL_API_KEY
   const mistral = key
     ? await mistralSynthese(
         {
-          reponses: answers,
+          objectif_du_dirigeant: objectif,
+          point_appui: strongest && strongest.score >= 50 ? strongest.long : null,
+          axe_a_renforcer: weakest?.long,
+          premiere_action: pistes[0]?.title,
           score_global: profile.global,
           niveau: profile.level.label,
-          scores_par_fonction: profile.functions.map((f) => ({ fonction: f.name, score: f.score })),
-          socle_donnees: profile.readiness,
-          fonctions_prioritaires: profile.weakest.map((id) => profile.functions.find((f) => f.id === id)?.name ?? id),
-          opportunites: opportunities.map((o) => o.title),
-          phrase_libre: freeText || undefined,
+          scores_par_axe: profile.axes.map((a) => ({ axe: a.long, score: a.score })),
+          collaborateur_ia_possible: profile.agentReady,
+          actions: pistes.map((p) => p.title),
         },
         key,
       )
@@ -122,7 +123,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
-    synthese: mistral ?? fallbackSynthese(profile, opportunities, freeText),
+    synthese: mistral ?? fallbackSynthese(profile, pistes),
     source: mistral ? 'mistral' : 'local',
   })
 }

@@ -1,21 +1,44 @@
 import { cta } from './site'
 import { contact } from './contact'
-import { casUsage } from './cas-usage'
 
 /**
- * Diag IA — porte d'entrée diagnostique du site, conçue pour être diffusée par les
- * réseaux dont AGS est membre (lien direct, iframe ou widget intégré).
- * Le parcours : quiz court (6 questions) → score de maturité par fonction →
- * deux questions de creusage sur les points faibles → rapport (2-3 pages imprimables)
- * débloqué contre un email.
+ * Diag IA — diagnostic général de maturité IA, pensé pour les dirigeants (acculturation,
+ * formation, accompagnement). Inspiré des autodiagnostics publics (Bpifrance, France Num) :
+ * cinq axes, un radar, un niveau, et trois pistes que le dirigeant peut lancer seul.
+ * Tout le rapport est visible sans email ; l'email débloque le plan sur 30 jours et le PDF.
+ * Règle de fond : aucune piste « collaborateur IA » tant que les données et les processus
+ * ne sont pas assez solides (voir `agentReady` dans src/lib/diag.ts).
  */
+
+export type DiagAxisId = 'vision' | 'usages' | 'competences' | 'donnees' | 'processus'
+
+export type DiagOption = { label: string; points: number }
+
+export type DiagQuestion = {
+  id: string
+  /** Axe noté ; absent pour la question d'objectif, qui oriente sans compter. */
+  axis?: DiagAxisId
+  label: string
+  note?: string
+  options: DiagOption[]
+}
+
+export type DiagPiste = {
+  id: string
+  axis: DiagAxisId | 'agent'
+  title: string
+  why: string
+  steps: string[]
+  effort: string
+}
+
 export const diag = {
   path: '/diag',
   breadcrumb: 'Diag IA',
   meta: {
     title: 'Diag IA gratuit : où placer un agent IA · Rouen · Paris',
     description:
-      '3 minutes pour situer la maturité IA de votre PME, fonction par fonction, et repérer où un agent IA vous ferait gagner du temps. Gratuit, sans engagement.',
+      '3 minutes pour situer la maturité IA de votre PME sur cinq axes et repartir avec trois premières actions à lancer vous-même. Gratuit, sans engagement.',
   },
 
   /** Réseaux diffusant le diag : co-branding sur l'écran d'accueil. */
@@ -33,9 +56,10 @@ export const diag = {
   } as Record<string, { name: string; logo: { src: string; width: number; height: number; display: number }; plate: boolean } | undefined>,
 
   intro: {
-    title: { lead: 'Où l’IA vous ferait', rest: 'vraiment gagner du temps ?' },
-    text: 'La plupart des PME utilisent déjà l’IA, ici et là. Ce diagnostic ne mesure pas vos outils : il repère, dans vos cinq fonctions, les processus qu’un collaborateur IA rendrait plus rapides dès maintenant — et ceux qu’il faut d’abord poser.',
-    note: 'Gratuit · 3 minutes · sans engagement · 6 questions puis 2 questions ciblées',
+    title: { lead: 'Où en est votre entreprise', rest: 'avec l’IA ?' },
+    text: 'Onze questions pour situer votre entreprise sur cinq axes : vision, usages, compétences, données et processus. Vous repartez tout de suite avec votre niveau, votre radar et trois premières actions à lancer vous-même, sans outil ni prestataire.',
+    note: 'Gratuit · 3 minutes · résultats immédiats, sans email',
+    axesTitle: 'Les cinq axes',
     networkMention: 'Proposé par AGS & Co, membre du réseau',
     start: 'Commencer le diagnostic',
     homeLabel: 'agsandco.fr, retour à l’accueil',
@@ -46,200 +70,376 @@ export const diag = {
     of: 'sur',
     prev: 'Retour',
     next: 'Continuer',
-    finish: 'Voir mon score',
+    finish: 'Voir mes résultats',
+    building: 'Préparation de vos résultats…',
     progressLabel: 'Progression du diagnostic',
   },
 
-  /** Une question par fonction : où en êtes-vous, en langage de dirigeant. */
+  /** Les cinq axes : nom court et lecture par niveau (bas < 34, moyen < 67, haut). */
+  axes: {
+    vision: {
+      name: 'Vision',
+      long: 'Vision et priorités',
+      reading: [
+        'L’IA n’a pas encore de place dans vos priorités : c’est normal, et c’est par là qu’on commence.',
+        'Le sujet vous intéresse ; il lui manque un objectif clair pour devenir un chantier.',
+        'Vous savez ce que vous attendez de l’IA : c’est le meilleur point de départ.',
+      ],
+    },
+    usages: {
+      name: 'Usages',
+      long: 'Usages et règles',
+      reading: [
+        'Peu d’usages, ou des usages invisibles : vous ne savez pas encore ce qui se fait.',
+        'L’IA est utilisée, chacun à sa façon. Sans règles communes, les risques restent ouverts.',
+        'Des usages partagés et encadrés : votre équipe peut aller plus loin en confiance.',
+      ],
+    },
+    competences: {
+      name: 'Compétences',
+      long: 'Compétences et culture',
+      reading: [
+        'L’IA reste floue pour vous et vos équipes : la compréhension est le premier gain.',
+        'Des bases existent, souvent apprises seul. Une sensibilisation commune ferait la différence.',
+        'Vous et vos équipes savez ce que l’IA fait bien, et ce qu’elle fait mal.',
+      ],
+    },
+    donnees: {
+      name: 'Données',
+      long: 'Données',
+      reading: [
+        'Vos informations sont éparpillées ou peu fiables. Aucune IA ne fera mieux que les données qu’on lui donne : c’est le chantier prioritaire.',
+        'Vos données tiennent en partie. Les fiabiliser est la condition pour qu’un collaborateur IA rapporte du temps.',
+        'Vos données sont centralisées et fiables : le socle est prêt.',
+      ],
+    },
+    processus: {
+      name: 'Processus',
+      long: 'Processus et organisation',
+      reading: [
+        'Vos façons de faire sont surtout dans les têtes. Les écrire est la première étape, avec ou sans IA.',
+        'Une partie de vos processus est décrite. Mesurer les tâches répétitives dira où l’IA compte.',
+        'Processus décrits et tâches mesurées : vous savez où regarder.',
+      ],
+    },
+  } as Record<DiagAxisId, { name: string; long: string; reading: [string, string, string] }>,
+
+  /** Une question d'objectif (non notée), puis deux questions par axe. */
   questions: [
     {
-      id: 'commercial',
-      fn: 'Commercial',
-      label: 'Vos devis et vos prospects sont-ils relancés au bon moment ?',
+      id: 'objectif',
+      label: 'Qu’attendez-vous d’abord de l’IA ?',
+      note: 'Cette question ne compte pas dans le score : elle oriente vos pistes.',
       options: [
-        { label: 'Nous n’avons pas de suivi : les relances dépendent de la mémoire de chacun', points: 0 },
-        { label: 'Quand quelqu’un y pense, entre deux urgences', points: 1 },
-        { label: 'Un tableau ou un CRM existe, mais tout est saisi et relancé à la main', points: 2 },
-        { label: 'Les relances sont déjà suivies ou automatisées dans un outil', points: 3 },
+        { label: 'Comprendre ce qu’elle peut faire, concrètement, pour mon entreprise', points: 0 },
+        { label: 'Encadrer des usages qui existent déjà dans mes équipes', points: 1 },
+        { label: 'Faire gagner du temps à mes équipes sur les tâches répétitives', points: 2 },
+        { label: 'Mieux servir mes clients et développer mon activité', points: 3 },
       ],
     },
     {
-      id: 'service-client',
-      fn: 'Service client',
-      label: 'Comment arrivent les demandes de vos clients ?',
+      id: 'vision-priorite',
+      axis: 'vision',
+      label: 'Quelle place l’IA a-t-elle aujourd’hui dans vos priorités de dirigeant ?',
       options: [
-        { label: 'De partout : emails, téléphone, messages… rien n’est centralisé', points: 0 },
-        { label: 'Une boîte principale, mais le tri se fait à la main et les urgentes attendent', points: 1 },
-        { label: 'Les demandes sont classées régulièrement, mais manuellement', points: 2 },
-        { label: 'Les demandes sont déjà orientées automatiquement vers la bonne personne', points: 3 },
+        { label: 'Je n’ai pas encore pris le temps de m’y intéresser', points: 0 },
+        { label: 'Le sujet m’intéresse, mais il reste au stade de la curiosité', points: 1 },
+        { label: 'J’ai repéré quelques usages possibles, sans plan précis', points: 2 },
+        { label: 'C’est un chantier inscrit dans nos priorités, avec des objectifs', points: 3 },
       ],
     },
     {
-      id: 'admin-finance',
-      fn: 'Administration & finance',
-      label: 'Comment sont traitées vos factures et vos documents ?',
+      id: 'vision-attentes',
+      axis: 'vision',
+      label: 'Voyez-vous ce que l’IA changerait concrètement dans votre entreprise ?',
       options: [
-        { label: 'Tout est papier ou PDF, saisi à la main quand il y a le temps', points: 0 },
-        { label: 'Une personne y consacre des demi-journées régulières', points: 1 },
-        { label: 'Organisé, mais chaque document est relu et ressaisi', points: 2 },
-        { label: 'La lecture et la saisie des documents sont déjà automatisées', points: 3 },
+        { label: 'Pas vraiment : c’est encore flou', points: 0 },
+        { label: 'J’en ai une idée générale, entendue ici et là', points: 1 },
+        { label: 'Je vois deux ou trois tâches où elle ferait gagner du temps', points: 2 },
+        { label: 'Nous avons listé et priorisé les usages qui comptent pour nous', points: 3 },
       ],
     },
     {
-      id: 'operations',
-      fn: 'Opérations',
-      label: 'Retrouvez-vous facilement vos documents et vos informations internes ?',
+      id: 'usages-equipes',
+      axis: 'usages',
+      label: 'Vos équipes utilisent-elles déjà l’IA (rédaction, recherche, synthèse) ?',
       options: [
-        { label: 'Chacun ses documents : la réponse existe, mais personne ne la retrouve', points: 0 },
-        { label: 'Quelques dossiers partagés, sans règle commune', points: 1 },
-        { label: 'Des dossiers partagés organisés ; la recherche reste manuelle', points: 2 },
-        { label: 'Une recherche interne existe déjà et trouve les sources', points: 3 },
+        { label: 'Non, ou je ne le sais pas', points: 0 },
+        { label: 'Quelques personnes, chacune de leur côté', points: 1 },
+        { label: 'Une bonne partie de l’équipe, sans cadre commun', points: 2 },
+        { label: 'Oui, avec des usages partagés et des règles communes', points: 3 },
       ],
     },
     {
-      id: 'direction',
-      fn: 'Direction',
-      label: 'Combien de temps faut-il pour savoir où vous en êtes ?',
+      id: 'usages-regles',
+      axis: 'usages',
+      label: 'Avez-vous fixé ce qu’on peut confier ou non à une IA (données clients, documents internes) ?',
       options: [
-        { label: 'Pas de vue d’ensemble : il faut aller chercher l’information outil par outil', points: 0 },
-        { label: 'Un point se prépare à la main, plusieurs heures, quand c’est nécessaire', points: 1 },
-        { label: 'Un reporting existe, mais il est assemblé à la main chaque mois', points: 2 },
-        { label: 'Les chiffres remontent seuls : le point du matin est prêt', points: 3 },
+        { label: 'Non, le sujet n’a pas été abordé', points: 0 },
+        { label: 'On en a parlé, rien n’est écrit', points: 1 },
+        { label: 'Quelques consignes existent, inégalement connues', points: 2 },
+        { label: 'Une charte d’usage est écrite, connue et appliquée', points: 3 },
       ],
     },
     {
-      id: 'donnees',
-      fn: 'Vos données',
-      label: 'Vos données clients et vos documents sont-ils regroupés ?',
-      note: 'Cette question ne compte pas dans le score : elle conditionne ce qu’un collaborateur IA pourra faire chez vous.',
+      id: 'competences-dirigeant',
+      axis: 'competences',
+      label: 'Comment jugez-vous votre propre compréhension de l’IA ?',
       options: [
-        { label: 'Éparpillés : emails, papier, fichiers de chacun', points: 0 },
-        { label: 'En partie : quelques outils, beaucoup d’exceptions', points: 1 },
-        { label: 'Oui : un ou deux outils principaux, utilisés par l’équipe', points: 2 },
-        { label: 'Oui, et ils sont à jour : quelqu’un les entretient chaque semaine', points: 3 },
+        { label: 'Je ne sais pas bien ce qu’elle fait ni ce qu’elle sait faire', points: 0 },
+        { label: 'Je l’ai testée, sans savoir en tirer parti', points: 1 },
+        { label: 'Je l’utilise régulièrement dans mon propre travail', points: 2 },
+        { label: 'Je sais ce qu’elle fait bien, ce qu’elle fait mal, et où sont les risques', points: 3 },
       ],
+    },
+    {
+      id: 'competences-equipes',
+      axis: 'competences',
+      label: 'Vos équipes ont-elles été sensibilisées ou formées à l’IA ?',
+      options: [
+        { label: 'Non', points: 0 },
+        { label: 'Quelques personnes se sont formées seules', points: 1 },
+        { label: 'Une sensibilisation a eu lieu, sans suite', points: 2 },
+        { label: 'Oui, avec un accompagnement dans la durée', points: 3 },
+      ],
+    },
+    {
+      id: 'donnees-lieu',
+      axis: 'donnees',
+      label: 'Où se trouvent vos informations clients, vos documents et vos chiffres ?',
+      options: [
+        { label: 'Un peu partout : boîtes mail, fichiers personnels, papier', points: 0 },
+        { label: 'Dans plusieurs fichiers partagés, sans règle commune', points: 1 },
+        { label: 'Dans un ou deux outils principaux, avec quelques doublons', points: 2 },
+        { label: 'Dans des outils centralisés, accessibles aux bonnes personnes', points: 3 },
+      ],
+    },
+    {
+      id: 'donnees-fiabilite',
+      axis: 'donnees',
+      label: 'Pouvez-vous vous fier à ces informations sans les revérifier ?',
+      options: [
+        { label: 'Rarement : il faut souvent recouper', points: 0 },
+        { label: 'Pour une partie seulement', points: 1 },
+        { label: 'La plupart du temps', points: 2 },
+        { label: 'Oui : elles sont à jour et quelqu’un en est responsable', points: 3 },
+      ],
+    },
+    {
+      id: 'processus-ecrits',
+      axis: 'processus',
+      label: 'Vos façons de faire sont-elles écrites quelque part ?',
+      options: [
+        { label: 'Non, elles sont dans la tête de chacun', points: 0 },
+        { label: 'Quelques-unes, souvent pas à jour', points: 1 },
+        { label: 'Les principales sont décrites', points: 2 },
+        { label: 'Oui, et elles sont tenues à jour', points: 3 },
+      ],
+    },
+    {
+      id: 'processus-repetitif',
+      axis: 'processus',
+      label: 'Savez-vous quelles tâches répétitives prennent le plus de temps à vos équipes ?',
+      options: [
+        { label: 'Pas précisément', points: 0 },
+        { label: 'J’en ai une intuition', points: 1 },
+        { label: 'Nous les avons repérées, sans les mesurer', points: 2 },
+        { label: 'Nous les avons repérées et mesurées : volume, temps passé', points: 3 },
+      ],
+    },
+  ] as DiagQuestion[],
+
+  /** Niveaux globaux, du score 0–100. */
+  levels: [
+    {
+      max: 25,
+      label: 'Découverte',
+      text: 'L’IA est encore extérieure à votre entreprise. Le premier gain vient de la compréhension : savoir ce qu’elle fait, pour qui, et avec quelles règles.',
+    },
+    {
+      max: 50,
+      label: 'Exploration',
+      text: 'Des usages existent, souvent dispersés. L’enjeu : les encadrer et choisir où l’IA compte vraiment pour vous.',
+    },
+    {
+      max: 75,
+      label: 'Structuration',
+      text: 'Les bases sont là. Il reste à consolider le socle et à choisir un premier processus où mesurer le gain.',
+    },
+    {
+      max: 100,
+      label: 'Déploiement',
+      text: 'Votre entreprise peut intégrer des collaborateurs IA dans ses processus, avec une personne qui valide et des gains mesurés.',
     },
   ],
 
-  score: {
-    title: { lead: 'Votre maturité IA,', rest: 'fonction par fonction.' },
-    globalLabel: 'Score de maturité',
-    next: 'Continuer',
-    readinessTitle: 'Le socle : vos données',
-    readiness: {
-      0: 'Vos données sont éparpillées. C’est le premier chantier : un collaborateur IA a besoin d’un endroit unique où chercher. Aucun outil n’y changera rien tant que ce socle n’est pas posé.',
-      1: 'Votre socle est partiel. Regrouper clients et documents dans un ou deux outils principaux est la condition pour que l’IA rapporte du temps.',
-      2: 'Votre socle tient : un ou deux outils principaux. Un collaborateur IA peut s’y appuyer rapidement.',
-      3: 'Votre socle est solide et entretenu. C’est le meilleur terrain pour des collaborateurs IA qui travaillent dans vos outils.',
-    } as Record<number, string>,
-    functionsTitle: 'Par fonction',
-    creusageTitle: { lead: 'L’IA creuse', rest: 'vos deux points faibles.' },
-    creusageText:
-      'Deux fonctions ressortent. Pour chacune, une question de volume : c’est ce qui transforme un constat en gain chiffré.',
-    levels: [
-      {
-        max: 34,
-        label: 'À structurer',
-        text: 'Les processus ne sont pas encore posés : l’IA n’y rapporterait rien aujourd’hui. Le gain viendra d’abord de la structuration, pas d’un outil.',
-      },
-      {
-        max: 64,
-        label: 'Prêt par endroits',
-        text: 'Deux ou trois processus sont mûrs pour un collaborateur IA. Les autres doivent d’abord être posés — c’est exactement ce que le rapport détaille.',
-      },
-      {
-        max: 84,
-        label: 'Bon terrain',
-        text: 'Vos processus tiennent debout : des collaborateurs IA peuvent s’intégrer rapidement, avec une personne pour valider chaque décision.',
-      },
-      {
-        max: 100,
-        label: 'Déjà augmenté',
-        text: 'L’essentiel est en place. La suite, c’est la mesure des gains et l’élargissement, fonction par fonction.',
-      },
-    ],
-  },
+  /**
+   * Pistes à lancer seul. Deux par axe : la première pour un axe bas (< 50), la seconde
+   * pour un axe moyen. La piste « agent » n'apparaît que si données et processus sont prêts.
+   */
+  pistes: [
+    {
+      id: 'vision-une-page',
+      axis: 'vision',
+      title: 'Écrire en une page ce que vous attendez de l’IA',
+      why: 'Sans objectif, l’IA reste un gadget. Une page suffit pour savoir où regarder.',
+      steps: [
+        'Listez les trois tâches qui vous agacent le plus chaque semaine, chez vous ou dans l’équipe.',
+        'Pour chacune, estimez le temps qu’elle prend par semaine.',
+        'Choisissez celle qui compte le plus : c’est votre premier terrain d’observation.',
+      ],
+      effort: '1 heure',
+    },
+    {
+      id: 'vision-prioriser',
+      axis: 'vision',
+      title: 'Classer vos usages : valeur et facilité',
+      why: 'Vous avez des idées ; les classer évite de commencer par le plus compliqué.',
+      steps: [
+        'Listez les usages de l’IA que vous avez repérés.',
+        'Notez chacun de 1 à 3 sur deux critères : ce qu’il rapporte, et sa facilité.',
+        'Gardez les deux mieux classés : ce sont vos deux premiers chantiers.',
+      ],
+      effort: '1 heure',
+    },
+    {
+      id: 'usages-inventaire',
+      axis: 'usages',
+      title: 'Faire l’inventaire des usages qui existent déjà',
+      why: 'Vos équipes utilisent probablement l’IA sans le dire. Mieux vaut le savoir.',
+      steps: [
+        'Demandez à chacun, sans jugement : quel outil d’IA utilisez-vous, et pour quoi faire ?',
+        'Repérez les usages qui font vraiment gagner du temps.',
+        'Partagez les trois meilleurs en réunion d’équipe.',
+      ],
+      effort: 'une semaine, 15 minutes par personne',
+    },
+    {
+      id: 'usages-charte',
+      axis: 'usages',
+      title: 'Rédiger votre charte d’usage de l’IA',
+      why: 'Des règles simples protègent vos clients et libèrent les usages utiles.',
+      steps: [
+        'Écrivez ce qu’on ne confie jamais à une IA : données clients nominatives, contrats, chiffres sensibles.',
+        'Précisez quels outils sont autorisés, et avec quel compte.',
+        'Désignez la personne à contacter en cas de doute, et présentez la charte à l’équipe.',
+      ],
+      effort: 'une demi-journée',
+    },
+    {
+      id: 'competences-semaine',
+      axis: 'competences',
+      title: 'Tester l’IA sur votre propre travail pendant une semaine',
+      why: 'On ne pilote bien que ce qu’on a pratiqué. Cinq essais suffisent pour se faire un avis.',
+      steps: [
+        'Chaque jour, confiez-lui une tâche réelle : résumer un document, préparer un email, structurer une réunion.',
+        'Notez ce qui marche du premier coup et ce que vous avez dû corriger.',
+        'N’y mettez aucune donnée sensible : vous verrez vite où sont les limites.',
+      ],
+      effort: '15 minutes par jour',
+    },
+    {
+      id: 'competences-sensibilisation',
+      axis: 'competences',
+      title: 'Organiser une première sensibilisation d’équipe',
+      why: 'Une culture commune évite les usages risqués et fait émerger les bonnes idées.',
+      steps: [
+        'Réunissez l’équipe une heure : ce que l’IA fait bien, ce qu’elle fait mal, les règles.',
+        'Demandez à chacun de tester un cas réel de son travail pendant la séance.',
+        'Recueillez les idées d’usage : elles alimenteront vos priorités.',
+      ],
+      effort: '1 heure, plus la préparation',
+    },
+    {
+      id: 'donnees-reference',
+      axis: 'donnees',
+      title: 'Choisir où vivent vos informations clients',
+      why: 'Une IA cherche là où on lui dit de chercher. Un endroit unique, c’est le socle.',
+      steps: [
+        'Listez tous les endroits où se trouvent aujourd’hui vos informations clients.',
+        'Désignez un outil de référence : c’est là que l’information fait foi.',
+        'Décidez qui le tient à jour, et à quel rythme.',
+      ],
+      effort: 'une demi-journée',
+    },
+    {
+      id: 'donnees-fiabiliser',
+      axis: 'donnees',
+      title: 'Fiabiliser une base prioritaire',
+      why: 'Des données à moitié justes donnent des réponses à moitié justes.',
+      steps: [
+        'Choisissez la base qui compte le plus : clients, devis, stocks ou dossiers.',
+        'Sur un échantillon de cinquante lignes, corrigez doublons et champs vides.',
+        'Nommez un responsable et fixez une vérification mensuelle.',
+      ],
+      effort: 'une journée, puis 30 minutes par mois',
+    },
+    {
+      id: 'processus-ecrire',
+      axis: 'processus',
+      title: 'Décrire un processus clé en cinq étapes',
+      why: 'Ce qui n’est pas écrit ne peut être ni délégué, ni amélioré, ni confié à une IA.',
+      steps: [
+        'Choisissez un processus qui revient chaque semaine.',
+        'Écrivez-le en cinq étapes : qui fait quoi, avec quel outil.',
+        'Repérez l’étape où une personne doit valider : elle le restera.',
+      ],
+      effort: '1 heure',
+    },
+    {
+      id: 'processus-mesurer',
+      axis: 'processus',
+      title: 'Mesurer une tâche répétitive pendant une semaine',
+      why: 'Un chiffre réel vaut mieux qu’une intuition pour décider où commencer.',
+      steps: [
+        'Choisissez la tâche répétitive qui semble prendre le plus de temps.',
+        'Pendant une semaine, notez le volume et le temps passé.',
+        'Notez aussi les reprises et les erreurs : c’est souvent là que se cache le temps perdu.',
+      ],
+      effort: '5 minutes par jour',
+    },
+    {
+      id: 'agent-premier',
+      axis: 'agent',
+      title: 'Définir le premier travail à confier à un collaborateur IA',
+      why: 'Vos données et vos processus sont prêts : un collaborateur IA peut prendre en charge une tâche de bout en bout.',
+      steps: [
+        'Partez de la tâche répétitive la mieux mesurée.',
+        'Écrivez ce que le collaborateur IA prépare, et ce qu’une personne valide.',
+        'Fixez l’indicateur de réussite : volume traité, délai, erreurs évitées.',
+      ],
+      effort: '2 heures',
+    },
+  ] as DiagPiste[],
 
-  /** Creusage : une question de volume par fonction faible, pour chiffrer le gain. */
-  followups: {
-    'commercial': {
-      volume: 'Combien de devis ou de relances partez-vous chaque semaine ?',
-      volumeUnit: 'par semaine',
-      weeklyFactor: 4.33,
-      minutes: 'Combien de minutes demande chacun, préparation ou relance ?',
-    },
-    'service-client': {
-      volume: 'Combien de demandes clients recevez-vous par jour, à la louche ?',
-      volumeUnit: 'par jour',
-      weeklyFactor: 21.65,
-      minutes: 'Combien de minutes de tri et de prise en charge chacune ?',
-    },
-    'admin-finance': {
-      volume: 'Combien de factures ou de documents traitez-vous par mois ?',
-      volumeUnit: 'par mois',
-      weeklyFactor: 0.23,
-      minutes: 'Combien de minutes de saisie chacun ?',
-    },
-    'operations': {
-      volume: 'Combien de recherches d’information par jour, à la louche ?',
-      volumeUnit: 'par jour',
-      weeklyFactor: 21.65,
-      minutes: 'Combien de minutes de recherche en moyenne ?',
-    },
-    'direction': {
-      volume: 'Combien de minutes par semaine pour préparer points et reporting ?',
-      volumeUnit: 'min / semaine',
-      weeklyFactor: 4.33,
-      minutes: null,
-    },
-  } as Record<string, { volume: string; volumeUnit: string; weeklyFactor: number; minutes: string | null }>,
-
-  creusage: {
-    title: { lead: 'Deux questions,', rest: 'et votre rapport est prêt.' },
-    submit: 'Voir mon rapport',
-    building: 'Préparation de votre rapport…',
-  },
-
-  freefield: {
-    label: 'En une phrase : quel point vous coûte le plus cher aujourd’hui ? (facultatif)',
-    placeholder: 'Ex. : les devis attendent trois jours avant de partir',
-    note: 'Il sert à personnaliser votre rapport.',
-  },
-
-  report: {
-    tag: 'Rapport de maturité IA',
-    opportunitiesTitle: { lead: 'Vos trois premières', rest: 'opportunités.' },
-    opportunitiesIntro:
-      'On commence là où le temps perdu est le plus visible. Chaque fiche rappelle ce que vous gardez : une personne valide, le collaborateur IA prépare.',
-    labels: {
-      agent: 'Ce que fait le collaborateur IA',
-      human: 'Ce que vous gardez',
-      metric: 'On mesure',
-      gain: 'Gain estimé',
-    },
-    planTitle: { lead: 'Vos 30 prochains jours,', rest: 'trois étapes.' },
-    plan: [
-      {
-        title: 'Mesurez le processus en tête de liste',
-        text: 'Une semaine, un tableau : volume, minutes par dossier, dossiers repris. Ce sont ces chiffres qui décident, pas l’outil.',
-      },
-      {
-        title: 'Chiffrez ce qu’il coûte',
-        text: 'Le calculateur AGS donne le coût réel d’un processus manuel : temps, temps perdu autour, reprises.',
-        href: cta.calculator.href,
-        link: cta.calculator.label,
-      },
-      {
-        title: 'Parlez-en en 45 minutes',
-        text: 'Le diagnostic initial AGS regarde ce qui est vraiment récupérable et ce qu’un collaborateur IA prendrait en charge, sans engagement.',
-        href: cta.primary.href,
-        link: cta.primary.label,
-      },
-    ],
+  results: {
+    title: { lead: 'Votre maturité IA,', rest: 'en cinq axes.' },
+    globalLabel: 'Score global',
+    radarLabel: 'Radar de maturité IA sur cinq axes',
+    axesTitle: 'Axe par axe',
+    syntheseTitle: 'Notre lecture',
+    pistesTitle: { lead: 'Trois actions', rest: 'à lancer vous-même.' },
+    pistesIntro: 'Sans outil ni prestataire. Commencez par la première : chacune prépare la suivante.',
+    dataGate:
+      'Pas de collaborateur IA à ce stade : vos données et vos processus doivent d’abord tenir. C’est le chemin le plus court vers un gain réel.',
+    labels: { why: 'Pourquoi', steps: 'Comment', effort: 'Temps à prévoir' },
     aiNotice:
       'Rapport préparé à partir de vos réponses. La synthèse peut être rédigée avec l’IA ; elle est toujours relue par une personne avant tout usage.',
-    disclaimer:
-      'Les gains affichés sont des estimations à partir de vos réponses et d’hypothèses prudentes (40 % du temps récupérable). Ce ne sont pas des engagements : le diagnostic initial sert à les vérifier sur votre terrain.',
+    accompany: {
+      title: { lead: 'Aller plus vite,', rest: 'avec un regard extérieur.' },
+      text: 'En 45 minutes, on relit vos résultats avec vous, on ajuste les priorités et on voit ce qui mérite un accompagnement : acculturation, formation ou premier collaborateur IA.',
+    },
+    restart: 'Refaire le diagnostic',
+  },
+
+  /** Plan sur 30 jours (débloqué par email) : une semaine par piste, puis le bilan. */
+  plan: {
+    title: { lead: 'Votre plan', rest: 'sur 30 jours.' },
+    week: 'Semaine',
+    review: {
+      title: 'Faire le bilan',
+      text: 'Refaites ce diagnostic : vos axes ont-ils bougé ? Notez ce qui a marché, ce qui bloque, et la prochaine étape.',
+    },
     print: 'Enregistrer en PDF',
     casUsage: cta.useCases,
   },
@@ -247,24 +447,24 @@ export const diag = {
   /** En-tête et pied de page du PDF (visibles à l'impression seulement). */
   pdf: {
     logo: { src: '/brand/logo-light.svg', alt: 'AGS & Co', width: 7228, height: 1850 },
-    title: { lead: 'Rapport de maturité IA,', rest: 'fonction par fonction.' },
+    title: { lead: 'Rapport de maturité IA,', rest: 'en cinq axes.' },
     preparedFor: 'Préparé pour',
     footer: 'AGS & Co · Rouen · Paris · agsandco.fr',
     book: 'Réserver le diagnostic initial de 45 minutes :',
     bookHref: cta.primary.href,
   },
 
-  /** Le rapport complet (plan + impression) se débloque contre un email. */
+  /** Tout le rapport est visible ; l'email débloque le plan sur 30 jours et le PDF. */
   lead: {
-    title: 'Votre rapport complet',
-    text: 'Plan des 30 jours et version imprimable : indiquez votre email pour les débloquer. On vous envoie aussi le rapport PDF sous 24 h.',
+    title: 'Votre plan sur 30 jours',
+    text: 'Vos trois actions organisées semaine par semaine, et la version PDF de ce rapport. On vous envoie aussi le rapport PDF sous 24 h.',
     fields: {
       firstName: 'Prénom',
       email: 'Email professionnel',
       company: 'Entreprise',
     },
     rgpd: contact.form.rgpd,
-    submit: 'Débloquer mon rapport',
+    submit: 'Recevoir mon plan',
     sending: 'Envoi en cours…',
     success: 'Merci. Le rapport PDF vous sera envoyé sous 24 h.',
     error: contact.form.error,
@@ -281,15 +481,6 @@ export const diag = {
   },
 
   error: {
-    api: 'La synthèse personnalisée n’est pas disponible pour l’instant : le rapport continue avec vos résultats chiffrés.',
+    api: 'La synthèse personnalisée n’est pas disponible pour l’instant : vos résultats et vos actions restent complets.',
   },
 }
-
-/** Opportunités du rapport : reprises de la page cas d'usage, source unique du wording. */
-export const diagOpportunities = {
-  commercial: [0, 1],
-  'service-client': [0, 1],
-  'admin-finance': [0, 1],
-  operations: [0, 1],
-  direction: [0, 1],
-} as Record<string, number[]>

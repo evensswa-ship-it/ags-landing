@@ -507,6 +507,14 @@
     background: color-mix(in srgb, var(--color-mist) 30%, white) !important;
   }
 
+  .diag-report .diag-radar text {
+    fill: color-mix(in srgb, var(--color-mist) 50%, var(--color-night));
+  }
+
+  .diag-report .diag-radar .stroke-line {
+    stroke: color-mix(in srgb, var(--color-mist) 45%, white);
+  }
+
   .diag-report .bg-signal {
     background: var(--color-signal) !important;
   }
