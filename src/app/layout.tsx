@@ -3,8 +3,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, Inter_Tight } from 'next/font/google'
 import ThirdParties from '@/components/ThirdParties'
-import Nav from '@/components/layout/Nav'
-import Footer from '@/components/layout/Footer'
 import { seo, site } from '@/data/site'
 import './globals.css'
 
@@ -110,9 +108,7 @@ export default function RootLayout({
         >
           {seo.skipLabel}
         </a>
-        <Nav />
-        <main id="contenu">{children}</main>
-        <Footer />
+        {children}
         <Analytics />
         <SpeedInsights />
         <ThirdParties gaId={GA_ID} clarityId={CLARITY_ID} axeptioId={AXEPTIO_ID} />

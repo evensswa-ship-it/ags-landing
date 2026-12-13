@@ -459,3 +459,65 @@
     transform: scaleX(1) !important;
   }
 }
+
+/* Impression du Diag IA : rapport clair aux couleurs AGS. Papier blanc, texte night,
+   seconds tons en mist assombri, accents en signal assombri pour rester lisibles sur blanc ;
+   barres de score en signal pur. Actions et formulaires masqués. */
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+
+  [data-noprint] {
+    display: none !important;
+  }
+
+  /* Blanc même si « Graphiques d'arrière-plan » est coché dans la boîte d'impression. */
+  html,
+  body,
+  body:has(.diag-report) .bg-night {
+    background: white !important;
+  }
+
+  body:has(.diag-report) .pt-8 {
+    padding-top: 0 !important;
+  }
+
+  .diag-report,
+  .diag-report * {
+    color: var(--color-night) !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .diag-report .text-mist {
+    color: color-mix(in srgb, var(--color-mist) 50%, var(--color-night)) !important;
+  }
+
+  .diag-report .text-signal {
+    color: color-mix(in srgb, var(--color-signal) 55%, var(--color-night)) !important;
+  }
+
+  .diag-report [class*='border'] {
+    border-color: color-mix(in srgb, var(--color-mist) 45%, white) !important;
+  }
+
+  .diag-report .bg-line {
+    background: color-mix(in srgb, var(--color-mist) 30%, white) !important;
+  }
+
+  .diag-report .bg-signal {
+    background: var(--color-signal) !important;
+  }
+
+  .diag-report [class*='rounded-card'] {
+    background: var(--color-ink) !important;
+    break-inside: avoid;
+  }
+
+  .diag-report li,
+  .diag-print-head {
+    break-inside: avoid;
+  }
+}

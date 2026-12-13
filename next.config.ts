@@ -23,10 +23,19 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
+      },
+      {
+        // Aucune page du site ne s'affiche dans un cadre extérieur…
+        source: '/((?!diag).*)',
+        headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
+      },
+      {
+        // …sauf le Diag IA, intégré en iframe et via widget.js sur les sites des réseaux (HTTPS uniquement).
+        source: '/diag',
+        headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'self' https:" }],
       },
     ]
   },
