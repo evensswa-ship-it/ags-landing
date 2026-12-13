@@ -112,8 +112,8 @@ export default function LocalPage({ data }: { data: LocalPageData }) {
           <Button href={offersTeaser.link.href} variant="link">
             {offersTeaser.link.label}
           </Button>
-          <Button href={offersTeaser.calculator.href} variant="link">
-            {offersTeaser.calculator.label}
+          <Button href={offersTeaser.secondary.href} variant="link">
+            {offersTeaser.secondary.label}
           </Button>
         </div>
       </Section>

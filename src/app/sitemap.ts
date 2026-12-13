@@ -6,13 +6,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.agsandco.fr'
 
   return [
-    { url: base, lastModified: '2026-11-16', changeFrequency: 'monthly', priority: 1 },
-    { url: `${base}/offres`, lastModified: '2026-11-16', changeFrequency: 'monthly', priority: 0.9 },
+    { url: base, lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 1 },
+    { url: `${base}/offres`, lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/calculateur`, lastModified: '2026-10-22', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/diag`, lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/ia-entreprise-normandie`, lastModified: '2026-11-16', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/ia-entreprise-normandie`, lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/courtiers`, lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/ia-entreprise-paris`, lastModified: '2026-11-16', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/ia-entreprise-paris`, lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}${blog.path}`, lastModified: articles[0].published, changeFrequency: 'weekly', priority: 0.8 },
     ...articles.map((article) => ({
       url: `${base}${blog.path}/${article.slug}`,

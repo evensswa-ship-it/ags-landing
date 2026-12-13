@@ -12,6 +12,7 @@ export const cta = {
   useCases: { label: "Voir les cas d’usage", href: '/#cas-usage' },
   offers: { label: 'Voir les offres', href: '/offres' },
   calculator: { label: 'Combien coûte mon processus ?', href: '/calculateur' },
+  diag: { label: 'Faire le Diag IA gratuit, en 3 minutes', href: '/diag' },
   governance: { label: 'Comment vos données sont protégées', href: '/gouvernance' },
   write: { label: 'Ou décrivez-le par écrit', href: '/contact' },
 }
@@ -23,6 +24,7 @@ export const nav = {
   closeLabel: 'Fermer le menu',
   links: [
     { label: 'Offres', href: '/offres' },
+    { label: 'Diag IA', href: '/diag' },
     { label: 'Calculateur', href: '/calculateur' },
     { label: 'Blog', href: '/blog' },
     { label: 'Gouvernance', href: '/gouvernance' },
@@ -40,6 +42,7 @@ export const footer = {
   pages: [
     { label: 'Accueil', href: '/' },
     { label: 'Offres', href: '/offres' },
+    { label: 'Diag IA', href: '/diag' },
     { label: 'Calculateur', href: '/calculateur' },
     { label: 'Blog', href: '/blog' },
     { label: 'Gouvernance', href: '/gouvernance' },
