@@ -79,11 +79,11 @@ export const diag = {
   axes: {
     vision: {
       name: 'Vision',
-      long: 'Vision et priorités',
+      long: 'Vision et opportunités',
       reading: [
         'L’IA n’a pas encore de place dans vos priorités : c’est normal, et c’est par là qu’on commence.',
         'Le sujet vous intéresse ; il lui manque un objectif clair pour devenir un chantier.',
-        'Vous savez ce que vous attendez de l’IA : c’est le meilleur point de départ.',
+        'Vous savez où l’IA compte pour vous et ce qu’elle peut rapporter : c’est le meilleur point de départ.',
       ],
     },
     usages: {
@@ -115,11 +115,11 @@ export const diag = {
     },
     processus: {
       name: 'Processus',
-      long: 'Processus et organisation',
+      long: 'Processus et outils',
       reading: [
-        'Vos façons de faire sont surtout dans les têtes. Les écrire est la première étape, avec ou sans IA.',
-        'Une partie de vos processus est décrite. Mesurer les tâches répétitives dira où l’IA compte.',
-        'Processus décrits et tâches mesurées : vous savez où regarder.',
+        'Vos activités passent surtout par les têtes, le papier et les mails. Les décrire est la première étape, avec ou sans IA.',
+        'Une partie de vos activités est outillée. Mesurer les tâches répétitives dira où l’IA compte.',
+        'Activités outillées et tâches mesurées : vous savez où regarder.',
       ],
     },
   } as Record<DiagAxisId, { name: string; long: string; reading: [string, string, string] }>,
@@ -145,7 +145,7 @@ export const diag = {
         { label: 'Je n’ai pas encore pris le temps de m’y intéresser', points: 0 },
         { label: 'Le sujet m’intéresse, mais il reste au stade de la curiosité', points: 1 },
         { label: 'J’ai repéré quelques usages possibles, sans plan précis', points: 2 },
-        { label: 'C’est un chantier inscrit dans nos priorités, avec des objectifs', points: 3 },
+        { label: 'C’est un chantier prioritaire, porté par une personne, avec des objectifs', points: 3 },
       ],
     },
     {
@@ -156,7 +156,7 @@ export const diag = {
         { label: 'Pas vraiment : c’est encore flou', points: 0 },
         { label: 'J’en ai une idée générale, entendue ici et là', points: 1 },
         { label: 'Je vois deux ou trois tâches où elle ferait gagner du temps', points: 2 },
-        { label: 'Nous avons listé et priorisé les usages qui comptent pour nous', points: 3 },
+        { label: 'Nous avons listé ces usages et estimé ce que chacun nous ferait gagner', points: 3 },
       ],
     },
     {
@@ -173,12 +173,12 @@ export const diag = {
     {
       id: 'usages-regles',
       axis: 'usages',
-      label: 'Avez-vous fixé ce qu’on peut confier ou non à une IA (données clients, documents internes) ?',
+      label: 'Avez-vous fixé ce qu’on peut confier ou non à une IA (données clients ou sensibles, documents internes) ?',
       options: [
         { label: 'Non, le sujet n’a pas été abordé', points: 0 },
         { label: 'On en a parlé, rien n’est écrit', points: 1 },
         { label: 'Quelques consignes existent, inégalement connues', points: 2 },
-        { label: 'Une charte d’usage est écrite, connue et appliquée', points: 3 },
+        { label: 'Une charte d’usage est écrite et appliquée, données sensibles comprises', points: 3 },
       ],
     },
     {
@@ -228,12 +228,12 @@ export const diag = {
     {
       id: 'processus-ecrits',
       axis: 'processus',
-      label: 'Vos façons de faire sont-elles écrites quelque part ?',
+      label: 'Au quotidien, par où passent vos activités : devis, suivi client, facturation ?',
       options: [
-        { label: 'Non, elles sont dans la tête de chacun', points: 0 },
-        { label: 'Quelques-unes, souvent pas à jour', points: 1 },
-        { label: 'Les principales sont décrites', points: 2 },
-        { label: 'Oui, et elles sont tenues à jour', points: 3 },
+        { label: 'Surtout par les têtes, le papier et les mails', points: 0 },
+        { label: 'Par des tableurs, chacun avec sa méthode', points: 1 },
+        { label: 'Par des outils métier (CRM, logiciel de gestion) pour une partie', points: 2 },
+        { label: 'Par des outils qui couvrent l’essentiel, avec des étapes décrites et un suivi chiffré', points: 3 },
       ],
     },
     {
@@ -424,7 +424,7 @@ export const diag = {
       'Pas de collaborateur IA à ce stade : vos données et vos processus doivent d’abord tenir. C’est le chemin le plus court vers un gain réel.',
     labels: { why: 'Pourquoi', steps: 'Comment', effort: 'Temps à prévoir' },
     aiNotice:
-      'Rapport préparé à partir de vos réponses. La synthèse peut être rédigée avec l’IA ; elle est toujours relue par une personne avant tout usage.',
+      'Synthèse rédigée avec l’IA à partir de vos réponses ; nous la reprenons avec vous lors du diagnostic initial.',
     accompany: {
       title: { lead: 'Aller plus vite,', rest: 'avec un regard extérieur.' },
       text: 'En 45 minutes, on relit vos résultats avec vous, on ajuste les priorités et on voit ce qui mérite un accompagnement : acculturation, formation ou premier collaborateur IA.',
