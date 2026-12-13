@@ -15,7 +15,7 @@ export const cgpDormantsPromoteur: Article = {
   lede:
     'Un promoteur constructeur régional vend ses résidences LMNP par des CGP. Sur le papier, son réseau compte entre 60 et 100 conseillers actifs. Nous lui avons posé une question simple : lesquels ont vendu un lot ces six derniers mois ? Silence. La réponse existe, quelque part entre un Excel, un CRM et des boîtes mail. Pendant ce temps, l’équipe passe environ un jour par semaine à chercher de nouveaux conseillers.',
   published: '2026-11-20',
-  updated: '2026-11-20',
+  updated: '2026-12-13',
   blocks: [
     {
       type: 'image',
@@ -132,7 +132,7 @@ export const cgpDormantsPromoteur: Article = {
   ],
   closing: {
     title: 'Avant de chercher de nouveaux CGP, regardons ceux qui dorment',
-    text: 'L’audit AGS cartographie vos ventes, votre réseau de CGP et l’état de vos données, puis classe les cas qui rapportent le plus. Il vous appartient, que vous travailliez avec nous ou non. Tout commence par un premier échange de 45 minutes.',
+    text: 'En 3 jours, l’Atelier d’idéation IA cartographie vos ventes, votre réseau de CGP et l’état de vos données, puis classe les cas qui rapportent le plus. Le livrable vous appartient, que vous travailliez avec nous ou non. Tout commence par un premier échange de 45 minutes.',
     label: 'Réserver un premier échange',
   },
 }

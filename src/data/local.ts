@@ -124,7 +124,7 @@ export const paris: LocalPageData = {
     {
       question: 'Combien coûte un premier projet ?',
       answer:
-        'Le diagnostic initial est gratuit. L’Audit AGS coûte 650 € HT. La mise en place est chiffrée sur devis après l’audit, et AGS Care coûte 550 € HT par mois.',
+        'Le diagnostic initial est gratuit. L’Atelier d’idéation IA dure 3 jours et coûte 1 500 € HT. La mise en place est chiffrée sur devis après l’atelier, et AGS Care, le suivi à vie de vos collaborateurs IA, coûte 250 € HT par mois.',
     },
   ],
 }

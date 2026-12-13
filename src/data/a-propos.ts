@@ -16,7 +16,7 @@ export const aPropos = {
       paragraphs: [
         "Evens pilote l’intégration de l’IA chez les clients d’AGS & Co avec une double expertise : la gestion de projet et la technique.",
         "Chef de projet depuis plusieurs années, il a été PMO sur une migration cloud et sur des projets télécoms pour des acteurs normands et parisiens, puis a passé deux ans en mission au sein d’un grand acteur de l’assurance en Normandie. Cette expérience lui a montré ce qui fait réussir un projet dans une organisation exigeante : comprendre le terrain, préparer les données, prévoir les validations, accompagner les équipes.",
-        "Chez AGS & Co, il intervient dans l’audit, la conception des collaborateurs IA, leur connexion à vos outils et leur suivi dans la durée.",
+        "Chez AGS & Co, il intervient dans l’atelier d’idéation, la conception des collaborateurs IA, leur connexion à vos outils et leur suivi dans la durée.",
         "Son approche est simple : comprendre un processus avant d’y mettre de l’IA, et mesurer ce que l’on gagne.",
       ],
     },

@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     return [
       // Sources exactes : `/offres` reste une vraie page, seules ses anciennes sous-pages redirigent.
       { source: '/methode', destination: '/offres', permanent: true },
-      { source: '/offres/audit', destination: '/offres#audit', permanent: true },
+      { source: '/offres/audit', destination: '/offres#atelier', permanent: true },
       { source: '/offres/deploiement', destination: '/offres#setup', permanent: true },
       { source: '/offres/accompagnement', destination: '/offres#abonnement', permanent: true },
       { source: '/accompagnement', destination: '/offres#abonnement', permanent: true },

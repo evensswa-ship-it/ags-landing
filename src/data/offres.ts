@@ -1,6 +1,6 @@
 import { cta } from './site'
 
-export type OfferId = 'diagnostic' | 'audit' | 'setup' | 'abonnement'
+export type OfferId = 'diagnostic' | 'atelier' | 'setup' | 'abonnement'
 
 export type Offer = {
   id: OfferId
@@ -32,18 +32,18 @@ export const offers: Offer[] = [
     entry: true,
   },
   {
-    id: 'audit',
-    name: 'Audit AGS',
-    price: { label: '650 € HT', amount: 650 },
-    format: 'Forfait',
-    promise: 'Savoir où l’IA vous fait gagner du temps, avant d’investir.',
-    audience: 'Vous avez repéré un processus et voulez savoir si ça vaut le coup.',
+    id: 'atelier',
+    name: 'Atelier d’idéation IA',
+    price: { label: '1 500 € HT', amount: 1500 },
+    format: '3 jours · soit 500 € HT par jour',
+    promise: 'Trois jours avec vos équipes pour trouver où l’IA vous fait gagner du temps, avant d’investir.',
+    audience: 'TPE et PME : vous voulez savoir où l’IA peut vous aider, et par quoi commencer.',
     includes: [
-      'Vos processus et vos données passés en revue',
-      'Vos cas d’usage classés par gain attendu',
-      'Une recommandation claire : on continue ou non',
+      'Des ateliers d’idéation avec vous et vos équipes',
+      'Vos processus cartographiés, et l’état de vos données',
+      'Vos cas d’usage classés par gain, avec une recommandation claire',
     ],
-    note: 'L’audit vous appartient.',
+    note: 'Réservé aux TPE et PME. Le livrable vous appartient.',
   },
   {
     id: 'setup',
@@ -61,9 +61,9 @@ export const offers: Offer[] = [
   {
     id: 'abonnement',
     name: 'AGS Care',
-    price: { label: '550 € HT', unit: '/ mois', amount: 550 },
-    format: 'Abonnement · 4 revues par an',
-    promise: 'Vos collaborateurs IA suivis et améliorés dans la durée.',
+    price: { label: '250 € HT', unit: '/ mois', amount: 250 },
+    format: 'Suivi à vie, tant que votre agent tourne · 4 revues par an',
+    promise: 'Vos collaborateurs IA suivis et améliorés à vie, tant qu’ils tournent.',
     audience: 'Vos collaborateurs IA tournent, vous voulez qu’ils évoluent avec vous.',
     includes: [
       'La supervision et le suivi des performances',
@@ -92,9 +92,9 @@ export const offres = {
   path: '/offres',
   breadcrumb: 'Offres',
   meta: {
-    title: 'Offres IA pour PME : audit, agents IA · AGS & Co',
+    title: 'Offres IA pour TPE et PME : atelier, agents IA · AGS & Co',
     description:
-      'Diagnostic initial gratuit (45 min), Audit AGS à 650 € HT, mise en place d’agents IA sur devis, AGS Care à 550 € HT par mois. À Rouen, à Paris ou à distance.',
+      'Diagnostic initial gratuit (45 min), Atelier d’idéation IA de 3 jours à 1 500 € HT, mise en place d’agents IA sur devis, AGS Care à 250 € HT par mois. À Rouen, à Paris ou à distance.',
   },
   hero: {
     title: { lead: 'Nos offres IA pour PME.', rest: 'Un prix affiché à chaque étape.' },
@@ -108,7 +108,7 @@ export const offres = {
     label: 'Commencez par',
     items: [
       { situation: '« Je ne sais pas où l’IA peut m’aider. »', offer: 'diagnostic' },
-      { situation: '« J’ai repéré un processus, je veux savoir si ça vaut le coup. »', offer: 'audit' },
+      { situation: '« Je veux trouver, avec mes équipes, où l’IA nous ferait gagner du temps. »', offer: 'atelier' },
       { situation: '« Le cas est validé, je veux le mettre en place. »', offer: 'setup' },
     ] satisfies { situation: string; offer: OfferId }[],
   },
@@ -117,7 +117,7 @@ export const offres = {
     items: [
       {
         name: 'Comprendre',
-        offers: 'Diagnostic · Audit',
+        offers: 'Diagnostic · Atelier',
         text: 'On regarde comment le travail se fait vraiment, puis on choisit le cas qui rapporte le plus.',
       },
       {
@@ -136,7 +136,7 @@ export const offres = {
     title: { lead: 'Pourquoi nous faire confiance.' },
     items: [
       {
-        title: 'L’audit vous appartient.',
+        title: 'Le livrable de l’atelier vous appartient.',
         text: 'Vous pouvez l’utiliser avec ou sans nous.',
       },
       {
@@ -158,12 +158,12 @@ export const offres = {
       {
         question: 'Le diagnostic est-il vraiment gratuit ?',
         answer:
-          'Oui. C’est un échange de 45 minutes, sans engagement, pour comprendre votre besoin et voir s’il y a un sujet. L’Audit AGS est une prestation distincte, à 650 € HT, que vous décidez ensuite ou non.',
+          'Oui. C’est un échange de 45 minutes, sans engagement, pour comprendre votre besoin et voir s’il y a un sujet. L’Atelier d’idéation IA est une prestation distincte, de 3 jours à 1 500 € HT, que vous décidez ensuite ou non.',
       },
       {
         question: 'Faut-il changer nos logiciels ?',
         answer:
-          'Non, dans la grande majorité des cas. On part de vos outils. Si une connexion est impossible, vous le savez dès l’audit.',
+          'Non, dans la grande majorité des cas. On part de vos outils. Si une connexion est impossible, vous le savez dès l’atelier.',
       },
       {
         question: 'Et si l’IA n’est pas la bonne réponse ?',
@@ -177,7 +177,7 @@ export const offres = {
       {
         question: 'Que comprend AGS Care ?',
         answer:
-          'La supervision, le suivi des performances, quatre revues par an et les évolutions qui en découlent. Un nouveau collaborateur IA complet fait l’objet d’un devis.',
+          'La supervision, le suivi des performances, quatre revues par an et les évolutions qui en découlent, pour 250 € HT par mois. C’est un suivi à vie, sans engagement de durée : il dure tant que votre collaborateur IA tourne. Un nouveau collaborateur IA complet fait l’objet d’un devis.',
       },
       {
         question: 'Intervenez-vous en Normandie et à Paris ?',
@@ -187,7 +187,7 @@ export const offres = {
       {
         question: 'Comment l’AI Act est-il pris en compte ?',
         answer:
-          'Chaque collaborateur IA est conçu en lisant le règlement européen sur l’IA (AI Act) : niveau de risque qualifié dès l’audit, usages interdits écartés, personnes informées quand elles échangent avec une IA, contrôle humain et documentation tenus à jour. AGS ne garantit pas la conformité : vos équipes conformité et votre DPO gardent la validation finale.',
+          'Chaque collaborateur IA est conçu en lisant le règlement européen sur l’IA (AI Act) : niveau de risque qualifié dès l’atelier, usages interdits écartés, personnes informées quand elles échangent avec une IA, contrôle humain et documentation tenus à jour. AGS ne garantit pas la conformité : vos équipes conformité et votre DPO gardent la validation finale.',
       },
     ],
   },

@@ -15,7 +15,7 @@ export const trouverCgpPromoteur: Article = {
   lede:
     'Il est 22 heures. Un commercialisateur avec vingt-cinq ans de métier a encore quatre onglets ouverts : des profils LinkedIn, des sites de cabinets, une recherche qui tourne en rond. Il cherche quels conseillers vendent vraiment du Malraux ou du LMNP. Le lendemain matin, son nouveau commercial attend une seule chose : les bonnes personnes à appeler, tout de suite.',
   published: '2026-11-30',
-  updated: '2026-11-30',
+  updated: '2026-12-13',
   blocks: [
     {
       type: 'image',
@@ -137,7 +137,7 @@ export const trouverCgpPromoteur: Article = {
   ],
   closing: {
     title: 'Avant de chercher plus, regardons comment vous cherchez',
-    text: 'L’audit AGS cartographie votre prospection, votre réseau de CGP et l’état de vos données, puis classe les cas qui rapportent le plus. Il vous appartient, que vous travailliez avec nous ou non. Tout commence par un premier échange de 45 minutes.',
+    text: 'En 3 jours, l’Atelier d’idéation IA cartographie votre prospection, votre réseau de CGP et l’état de vos données, puis classe les cas qui rapportent le plus. Le livrable vous appartient, que vous travailliez avec nous ou non. Tout commence par un premier échange de 45 minutes.',
     label: 'Réserver un premier échange',
   },
 }

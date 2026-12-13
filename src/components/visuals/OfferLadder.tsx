@@ -5,7 +5,7 @@ import type { Offer } from '@/data/offres'
 type Labels = { list: string; entry: string; audience: string }
 
 /**
- * Échelle des offres : quatre étapes reliées par une ligne, du diagnostic gratuit à AGS Care.
+ * Échelle des offres : quatre étapes reliées par une ligne, du diagnostic gratuit à AGS Care (atelier d’idéation, puis mise en place).
  * `full` (page Offres) : ancre par offre, pour qui, trois puces. `compact` (accueil, pages locales) :
  * nom, prix, promesse, lien vers l’ancre de la page Offres.
  */

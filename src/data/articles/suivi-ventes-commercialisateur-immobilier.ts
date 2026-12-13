@@ -15,7 +15,7 @@ export const suiviVentesCommercialisateur: Article = {
   lede:
     'Fin de journée. Un commercialisateur qui vend de l’immobilier d’investissement par des CGP depuis plus de vingt ans fait le tour de ses ventes en cours. Ici une offre de prêt qui tarde, là une pièce qui manque, plus loin une date de signature que personne n’a confirmée. Chaque ligne de son tableau est une relance à faire. Et presque toutes passent par lui.',
   published: '2026-11-20',
-  updated: '2026-11-20',
+  updated: '2026-12-13',
   blocks: [
     {
       type: 'image',
@@ -130,7 +130,7 @@ export const suiviVentesCommercialisateur: Article = {
   ],
   closing: {
     title: 'Avant de parler d’IA, regardons comment vos ventes avancent vraiment',
-    text: 'L’audit AGS cartographie votre suivi des ventes, votre réseau de CGP et l’état de vos données, puis classe les cas qui rapportent le plus. Il vous appartient, que vous travailliez avec nous ou non. Tout commence par un premier échange de 45 minutes.',
+    text: 'En 3 jours, l’Atelier d’idéation IA cartographie votre suivi des ventes, votre réseau de CGP et l’état de vos données, puis classe les cas qui rapportent le plus. Le livrable vous appartient, que vous travailliez avec nous ou non. Tout commence par un premier échange de 45 minutes.',
     label: 'Réserver un premier échange',
   },
 }

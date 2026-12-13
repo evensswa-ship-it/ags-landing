@@ -107,8 +107,8 @@ export const courtiers = {
         text: '45 minutes en visio, sans engagement. On repère le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
       },
       {
-        title: 'Audit de modélisation',
-        text: 'On regarde vos vrais dossiers et vos logiciels, et on dessine l’agent : ce qu’il fait, ce qu’il ne fait pas, ce que vous validez, et le temps gagné attendu.',
+        title: 'Atelier d’idéation IA',
+        text: 'Trois jours avec votre cabinet : on regarde vos vrais dossiers et vos logiciels, on cartographie vos processus et on classe les cas où un agent vous ferait gagner le plus de temps.',
       },
       {
         title: 'Intégration',
