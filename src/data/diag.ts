@@ -58,7 +58,7 @@ export const diag = {
   intro: {
     title: { lead: 'Où en est votre entreprise', rest: 'avec l’IA ?' },
     text: 'Onze questions pour situer votre entreprise sur cinq axes : vision, usages, compétences, données et processus. Vous repartez tout de suite avec votre niveau, votre radar et trois premières actions à lancer vous-même, sans outil ni prestataire.',
-    note: 'Gratuit · 3 minutes · résultats immédiats, sans email',
+    note: 'Gratuit · 3 minutes · résultats immédiats',
     axesTitle: 'Les cinq axes',
     networkMention: 'Proposé par AGS & Co, membre du réseau',
     start: 'Commencer le diagnostic',
