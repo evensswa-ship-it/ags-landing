@@ -10,6 +10,7 @@ import { trouverCgpPromoteur } from './articles/trouver-cgp-promoteur'
 import { automatiserRapportAdequationCgp } from './articles/automatiser-rapport-adequation-cgp'
 import { relanceDevisNonSignes } from './articles/relance-devis-non-signes'
 import { devisBtpIa } from './articles/devis-btp-ia'
+import { relancePiecesComptablesClients } from './articles/relance-pieces-comptables-clients'
 
 /**
  * Blocs d’un article. Le texte reste dans les données, les composants ne font que le mettre en forme.
@@ -55,7 +56,7 @@ export type Article = {
 }
 
 /** Du plus récent au plus ancien. */
-export const articles: Article[] = [devisBtpIa, relanceDevisNonSignes, automatiserRapportAdequationCgp, trouverCgpPromoteur, cgpDormantsPromoteur, suiviVentesCommercialisateur, iaDevoirDeConseilCourtier, iaPromoteurParOuCommencer, coutRessaisieExtranets, agentIaPme, coutProcessusManuel]
+export const articles: Article[] = [relancePiecesComptablesClients, devisBtpIa, relanceDevisNonSignes, automatiserRapportAdequationCgp, trouverCgpPromoteur, cgpDormantsPromoteur, suiviVentesCommercialisateur, iaDevoirDeConseilCourtier, iaPromoteurParOuCommencer, coutRessaisieExtranets, agentIaPme, coutProcessusManuel]
 
 /** Titre complet d’un article, en une ligne (liste du blog, fil d’Ariane, balisage). */
 export function fullTitle(article: Article) {
