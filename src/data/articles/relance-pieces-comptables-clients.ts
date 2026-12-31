@@ -1,12 +1,12 @@
 import type { Article } from '../blog'
-import { site } from '../site'
+import { cta } from '../site'
 
 export const relancePiecesComptablesClients: Article = {
   slug: 'relance-pieces-comptables-clients',
   meta: {
     title: 'Relance des pièces comptables clients avec un agent IA',
     description:
-      'Un agent IA liste les pièces manquantes, prépare les relances et range ce qui arrive. Votre équipe garde la main. Diagnostic gratuit 45 min.',
+      'Un agent IA liste les pièces manquantes, prépare les relances et range ce qui arrive. Votre équipe garde la main. Méthode et exemple.',
   },
   category: 'Comptabilité',
   title: {
@@ -16,7 +16,7 @@ export const relancePiecesComptablesClients: Article = {
   lede:
     'Le 12 du mois, le dossier est presque prêt. Il manque trois factures et un relevé. Votre collaborateur écrit au client, attend, réécrit, puis reçoit une photo floue sans explication. La relance des pièces comptables auprès des clients n’est pas compliquée. Elle revient simplement tous les mois, dossier après dossier.',
   published: '2026-12-30',
-  updated: '2026-12-30',
+  updated: '2026-12-31',
   readingMinutes: 5,
   blocks: [
     { type: 'h2', text: 'Ce que coûte la chasse aux justificatifs' },
@@ -64,8 +64,8 @@ export const relancePiecesComptablesClients: Article = {
     },
     {
       type: 'cta',
-      text: 'Quel processus vous fait perdre le plus de temps ? Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-      link: { label: 'Réserver mon diagnostic gratuit', href: site.calendly },
+      text: 'Quel processus vous fait perdre le plus de temps ? Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+      link: cta.project,
     },
     { type: 'h2', text: 'Les garde-fous : l’agent prépare, le cabinet décide' },
     {
@@ -138,7 +138,7 @@ export const relancePiecesComptablesClients: Article = {
   ],
   closing: {
     title: 'Quel processus vous fait perdre le plus de temps ?',
-    text: 'Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-    label: 'Réserver mon diagnostic gratuit',
+    text: 'Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+    label: 'Présenter mon projet',
   },
 }

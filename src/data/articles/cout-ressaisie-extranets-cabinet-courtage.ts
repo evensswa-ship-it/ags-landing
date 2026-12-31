@@ -15,7 +15,7 @@ export const coutRessaisieExtranets: Article = {
   lede:
     'Dans un cabinet de courtage en assurance, obtenir un tarif comparé veut souvent dire saisir cinq fois les mêmes informations sur cinq extranets différents. Personne ne le chiffre, parce que « ça fait partie du métier ». Faisons le calcul.',
   published: '2026-11-10',
-  updated: '2026-11-10',
+  updated: '2026-12-31',
   readingMinutes: 6,
   blocks: [
     {
@@ -119,7 +119,7 @@ export const coutRessaisieExtranets: Article = {
     },
     {
       type: 'p',
-      text: 'La première étape consiste à refaire le calcul ci-dessus avec vos vrais chiffres. C’est exactement ce que nous faisons pendant le diagnostic gratuit : 45 minutes pour repérer où votre cabinet perd du temps, et combien cela vous coûte réellement.',
+      text: 'La première étape consiste à refaire le calcul ci-dessus avec vos vrais chiffres. Notre calculateur gratuit le fait en 2 minutes. Une mission de conseil va plus loin : elle repère où votre cabinet perd du temps et ce qu’il est réaliste de récupérer.',
     },
     {
       type: 'signature',
@@ -129,7 +129,7 @@ export const coutRessaisieExtranets: Article = {
   landing: { label: 'Agents IA pour courtiers et CGP', href: '/courtiers' },
   closing: {
     title: 'Combien d’heures votre cabinet passe-t-il sur les extranets ?',
-    text: 'En 45 minutes, nous chiffrons avec vous le temps perdu en ressaisie et ce qu’il est réaliste de récupérer. Gratuit, sans engagement.',
-    label: 'Réserver mon diagnostic gratuit',
+    text: 'Dites-nous combien de devis vous traitez et sur quels extranets. Nous vous répondons sous 24 h.',
+    label: 'Présenter mon projet',
   },
 }

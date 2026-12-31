@@ -15,7 +15,7 @@ export const iaPromoteurParOuCommencer: Article = {
   lede:
     'Quand on parle d’IA avec un promoteur, le premier sujet qui sort est presque toujours le même : trouver de nouveaux CGP. Chez un promoteur constructeur régional, nous avons pris le temps de regarder tout le reste. À la fin de l’échange, c’est lui qui a reclassé ses priorités. Et pour que ce ne reste pas abstrait, nous vous montrons plus bas un agent au travail, écran par écran.',
   published: '2026-11-13',
-  updated: '2026-11-20',
+  updated: '2026-12-31',
   blocks: [
     {
       type: 'image',
@@ -168,7 +168,7 @@ export const iaPromoteurParOuCommencer: Article = {
   ],
   closing: {
     title: 'Envie de voir comment ça marche avec vos programmes ?',
-    text: 'En 45 minutes, nous regardons ensemble vos ventes, votre réseau de CGP et l’état de vos données, et nous vous montrons à quoi ressemblerait votre espace. Si un audit a du sens ensuite, il vous appartient, que vous travailliez avec nous ou non.',
+    text: 'Décrivez-nous vos ventes, votre réseau de CGP et l’état de vos données. Nous vous dirons par quoi commencer. Si une mission de conseil a du sens ensuite, le livrable vous appartient, que vous travailliez avec nous ou non.',
     label: 'Réserver un premier échange',
   },
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { site } from '@/data/site'
+import { seo, site } from '@/data/site'
 
 type PageInfo = { path: string; breadcrumb: string; meta: { title: string; description: string } }
 
@@ -19,13 +19,40 @@ export function pageMetadata({ path, meta }: PageInfo): Metadata {
   }
 }
 
-export function breadcrumbSchema({ path, breadcrumb }: PageInfo) {
+/** `parent` : page intermédiaire du fil d’Ariane (ex. Accompagnements). */
+export function breadcrumbSchema({ path, breadcrumb }: PageInfo, parent?: { path: string; breadcrumb: string }) {
+  const trail = [{ name: 'Accueil', item: site.url }]
+  if (parent) trail.push({ name: parent.breadcrumb, item: `${site.url}${parent.path}` })
+  trail.push({ name: breadcrumb, item: `${site.url}${path}` })
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: site.url },
-      { '@type': 'ListItem', position: 2, name: breadcrumb, item: `${site.url}${path}` },
-    ],
+    itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, ...step })),
+  }
+}
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}
+
+export function serviceSchema({ name, description, path, ...extra }: { name: string; description: string; path: string; [key: string]: unknown }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    serviceType: name,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: seo.areaServed,
+    url: `${site.url}${path}`,
+    ...extra,
   }
 }

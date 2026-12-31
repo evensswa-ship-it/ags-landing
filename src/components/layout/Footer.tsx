@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-night px-5 pb-10 pt-16 sm:px-8">
       <div className="mx-auto max-w-page">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_1.2fr_1fr_1fr]">
           <div>
             <Logo className="h-7 w-auto" />
             <p className="t-h3 mt-5">
@@ -17,18 +17,20 @@ export default function Footer() {
             <p className="t-small mt-5 text-mist">{footer.place}</p>
           </div>
 
-          <nav aria-label={footer.pagesLabel}>
-            <h2 className="t-small font-semibold text-ink">{footer.pagesLabel}</h2>
-            <ul className="t-small mt-4 grid gap-3">
-              {footer.pages.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {footer.groups.map((group) => (
+            <nav key={group.label} aria-label={group.label}>
+              <h2 className="t-small font-semibold text-ink">{group.label}</h2>
+              <ul className="t-small mt-4 grid gap-3">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
 
           <nav aria-label={footer.legalLabel}>
             <h2 className="t-small font-semibold text-ink">{footer.legalLabel}</h2>

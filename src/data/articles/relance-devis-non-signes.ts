@@ -1,12 +1,12 @@
 import type { Article } from '../blog'
-import { site } from '../site'
+import { cta } from '../site'
 
 export const relanceDevisNonSignes: Article = {
   slug: 'relance-devis-non-signes',
   meta: {
     title: 'Relance des devis non signés : la méthode avec un agent IA',
     description:
-      'Vos devis sans réponse dorment dans la boîte d’envoi. Un agent IA les suit et prépare chaque relance, vous validez. Diagnostic gratuit 45 min.',
+      'Vos devis sans réponse dorment dans la boîte d’envoi. Un agent IA les suit et prépare chaque relance, vous validez. Méthode et exemple.',
   },
   category: 'Commercial',
   title: {
@@ -16,7 +16,7 @@ export const relanceDevisNonSignes: Article = {
   lede:
     'Vendredi, 17 h. Vous avez envoyé huit devis cette semaine. Deux sont signés, les autres attendent une réponse qui ne viendra peut-être jamais, faute de relance. La relance des devis non signés est rarement oubliée par négligence : elle passe simplement après l’urgence du jour.',
   published: '2026-12-18',
-  updated: '2026-12-18',
+  updated: '2026-12-31',
   readingMinutes: 4,
   blocks: [
     { type: 'h2', text: 'Ce que coûte un devis jamais relancé' },
@@ -63,8 +63,8 @@ export const relanceDevisNonSignes: Article = {
     },
     {
       type: 'cta',
-      text: 'Quel processus vous fait perdre le plus de temps ? Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-      link: { label: 'Réserver mon diagnostic gratuit', href: site.calendly },
+      text: 'Quel processus vous fait perdre le plus de temps ? Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+      link: cta.project,
     },
     { type: 'h2', text: 'Les garde-fous : l’agent prépare, vous décidez' },
     {
@@ -126,7 +126,7 @@ export const relanceDevisNonSignes: Article = {
         {
           question: 'Je n’ai pas le temps de mettre ça en place.',
           answer:
-            'C’est l’objet du diagnostic gratuit : 45 minutes pour chiffrer ce que vos devis sans réponse représentent et voir si un agent vaut la peine. Si ce n’est pas le cas, nous vous le disons.',
+            'Commencez par compter vos devis sans réponse et ce qu’ils représentent. Si un agent ne vaut pas la peine, nous vous le disons.',
         },
       ],
     },
@@ -137,7 +137,7 @@ export const relanceDevisNonSignes: Article = {
   ],
   closing: {
     title: 'Quel processus vous fait perdre le plus de temps ?',
-    text: 'Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-    label: 'Réserver mon diagnostic gratuit',
+    text: 'Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+    label: 'Présenter mon projet',
   },
 }

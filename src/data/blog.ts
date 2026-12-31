@@ -51,7 +51,7 @@ export type Article = {
   readingMinutes?: number
   /** Lien vers la page de la cible (ex. /courtiers), affiché sous le corps de l'article. */
   landing?: { label: string; href: string }
-  /** Appel final propre à l’article ; sinon celui du blog. Le bouton mène toujours au diagnostic. */
+  /** Appel final propre à l’article ; sinon celui du blog. Le bouton mène toujours au formulaire de contact. */
   closing?: { title: string; text: string; label: string }
 }
 
@@ -66,7 +66,7 @@ export function fullTitle(article: Article) {
 export const blog = {
   path: '/blog',
   rss: '/blog/rss.xml',
-  breadcrumb: 'Blog',
+  breadcrumb: 'Blog et veille IA',
   meta: {
     title: 'Blog : agents IA et processus des PME · AGS & Co',
     description:
@@ -74,7 +74,7 @@ export const blog = {
   },
   title: { lead: 'Le blog.', rest: 'Des méthodes, pas des promesses.' },
   intro:
-    'Comment chiffrer ce qui prend du temps, par où commencer et ce qu’un collaborateur IA change concrètement dans une PME. Un nouvel article chaque semaine.',
+    'Comment chiffrer ce qui prend du temps, par où commencer et ce qu’un collaborateur IA change concrètement dans une PME. De nouveaux articles chaque semaine.',
   labels: {
     author: 'Evens Augustin',
     authorRole: 'Fondateur d’AGS & Co',
@@ -88,8 +88,8 @@ export const blog = {
   },
   closing: {
     title: { lead: 'Quel processus vous fait perdre du temps aujourd’hui ?' },
-    text: 'Diagnostic initial gratuit : 45 minutes pour comprendre votre besoin, repérer ce qui vous freine et voir s’il y a un sujet à creuser.',
-    primary: cta.primary,
+    text: 'Décrivez-le en quelques lignes, ou estimez d’abord ce qu’il vous coûte. Nous vous répondons sous 24 h.',
+    primary: cta.project,
     secondary: cta.calculator,
   },
 }

@@ -1,14 +1,25 @@
+import type { IntentEvent, SujetId } from '@/data/sujets'
+
 /**
- * Événements GA4. Sans gtag (script pas encore chargé, bloqueur) : rien n’est envoyé.
+ * Événements GA4. Sans gtag après quelques secondes (bloqueur) : rien n’est envoyé.
  * Le consentement reste géré par Google Consent Mode : refusé, GA4 ne dépose aucun cookie.
+ *
+ * Intentions (clics) et conversions sont distinctes : `generate_lead` ne part qu’après
+ * l’envoi réussi d’un formulaire.
  */
 export type TrackEvent =
+  | { name: IntentEvent; params: { from: string } }
   | { name: 'diagnostic_click'; params: { from: string } }
   | { name: 'calculator_result'; params: { processus: string } }
   | { name: 'diag_result'; params: { src: string } }
-  | { name: 'generate_lead'; params: { form: 'calculateur' | 'contact' | 'diag' } }
+  | { name: 'generate_lead'; params: { form: 'calculateur' | 'contact' | 'diag' | 'atelier'; sujet?: SujetId } }
 
-export function track({ name, params }: TrackEvent) {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
-  window.gtag('event', name, params)
+/** gtag arrive juste après la première interaction : un clic immédiat attend qu’il soit prêt. */
+const RETRY_MS = 500
+const MAX_RETRIES = 10
+
+export function track({ name, params }: TrackEvent, attempt = 0) {
+  if (typeof window === 'undefined') return
+  if (typeof window.gtag === 'function') window.gtag('event', name, params)
+  else if (attempt < MAX_RETRIES) window.setTimeout(() => track({ name, params } as TrackEvent, attempt + 1), RETRY_MS)
 }

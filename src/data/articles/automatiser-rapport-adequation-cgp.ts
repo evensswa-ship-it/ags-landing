@@ -1,12 +1,12 @@
 import type { Article } from '../blog'
-import { site } from '../site'
+import { cta } from '../site'
 
 export const automatiserRapportAdequationCgp: Article = {
   slug: 'automatiser-rapport-adequation-cgp',
   meta: {
     title: 'Automatiser le rapport d’adéquation du CGP avec l’IA',
     description:
-      'Compte-rendu, lettre de mission, rapport d’adéquation : un agent IA les prépare après le rendez-vous, vous validez et signez. Diagnostic gratuit 45 min.',
+      'Compte-rendu, lettre de mission, rapport d’adéquation : un agent IA les prépare après le rendez-vous, vous validez et signez. Exemple et méthode pour CGP.',
   },
   category: 'Gestion de patrimoine',
   title: {
@@ -16,7 +16,7 @@ export const automatiserRapportAdequationCgp: Article = {
   lede:
     'Jeudi, 18 h. Le rendez-vous avec votre client s’est bien passé : objectifs clarifiés, profil de risque discuté, recommandation formulée. Il vous reste le compte-rendu, le recueil d’informations à compléter, la lettre de mission et le rapport d’adéquation. Automatiser le rapport d’adéquation d’un CGP ne veut pas dire confier le conseil à une machine : cela veut dire ne plus passer sa soirée à mettre en forme ce que vous avez déjà dit.',
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-31',
   readingMinutes: 6,
   blocks: [
     {
@@ -97,8 +97,8 @@ export const automatiserRapportAdequationCgp: Article = {
     },
     {
       type: 'cta',
-      text: 'Quel processus vous fait perdre le plus de temps ? Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-      link: { label: 'Réserver mon diagnostic gratuit', href: site.calendly },
+      text: 'Quel processus vous fait perdre le plus de temps ? Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+      link: cta.project,
     },
     { type: 'h2', text: 'Les garde-fous : l’agent prépare, le CGP décide' },
     {
@@ -172,7 +172,7 @@ export const automatiserRapportAdequationCgp: Article = {
   landing: { label: 'Agents IA pour courtiers et CGP', href: '/courtiers' },
   closing: {
     title: 'Quel processus vous fait perdre le plus de temps ?',
-    text: 'Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-    label: 'Réserver mon diagnostic gratuit',
+    text: 'Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+    label: 'Présenter mon projet',
   },
 }

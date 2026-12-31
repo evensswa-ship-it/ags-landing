@@ -1,7 +1,10 @@
 'use client'
 
+import { useSearchParams } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 import { contact } from '@/data/contact'
+import { findSujet, sujets, type SujetId } from '@/data/sujets'
+import { acquisitionFields } from '@/lib/acquisition'
 import { track } from '@/lib/analytics'
 
 const { form } = contact
@@ -12,16 +15,26 @@ const labelClass = 'grid gap-2 t-small font-medium text-ink'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
-export default function ContactForm() {
+/** Formulaire prérempli par `?sujet=`. À placer dans un <Suspense> (lecture de l’adresse côté navigateur). */
+export function ContactFormFromUrl() {
+  const sujet = findSujet(useSearchParams().get('sujet'))
+  // `key` : un nouveau lien « sujet » remet le formulaire sur le bon choix.
+  return <ContactForm key={sujet.id} initial={sujet.id} />
+}
+
+export default function ContactForm({ initial = 'projet' }: { initial?: SujetId }) {
   const [status, setStatus] = useState<Status>('idle')
+  const [sujetId, setSujetId] = useState<string>(initial)
+  const sujet = findSujet(sujetId)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setStatus('sending')
-    const data: Record<string, string> = { _subject: form.subject }
+    const data: Record<string, string> = { ...acquisitionFields(), _subject: `${form.subject} · ${sujet.label}` }
     new FormData(event.currentTarget).forEach((value, key) => {
       data[key] = String(value)
     })
+    data.sujet = sujet.label
     try {
       const response = await fetch(form.endpoint, {
         method: 'POST',
@@ -29,7 +42,7 @@ export default function ContactForm() {
         body: JSON.stringify(data),
       })
       setStatus(response.ok ? 'success' : 'error')
-      if (response.ok) track({ name: 'generate_lead', params: { form: 'contact' } })
+      if (response.ok) track({ name: 'generate_lead', params: { form: 'contact', sujet: sujet.id } })
     } catch {
       setStatus('error')
     }
@@ -45,6 +58,23 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5">
+      <label className={labelClass}>
+        {form.fields.sujet}
+        <select
+          className={fieldClass}
+          name="sujet"
+          required
+          value={sujet.id}
+          onChange={(event) => setSujetId(event.target.value)}
+        >
+          {sujets.map((option) => (
+            <option key={option.id} value={option.id}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <label className={labelClass}>
           {form.fields.firstName}
@@ -58,22 +88,13 @@ export default function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className={labelClass}>
-          {form.fields.audience}
-          <select className={fieldClass} name="audience" required defaultValue="">
-            <option value="" disabled>
-              {form.placeholder}
-            </option>
-            {form.audience.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          {form.fields.company}
+          <input className={fieldClass} name="company" autoComplete="organization" required />
         </label>
         <label className={labelClass}>
           {form.fields.size}
-          <select className={fieldClass} name="size" required defaultValue="">
-            <option value="" disabled>
+          <select className={fieldClass} name="size" defaultValue="">
+            <option value="">
               {form.placeholder}
             </option>
             {form.sizes.map((option) => (
@@ -86,7 +107,7 @@ export default function ContactForm() {
       </div>
 
       <label className={labelClass}>
-        {form.fields.message}
+        {sujet.message}
         <textarea className={`${fieldClass} min-h-36 resize-y py-3`} name="message" required />
       </label>
 
@@ -104,7 +125,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex min-h-12 items-center justify-center justify-self-start rounded-pill border border-mist/40 px-6 font-medium text-ink transition-colors duration-200 hover:border-ink disabled:opacity-60"
+        className="inline-flex min-h-12 items-center justify-center justify-self-start rounded-pill bg-signal px-6 text-[1rem] font-semibold text-night transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
       >
         {status === 'sending' ? form.sending : form.submit}
       </button>

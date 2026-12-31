@@ -12,7 +12,7 @@ export default function Nav() {
           <Logo className="h-7 w-auto" />
         </Link>
 
-        <nav aria-label={nav.mainLabel} className="hidden items-center gap-8 lg:flex">
+        <nav aria-label={nav.mainLabel} className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
           {nav.links.map((link) => (
             <Link
               key={link.href}
@@ -22,14 +22,14 @@ export default function Nav() {
               {link.label}
             </Link>
           ))}
-          <Button href={cta.primary.href} className="min-h-10 px-5 text-[0.9375rem]">
-            {cta.primary.label}
+          <Button href={cta.project.href} className="min-h-10 px-5 text-[0.9375rem]">
+            {cta.project.label}
           </Button>
         </nav>
 
         <MobileMenu
           links={nav.links}
-          cta={cta.primary}
+          cta={cta.project}
           openLabel={nav.menuLabel}
           closeLabel={nav.closeLabel}
         />

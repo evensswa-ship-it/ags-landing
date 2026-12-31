@@ -5,12 +5,23 @@ import { useEffect, useState } from 'react'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { MicrosoftClarity } from '@/components/MicrosoftClarity'
 import { site } from '@/data/site'
+import { findSujet, type IntentEvent } from '@/data/sujets'
+import { captureAcquisition, persistAcquisition } from '@/lib/acquisition'
 import { track } from '@/lib/analytics'
 
 const WAKE_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'] as const
 const FALLBACK_DELAY_MS = 8000
 /** Nom du service Clarity dans la configuration Axeptio (choix du visiteur). */
 const AXEPTIO_CLARITY_VENDOR = 'clarity'
+const AXEPTIO_ANALYTICS_VENDOR = 'google_analytics'
+
+/** Intention portée par un lien interne : formulaire de contact (selon le sujet) ou inscription à un atelier. */
+function intentOf(link: HTMLAnchorElement): IntentEvent | null {
+  if (link.origin !== window.location.origin) return null
+  if (link.pathname === '/contact') return findSujet(new URLSearchParams(link.search).get('sujet')).event
+  if (link.pathname === '/ateliers-ia' && link.hash) return 'workshop_interest'
+  return null
+}
 
 type AxeptioChoices = Record<string, boolean>
 type AxeptioSdk = { on: (event: 'cookies:complete', callback: (choices: AxeptioChoices) => void) => void }
@@ -44,20 +55,31 @@ export default function ThirdParties({
     if (!axeptioId) return
     window._axcb = window._axcb || []
     window._axcb.push((sdk) => {
-      sdk.on('cookies:complete', (choices) => setClarityAllowed(Boolean(choices[AXEPTIO_CLARITY_VENDOR])))
+      sdk.on('cookies:complete', (choices) => {
+        setClarityAllowed(Boolean(choices[AXEPTIO_CLARITY_VENDOR]))
+        persistAcquisition(Boolean(choices[AXEPTIO_ANALYTICS_VENDOR]))
+      })
     })
   }, [axeptioId])
 
-  // Clic vers la prise de rendez-vous, où qu'il soit sur le site.
+  // Provenance de la visite, gardée en mémoire.
+  useEffect(() => captureAcquisition(), [])
+
+  // Clics d’intention, où qu’ils soient sur le site. En phase de capture : la page d’origine est encore affichée.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a[href]')
-      if (link instanceof HTMLAnchorElement && link.href.startsWith(site.calendly)) {
-        track({ name: 'diagnostic_click', params: { from: window.location.pathname } })
+      if (!(link instanceof HTMLAnchorElement)) return
+      const params = { from: window.location.pathname }
+      if (link.href.startsWith(site.calendly)) {
+        track({ name: 'diagnostic_click', params })
+        return
       }
+      const intent = intentOf(link)
+      if (intent) track({ name: intent, params })
     }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
   }, [])
 
   useEffect(() => {

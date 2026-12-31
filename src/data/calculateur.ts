@@ -8,7 +8,7 @@ import { contact } from './contact'
  */
 export const calculateur = {
   path: cta.calculator.href,
-  breadcrumb: 'Calculateur',
+  breadcrumb: 'Calculateur de rentabilité',
   meta: {
     title: 'Combien coûte votre processus ? Calculateur · AGS & Co',
     description:
@@ -98,8 +98,8 @@ export const calculateur = {
   },
   lead: {
     title: 'Parlons de ce résultat.',
-    text: 'En 45 minutes, on regarde ensemble ce qui est vraiment récupérable sur ce processus. Gratuit et sans engagement.',
-    primary: cta.primary,
+    text: 'Dites-nous en quelques mots comment ce processus fonctionne. Nous vous dirons ce qui paraît récupérable, et ce qui ne l’est pas.',
+    primary: cta.project,
     endpoint: contact.form.endpoint,
     subject: 'Calculateur — estimation du coût d’un processus',
     fields: {

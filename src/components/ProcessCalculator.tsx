@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
 import { calculateur } from '@/data/calculateur'
+import { acquisitionFields } from '@/lib/acquisition'
 import { track } from '@/lib/analytics'
 
 const { form, results, lead } = calculateur
@@ -140,7 +141,7 @@ export default function ProcessCalculator() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setStatus('sending')
-    const data: Record<string, string> = { _subject: lead.subject }
+    const data: Record<string, string> = { ...acquisitionFields(), _subject: lead.subject }
     new FormData(event.currentTarget).forEach((value, key) => {
       data[key] = String(value)
     })

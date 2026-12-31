@@ -1,4 +1,5 @@
 import { cta } from './site'
+import { contactHref } from './sujets'
 
 /**
  * Page /courtiers : destination des articles de la série « courtage en assurance et CGP ».
@@ -11,7 +12,7 @@ export const courtiers = {
   meta: {
     title: 'Agents IA pour cabinets de courtage et CGP · AGS & Co',
     description:
-      'Ressaisie, pièces, e-mails, conformité : un agent IA prépare le travail de votre cabinet, vous validez. Diagnostic gratuit de 45 minutes, sans engagement.',
+      'Ressaisie, pièces, e-mails, conformité : un agent IA prépare le travail de votre cabinet, vous validez. Conseil, ateliers et intégration pour courtiers et CGP.',
   },
   serviceName: 'Agents IA pour cabinets de courtage en assurance et conseillers en gestion de patrimoine',
   audience: 'Cabinets de courtage en assurance et conseillers en gestion de patrimoine',
@@ -21,7 +22,7 @@ export const courtiers = {
     title: { lead: 'Moins de ressaisie, plus de conseil.', rest: 'L’agent prépare, vous décidez.' },
     intro:
       'Un agent IA prend en charge le travail répétitif de votre cabinet : il lit les pièces, prépare les dossiers, trie les e-mails, relance. Le conseil, la validation et la signature restent à vous.',
-    primary: { label: 'Réserver mon diagnostic gratuit', href: cta.primary.href },
+    primary: { label: 'Présenter mon projet', href: contactHref('integration') },
   },
 
   pains: {
@@ -103,12 +104,12 @@ export const courtiers = {
     title: { lead: 'Par où commencer ?', rest: 'Par vos vrais dossiers.' },
     steps: [
       {
-        title: 'Diagnostic gratuit',
-        text: '45 minutes en visio, sans engagement. On repère le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
+        title: 'Un échange sur votre cabinet',
+        text: 'Vous nous décrivez votre semaine et vos logiciels. Nous vous disons s’il y a un sujet, et par quel processus commencer.',
       },
       {
-        title: 'Atelier d’idéation IA',
-        text: 'Trois jours avec votre cabinet : on regarde vos vrais dossiers et vos logiciels, on cartographie vos processus et on classe les cas où un agent vous ferait gagner le plus de temps.',
+        title: 'Conseil et feuille de route',
+        text: 'On regarde vos vrais dossiers et vos logiciels, on chiffre le temps passé et on classe les cas où un agent vous ferait gagner le plus de temps.',
       },
       {
         title: 'Intégration',
@@ -128,7 +129,7 @@ export const courtiers = {
     {
       question: 'L’IA, est-ce vraiment pour un cabinet comme le nôtre ?',
       answer:
-        'C’est le but du diagnostic : voir sur vos vrais dossiers si un agent vous fait gagner du temps. Si ce n’est pas le cas, on vous le dit.',
+        'On le vérifie sur vos vrais dossiers avant de construire quoi que ce soit. Si un agent ne vous fait pas gagner de temps, on vous le dit.',
     },
     {
       question: 'Nous avons déjà un comparateur et un logiciel de gestion.',
@@ -153,7 +154,8 @@ export const courtiers = {
 
   closing: {
     title: { lead: 'Quel processus vous fait perdre le plus de temps ?' },
-    text: 'Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-    primary: { label: 'Réserver mon diagnostic gratuit', href: cta.primary.href },
+    text: 'Décrivez-le en quelques lignes. Nous vous répondons sous 24 h. Vous animez un réseau de courtiers ou de CGP ? Nous pouvons aussi intervenir auprès de vos membres.',
+    primary: { label: 'Présenter mon projet', href: contactHref('integration') },
+    secondary: cta.workshopNetwork,
   },
 }

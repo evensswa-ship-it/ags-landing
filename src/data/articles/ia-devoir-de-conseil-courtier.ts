@@ -1,12 +1,12 @@
 import type { Article } from '../blog'
-import { site } from '../site'
+import { cta } from '../site'
 
 export const iaDevoirDeConseilCourtier: Article = {
   slug: 'ia-devoir-de-conseil-courtier',
   meta: {
     title: 'IA et devoir de conseil (DDA) : ce que garde le courtier',
     description:
-      'DDA, RGPD, AI Act : comment un agent IA prépare vos dossiers sans toucher à votre devoir de conseil. Le courtier décide. Diagnostic gratuit de 45 min.',
+      'DDA, RGPD, AI Act : comment un agent IA prépare vos dossiers sans toucher à votre devoir de conseil. Le courtier décide et signe.',
   },
   category: 'Courtage en assurance',
   title: {
@@ -16,7 +16,7 @@ export const iaDevoirDeConseilCourtier: Article = {
   lede:
     'Vendredi, 18 h. Il reste trois fiches conseil à compléter avant le week-end, et vous vous demandez si l’IA dont tout le monde parle pourrait les faire à votre place. Puis une question vous arrête : et mon devoir de conseil, si c’est une machine qui écrit ? Bonne question. La réponse tient en une règle : l’agent prépare, le courtier décide.',
   published: '2026-11-16',
-  updated: '2026-11-16',
+  updated: '2026-12-31',
   readingMinutes: 7,
   blocks: [
     {
@@ -96,8 +96,8 @@ export const iaDevoirDeConseilCourtier: Article = {
     },
     {
       type: 'cta',
-      text: 'Quel processus vous fait perdre le plus de temps ? Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-      link: { label: 'Réserver mon diagnostic gratuit', href: site.calendly },
+      text: 'Quel processus vous fait perdre le plus de temps ? Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+      link: cta.project,
     },
     { type: 'h2', text: 'Les garde-fous : ce qui protège votre devoir de conseil' },
     {
@@ -163,7 +163,7 @@ export const iaDevoirDeConseilCourtier: Article = {
         {
           question: 'L’IA, ce n’est pas pour un cabinet comme le nôtre ?',
           answer:
-            'C’est justement l’objet du diagnostic gratuit : regarder vos vrais dossiers et voir si un agent vous fait gagner du temps. Si ce n’est pas le cas, on vous le dit.',
+            'On le vérifie sur vos vrais dossiers avant de construire quoi que ce soit. Si un agent ne vous fait pas gagner de temps, on vous le dit.',
         },
       ],
     },
@@ -175,7 +175,7 @@ export const iaDevoirDeConseilCourtier: Article = {
   landing: { label: 'Agents IA pour courtiers et CGP', href: '/courtiers' },
   closing: {
     title: 'Quel processus vous fait perdre le plus de temps ?',
-    text: 'Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-    label: 'Réserver mon diagnostic gratuit',
+    text: 'Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+    label: 'Présenter mon projet',
   },
 }

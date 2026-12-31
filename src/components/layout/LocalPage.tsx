@@ -5,36 +5,17 @@ import JsonLd from '@/components/ui/JsonLd'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
 import OfferLadder from '@/components/visuals/OfferLadder'
-import { casUsage } from '@/data/cas-usage'
+import UseCaseCard from '@/components/visuals/UseCaseCard'
+import { ladderLabels, piliers, pillarsTeaser } from '@/data/accompagnements'
 import { localLabels, type LocalPageData } from '@/data/local'
-import { ladderLabels, offers, offersTeaser } from '@/data/offres'
-import { seo, site } from '@/data/site'
-import { breadcrumbSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/seo'
 
 /** Page locale (Normandie, Paris) : même trame, textes propres à chaque territoire. */
 export default function LocalPage({ data }: { data: LocalPageData }) {
-  const { labels } = casUsage
   const schemas = [
     breadcrumbSchema(data),
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: data.serviceName,
-      description: data.meta.description,
-      serviceType: seo.serviceType,
-      provider: { '@id': `${site.url}/#organization` },
-      areaServed: data.area,
-      url: `${site.url}${data.path}`,
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: data.faq.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-      })),
-    },
+    serviceSchema({ name: data.serviceName, description: data.meta.description, path: data.path, areaServed: data.area }),
+    faqSchema(data.faq),
   ]
 
   return (
@@ -74,27 +55,7 @@ export default function LocalPage({ data }: { data: LocalPageData }) {
         <Title id="cases-title" stacked className="max-w-[24ch]" {...localLabels.casesTitle} />
         <div className="mt-14 grid gap-14">
           {data.cases.map((item) => (
-            <article key={item.title} className="border-t border-line pt-7">
-              <h3 className="t-h3">{item.title}</h3>
-              <dl className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8">
-                <div>
-                  <dt className="t-small font-medium text-mist">{labels.problem}</dt>
-                  <dd className="mt-2 text-ink">{item.problem}</dd>
-                </div>
-                <div>
-                  <dt className="t-small font-medium text-signal">{labels.agent}</dt>
-                  <dd className="mt-2 text-ink">{item.agent}</dd>
-                </div>
-                <div>
-                  <dt className="t-small font-medium text-human">{labels.human}</dt>
-                  <dd className="mt-2 text-ink">{item.human}</dd>
-                </div>
-                <div>
-                  <dt className="t-small font-medium text-mist">{labels.metric}</dt>
-                  <dd className="mt-2 text-ink">{item.metric}</dd>
-                </div>
-              </dl>
-            </article>
+            <UseCaseCard key={item.title} item={item} />
           ))}
         </div>
         <Button href={localLabels.casesLink.href} variant="link" className="mt-12">
@@ -103,17 +64,14 @@ export default function LocalPage({ data }: { data: LocalPageData }) {
       </Section>
 
       <Section tone="deep" labelledBy="offers-title">
-        <Title id="offers-title" stacked {...offersTeaser.title} />
-        <p className="t-lede mt-6 max-w-[38rem]">{offersTeaser.text}</p>
+        <Title id="offers-title" stacked {...pillarsTeaser.title} />
+        <p className="t-lede mt-6 max-w-[38rem]">{pillarsTeaser.text}</p>
         <div className="mt-12">
-          <OfferLadder offers={offers} labels={ladderLabels} variant="compact" headingLevel="h3" />
+          <OfferLadder items={piliers} labels={ladderLabels} variant="compact" headingLevel="h3" />
         </div>
         <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:gap-10">
-          <Button href={offersTeaser.link.href} variant="link">
-            {offersTeaser.link.label}
-          </Button>
-          <Button href={offersTeaser.secondary.href} variant="link">
-            {offersTeaser.secondary.label}
+          <Button href={pillarsTeaser.link.href} variant="link">
+            {pillarsTeaser.link.label}
           </Button>
         </div>
       </Section>

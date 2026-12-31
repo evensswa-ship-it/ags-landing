@@ -2,7 +2,7 @@ import { cta } from './site'
 
 export const gouvernance = {
   path: '/gouvernance',
-  breadcrumb: 'Gouvernance',
+  breadcrumb: 'Gouvernance et sécurité',
   meta: {
     title: 'IA de confiance et AI Act : notre gouvernance · AGS & Co',
     description:
@@ -111,12 +111,12 @@ export const gouvernance = {
     {
       title: 'Trajectoire européenne',
       text: "Notre objectif est de privilégier, quand c’est possible, des solutions hébergées en Europe. C’est une trajectoire, pas une promesse.",
-      more: "Chaque collaborateur IA est conçu en lisant le règlement européen sur l’IA (AI Act) : niveau de risque qualifié dès l’atelier, usages interdits écartés, personnes informées quand elles échangent avec une IA, contrôle humain et documentation tenus à jour.",
+      more: "Chaque collaborateur IA est conçu en lisant le règlement européen sur l’IA (AI Act) : niveau de risque qualifié dès l’étude du projet, usages interdits écartés, personnes informées quand elles échangent avec une IA, contrôle humain et documentation tenus à jour.",
     },
   ],
   closing: {
     title: { lead: 'Une question sur vos données ?', rest: 'Parlons-en.' },
-    primary: cta.primary,
-    secondary: cta.write,
+    primary: cta.project,
+    secondary: cta.services,
   },
 }

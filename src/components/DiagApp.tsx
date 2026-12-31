@@ -516,7 +516,7 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
                 <Title as="h2" size="h3" stacked {...diag.results.accompany.title} />
                 <p className="t-small text-mist">{diag.results.accompany.text}</p>
                 <div className="flex flex-wrap items-center gap-6">
-                  <Button href={site.calendly}>{cta.primary.label}</Button>
+                  <Button href={cta.project.href}>{cta.project.label}</Button>
                   <button type="button" onClick={restart} className={linkClass}>
                     {diag.results.restart}
                   </button>

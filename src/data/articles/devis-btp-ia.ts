@@ -1,12 +1,12 @@
 import type { Article } from '../blog'
-import { site } from '../site'
+import { cta } from '../site'
 
 export const devisBtpIa: Article = {
   slug: 'devis-btp-ia',
   meta: {
     title: 'Devis BTP avec l’IA : chiffrer sans y passer ses soirées',
     description:
-      'Un agent IA lit la demande, reprend vos prix et prépare le devis de chantier. Vous chiffrez les points sensibles et validez. Diagnostic gratuit 45 min.',
+      'Un agent IA lit la demande, reprend vos prix et prépare le devis de chantier. Vous chiffrez les points sensibles et validez. Méthode et exemple chiffré.',
   },
   category: 'BTP',
   title: {
@@ -16,7 +16,7 @@ export const devisBtpIa: Article = {
   lede:
     'Dimanche, 21 h. La semaine s’est passée sur les chantiers, et trois demandes attendent encore leur prix. Il faut relire les notes de visite, retrouver un chantier comparable, reprendre les tarifs. Préparer un devis BTP avec l’IA ne consiste pas à lui confier vos prix : c’est lui laisser la préparation, et garder la décision.',
   published: '2026-12-28',
-  updated: '2026-12-28',
+  updated: '2026-12-31',
   readingMinutes: 5,
   blocks: [
     { type: 'h2', text: 'Ce que coûtent les devis faits le soir' },
@@ -60,8 +60,8 @@ export const devisBtpIa: Article = {
     },
     {
       type: 'cta',
-      text: 'Quel processus vous fait perdre le plus de temps ? Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-      link: { label: 'Réserver mon diagnostic gratuit', href: site.calendly },
+      text: 'Quel processus vous fait perdre le plus de temps ? Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+      link: cta.project,
     },
     { type: 'h2', text: 'Les garde-fous : l’agent prépare, vous fixez le prix' },
     {
@@ -113,7 +113,7 @@ export const devisBtpIa: Article = {
         {
           question: 'Nous avons déjà un logiciel de devis : faut-il en changer ?',
           answer:
-            'Non, le but est de partir de l’existant. L’agent prépare ce que vous saisissez aujourd’hui à la main, avec les prix que vous utilisez déjà. Le diagnostic sert aussi à vérifier comment il peut travailler avec votre logiciel.',
+            'Non, le but est de partir de l’existant. L’agent prépare ce que vous saisissez aujourd’hui à la main, avec les prix que vous utilisez déjà. L’étude du projet sert aussi à vérifier comment il peut travailler avec votre logiciel.',
         },
         {
           question: 'Et si l’agent se trompe dans une quantité ?',
@@ -134,7 +134,7 @@ export const devisBtpIa: Article = {
   ],
   closing: {
     title: 'Quel processus vous fait perdre le plus de temps ?',
-    text: 'Réservez votre diagnostic gratuit de 45 minutes, en visio et sans engagement. On repère ensemble le processus qui vous coûte le plus et on le chiffre. Vous repartez avec le chiffre, même si vous n’allez pas plus loin.',
-    label: 'Réserver mon diagnostic gratuit',
+    text: 'Décrivez-le en quelques lignes : les étapes, les outils, ce qui bloque. Nous vous répondons sous 24 h et nous vous disons si l’IA peut aider.',
+    label: 'Présenter mon projet',
   },
 }

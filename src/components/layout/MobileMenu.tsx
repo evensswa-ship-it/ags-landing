@@ -49,9 +49,12 @@ export default function MobileMenu({
               </li>
             ))}
           </ul>
-          <Button href={cta.href} className="mt-6 w-full">
-            {cta.label}
-          </Button>
+          {/* Le menu se ferme aussi quand on reste sur le site (page Contact). */}
+          <div onClick={() => setOpen(false)}>
+            <Button href={cta.href} className="mt-6 w-full">
+              {cta.label}
+            </Button>
+          </div>
         </nav>
       ) : null}
     </div>

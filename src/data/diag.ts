@@ -1,4 +1,4 @@
-import { cta } from './site'
+import { cta, site } from './site'
 import { contact } from './contact'
 
 /**
@@ -424,10 +424,10 @@ export const diag = {
       'Pas de collaborateur IA à ce stade : vos données et vos processus doivent d’abord tenir. C’est le chemin le plus court vers un gain réel.',
     labels: { why: 'Pourquoi', steps: 'Comment', effort: 'Temps à prévoir' },
     aiNotice:
-      'Synthèse rédigée avec l’IA à partir de vos réponses ; nous la reprenons avec vous lors du diagnostic initial.',
+      'Synthèse rédigée avec l’IA à partir de vos réponses ; à relire avec votre connaissance de l’entreprise.',
     accompany: {
       title: { lead: 'Aller plus vite,', rest: 'avec un regard extérieur.' },
-      text: 'En 45 minutes, on relit vos résultats avec vous, on ajuste les priorités et on voit ce qui mérite un accompagnement : acculturation, formation ou premier collaborateur IA.',
+      text: 'Envoyez-nous vos priorités en quelques lignes. Nous vous dirons ce qui mérite un accompagnement : atelier, conseil, intégration ou direction IA externalisée.',
     },
     restart: 'Refaire le diagnostic',
   },
@@ -449,14 +449,14 @@ export const diag = {
     title: { lead: 'Rapport de maturité IA,', rest: 'en cinq axes.' },
     preparedFor: 'Préparé pour',
     footer: 'AGS & Co · Rouen · Paris · agsandco.fr',
-    book: 'Réserver le diagnostic initial de 45 minutes :',
-    bookHref: cta.primary.href,
+    book: 'Présenter votre projet :',
+    bookHref: `${site.url}/contact`,
     /** Rapport PDF généré côté serveur et envoyé par email (src/lib/diag-pdf.tsx). */
     fileName: 'Diag-IA-AGS-and-Co.pdf',
     documentTitle: 'Diag IA · Rapport de maturité IA · AGS & Co',
     networkMention: 'Proposé par AGS & Co, membre du réseau',
     planIntro: 'Une action par semaine, dans cet ordre. La quatrième semaine, vous mesurez le chemin parcouru.',
-    cta: 'Réserver un diagnostic',
+    cta: 'Présenter mon projet',
     page: 'Page',
   },
 

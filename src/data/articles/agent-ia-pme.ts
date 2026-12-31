@@ -11,7 +11,7 @@ export const agentIaPme: Article = {
   lede:
     'On entend tout et son contraire sur les agents IA : qu’ils vont tout faire seuls, ou qu’ils ne servent qu’à rédiger des emails. Dans une PME, la réalité est plus simple et plus utile. Voici où passe la frontière.',
   published: '2026-11-09',
-  updated: '2026-11-09',
+  updated: '2026-12-31',
   blocks: [
     {
       type: 'image',
@@ -111,7 +111,7 @@ export const agentIaPme: Article = {
     {
       type: 'cta',
       text: 'Voyez ce qu’un collaborateur IA prend en charge dans chaque fonction : commercial, service client, administration et finance, opérations, direction.',
-      link: { label: 'Voir les cas d’usage', href: '/#cas-usage' },
+      link: { label: 'Voir les cas d’usage', href: '/cas-usage' },
     },
   ],
 }

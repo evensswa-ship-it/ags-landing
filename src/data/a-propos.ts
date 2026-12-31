@@ -1,28 +1,30 @@
+import { cta } from './site'
+
 export const aPropos = {
   path: '/a-propos',
-  breadcrumb: 'À propos',
+  breadcrumb: 'Le cabinet',
   meta: {
-    title: 'À propos : l’équipe AGS & Co, à Rouen et à Paris',
+    title: 'AGS & Co : cabinet de conseil IA à Rouen et à Paris',
     description:
-      'Evens et Naomie accompagnent les PME de Normandie et de Paris dans l’intégration de l’IA, en partant du terrain avant de parler de technologie.',
+      'Cabinet de conseil en transformation IA fondé par Evens Augustin : parcours, badges vérifiables, façon de travailler et partenariats. Rouen, Normandie et Paris.',
   },
   title: { lead: 'Comprendre votre terrain', rest: 'avant de parler technologie.' },
-  intro: 'AGS & Co est basé à Rouen et à Paris, et accompagne des PME.',
+  intro: 'AGS & Co est un cabinet de conseil en transformation IA. Nous conseillons les dirigeants de PME, nous sélectionnons les solutions avec eux et nous suivons leur mise en place.',
   people: [
     {
-      name: 'Evens',
-      role: 'Fondateur · Intégration IA & pilotage de projets',
-      photo: { src: '/team/evens-augustin.jpg', alt: "Portrait d’Evens" },
+      name: 'Evens Augustin',
+      role: 'Fondateur · Conseil IA et pilotage de projets',
+      photo: { src: '/team/evens-augustin.jpg', alt: 'Portrait d’Evens Augustin' },
       paragraphs: [
-        "Evens pilote l’intégration de l’IA chez les clients d’AGS & Co avec une double expertise : la gestion de projet et la technique.",
+        "Evens conseille les dirigeants et pilote leurs projets IA avec une double expertise : la gestion de projet et la technique.",
         "Chef de projet depuis plusieurs années, il a été PMO sur une migration cloud et sur des projets télécoms pour des acteurs normands et parisiens, puis a passé deux ans en mission au sein d’un grand acteur de l’assurance en Normandie. Cette expérience lui a montré ce qui fait réussir un projet dans une organisation exigeante : comprendre le terrain, préparer les données, prévoir les validations, accompagner les équipes.",
-        "Chez AGS & Co, il intervient dans l’atelier d’idéation, la conception des collaborateurs IA, leur connexion à vos outils et leur suivi dans la durée.",
-        "Son approche est simple : comprendre un processus avant d’y mettre de l’IA, et mesurer ce que l’on gagne.",
+        "Chez AGS & Co, il anime les ateliers, mène les missions de conseil, conçoit les intégrations avec vos équipes et assure la direction IA externalisée.",
+        "Son approche est simple : comprendre un processus avant d’y mettre de l’IA, mesurer ce que l’on gagne, et savoir dire non quand le projet ne vaut pas son prix.",
       ],
     },
     {
       name: 'Naomie',
-      role: 'Développement commercial & stratégie de marque',
+      role: 'Développement commercial et stratégie de marque',
       photo: { src: '/team/naomie.jpg', alt: 'Portrait de Naomie' },
       paragraphs: [
         "Naomie accompagne le développement commercial d’AGS & Co avec une double expertise : la communication et l’entrepreneuriat.",
@@ -32,37 +34,34 @@ export const aPropos = {
       ],
     },
   ],
-  partners: {
-    title: {
-      lead: 'Vous êtes ESN, cabinet de conseil, intégrateur ou expert métier ?',
-      rest: 'Travaillons ensemble.',
-    },
-    intro:
-      'Un collaborateur IA bien installé crée des besoins autour de lui : intégration, données, développement, maintenance. Nous ne faisons pas tout seuls : nous faisons appel à vous.',
-    gainsLabel: 'Ce que vous y gagnez',
-    gains: [
-      {
-        title: 'Des missions pour vos consultants',
-        text: 'Quand un de nos comptes a besoin de renfort, nous vous proposons d’y placer vos consultants.',
-      },
-      {
-        title: 'L’industrialisation, avec vous',
-        text: 'Une fois le premier cas validé, nous faisons appel à vos équipes pour le déployer à plus grande échelle et le maintenir.',
-      },
-      {
-        title: 'Une offre IA concrète pour vos clients',
-        text: 'Vos clients vous demandent de l’IA : vous leur proposez une démarche structurée, du diagnostic au suivi, sans monter une équipe dédiée.',
-      },
-    ],
-    itemsLabel: 'Trois façons de travailler ensemble',
+  principles: {
+    title: { lead: 'Notre façon', rest: 'de travailler.' },
     items: [
-      { title: "Apport d’affaires", text: 'Vous nous présentez un client, nous menons la mission.' },
-      { title: 'Co-intervention', text: 'Nous intervenons ensemble, chacun sur son métier.' },
-      {
-        title: 'Sous-traitance',
-        text: 'Nous réalisons la partie IA de votre mission, pour votre compte.',
-      },
+      { title: 'Indépendants', text: 'Nous ne revendons aucun logiciel. Notre conseil ne dépend pas de l’outil choisi.' },
+      { title: 'Concrets', text: 'Nous partons d’un travail réel, avec les personnes qui le font.' },
+      { title: 'Mesurés', text: 'Un indicateur est fixé avant de commencer. Il décide de la suite.' },
     ],
-    link: { label: 'Parlons partenariat', href: '/contact' },
+  },
+  partners: {
+    id: 'partenaires',
+    title: { lead: 'Partenaires et prescripteurs :', rest: 'travaillons ensemble.' },
+    intro:
+      'Une PME qui adopte l’IA a besoin de plusieurs métiers. Si vos clients ou vos membres se posent ces questions, nous pouvons y répondre à vos côtés.',
+    audienceLabel: 'Avec qui nous souhaitons échanger',
+    audience: [
+      { title: 'Réseaux de dirigeants', text: 'Un atelier ou une intervention pour vos membres.' },
+      { title: 'Cabinets de conseil', text: 'Un regard IA dans vos missions, sous votre marque ou à vos côtés.' },
+      { title: 'Experts métiers', text: 'Votre connaissance du terrain, notre pratique de l’IA.' },
+      { title: 'ESN et intégrateurs', text: 'Le cadrage chez nous, le développement ou la maintenance chez vous.' },
+      { title: 'Professionnels du financement', text: 'Des projets mieux préparés avant de vous être présentés.' },
+      { title: 'Organismes de formation', text: 'Des ateliers IA conçus avec vos équipes pédagogiques.' },
+    ],
+    itemsLabel: 'Trois façons de procéder',
+    items: [
+      { title: 'Mise en relation', text: 'Vous nous présentez une entreprise, nous menons la mission.' },
+      { title: 'Co-intervention', text: 'Nous intervenons ensemble, chacun sur son métier.' },
+      { title: 'Sous-traitance', text: 'Nous réalisons la partie IA de votre mission, pour votre compte.' },
+    ],
+    link: cta.partner,
   },
 }

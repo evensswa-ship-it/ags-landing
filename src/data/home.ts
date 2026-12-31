@@ -1,53 +1,67 @@
 import { cta } from './site'
 
 export const hero = {
-  eyebrow: "Collaborateurs IA · PME · Rouen & Paris",
-  title: { lead: "L’IA au travail.", rest: 'Sous contrôle.' },
+  eyebrow: 'Cabinet de conseil en transformation IA · Rouen & Paris',
+  title: { lead: 'Faites de l’intelligence artificielle un levier de croissance', rest: 'pour votre entreprise.' },
   subtitle:
-    "AGS & Co aide les entreprises à récupérer du temps et à augmenter leur capacité opérationnelle grâce à des collaborateurs IA : des experts métiers augmentés, formés à vos processus et à vos outils. Vos équipes gardent les décisions. Chaque gain est mesuré.",
-  primary: cta.primary,
-  secondary: cta.diag,
-  note: 'Diagnostic initial gratuit · 45 min · sans engagement',
-  flowLabel: "Exemple : un client demande un devis par email",
+    'Nous accompagnons les dirigeants et leurs équipes dans l’adoption de l’IA, de la maîtrise des outils au déploiement de solutions métiers.',
+  primary: cta.services,
+  secondary: cta.workshop,
+  /** Déroulement d’une mission : à ne pas confondre avec les quatre situations de la section suivante. */
+  flowLabel: 'Comment se déroule une mission',
   flow: [
-    { label: 'Le client demande un devis' },
-    { label: "L’IA prépare le devis avec vos tarifs" },
-    { label: 'Vous validez', human: true },
-    { label: 'Le devis part, tout est tracé' },
-  ],
-  metrics: [
-    { label: 'Avant', value: '45 min' },
-    { label: 'Avec AGS', value: '8 min' },
-    { label: 'Ressaisies', value: '0' },
+    { label: 'Votre besoin, vu sur le terrain' },
+    { label: 'Les options comparées et chiffrées' },
+    { label: 'Vous décidez', human: true },
+    { label: 'On met en œuvre et on mesure' },
   ],
 }
 
-export const links = [cta.governance]
+/** Section 3 : les ateliers, en version courte. Le détail est sur /ateliers-ia. */
+export const workshops = {
+  title: { lead: 'Une demi-journée pour y voir clair,', rest: 'entre dirigeants.' },
+  text: 'Vous pratiquez sur vos propres sujets, avec les outils du moment, et vous repartez avec trois actions à lancer.',
+  cardLabel: 'Atelier interentreprises',
+  cardLink: { label: 'Voir le programme', href: '/ateliers-ia' },
+  other: {
+    label: 'Deux autres formats, sur devis',
+    items: [
+      { title: 'Dans votre entreprise', text: 'Le contenu part de vos outils et de vos processus.', link: cta.workshopCompany },
+      { title: 'Pour votre réseau', text: 'Clubs de dirigeants, associations, fédérations, prescripteurs.', link: cta.workshopNetwork },
+    ],
+  },
+}
 
 export const about = {
-  title: { lead: "Comprendre votre terrain", rest: "avant de parler technologie." },
+  title: { lead: 'Qui vous accompagne.' } as { lead: string; rest?: string },
   people: [
     {
-      name: "Evens",
-      role: "Fondateur · Intégration IA & pilotage de projets",
-      bio: "Chef de projet depuis plusieurs années, dont deux ans au sein d’un grand acteur de l’assurance. Il conçoit et pilote l’intégration des collaborateurs IA dans vos outils.",
-      photo: { src: "/team/evens-augustin.jpg", alt: "Portrait d’Evens" },
+      name: 'Evens Augustin',
+      role: 'Fondateur · Conseil IA et pilotage de projets',
+      bio: 'Chef de projet, il a suivi une migration cloud et des projets télécoms pour des acteurs normands et parisiens, puis a passé deux ans en mission chez un grand acteur de l’assurance.',
+      photo: { src: '/team/evens-augustin.jpg', alt: 'Portrait d’Evens Augustin' },
     },
     {
-      name: "Naomie",
-      role: "Développement commercial & stratégie de marque",
-      bio: "Ancienne dirigeante de l’agence de communication DesignByNao, aujourd’hui entrepreneure dans la beauté. Elle mène les premiers échanges avec les entreprises pour comprendre le terrain avant de parler de solution.",
-      photo: { src: "/team/naomie.jpg", alt: "Portrait de Naomie" },
+      name: 'Naomie',
+      role: 'Développement commercial et stratégie de marque',
+      bio: 'Ancienne dirigeante de l’agence de communication DesignByNao, elle mène les premiers échanges avec les entreprises et les réseaux.',
+      photo: { src: '/team/naomie.jpg', alt: 'Portrait de Naomie' },
     },
   ],
-  link: { label: "En savoir plus", href: "/a-propos" },
+  strengthsLabel: 'Ce que cette expérience vous apporte',
+  strengths: [
+    { title: 'Un projet tenu', text: 'Des étapes, des responsables et des risques suivis, comme dans une grande organisation.' },
+    { title: 'Un langage commun', text: 'Nous parlons à vos équipes métier et à vos informaticiens, et nous faisons le lien.' },
+    { title: 'Des intervenants coordonnés', text: 'Éditeurs, prestataires, équipes internes : quelqu’un veille à l’ensemble.' },
+  ],
+  link: { label: 'Découvrir le cabinet', href: '/a-propos' },
 }
 
 export const ecosystem = {
-  title: { lead: 'Notre écosystème.' },
+  title: { lead: 'Nos réseaux.' },
   paragraphs: [
-    'AGS & Co s’inscrit dans un écosystème économique et numérique actif, en Normandie et autour de l’IA en France.',
-    'Nous participons à des réseaux qui nous permettent de rester au plus près des dirigeants, des enjeux du territoire et des usages concrets de l’IA.',
+    'AGS & Co est membre de réseaux économiques et numériques, en Normandie et autour de l’IA en France.',
+    'Nous y échangeons avec des dirigeants et des spécialistes. Cela nous aide à confronter nos idées à d’autres métiers que le nôtre.',
   ],
   /**
    * Adhésions uniquement. Logos officiels (sources dans brand/ecosysteme). `plate` : logo sombre,
@@ -81,14 +95,27 @@ export const ecosystem = {
       logo: { src: '/ecosysteme/rouen-normandie-rugby.webp', width: 259, height: 320, display: 120 },
     },
   ],
-  note: 'AGS & Co est membre de ces réseaux.',
+  note: 'Ce sont des adhésions, pas des partenariats commerciaux.',
+}
+
+/** Section 6 : dispositifs publics, en version courte. Les faits sont dans dispositifs.ts. */
+export const fundingTeaser = {
+  title: { lead: 'Des dispositifs existent', rest: 'pour accompagner votre transformation IA.' },
+  text: 'L’État et Bpifrance proposent des diagnostics, des ressources et des accompagnements. Nous vous aidons à repérer ceux qui correspondent à votre projet.',
+  link: { label: 'Comprendre les dispositifs', href: '/dispositifs-financements' },
+}
+
+/** Section 9. */
+export const resourcesTeaser = {
+  title: { lead: 'Commencez seul,', rest: 'gratuitement.' },
+  link: { label: 'Toutes les ressources', href: '/ressources' },
 }
 
 export const finalCta = {
-  title: { lead: 'Quel processus vous fait perdre du temps aujourd’hui ?' },
-  text: "Diagnostic initial gratuit : 45 minutes pour comprendre votre besoin, repérer ce qui vous freine et voir s’il y a un sujet à creuser.",
-  primary: cta.primary,
-  secondary: cta.write,
+  title: { lead: 'Quel sujet souhaitez-vous', rest: 'faire avancer dans votre entreprise ?' },
+  text: 'Décrivez-le en quelques lignes. Nous vous répondons sous 24 h.',
+  primary: cta.project,
+  secondary: cta.workshop,
 }
 
 /**
