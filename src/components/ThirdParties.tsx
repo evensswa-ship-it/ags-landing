@@ -8,6 +8,7 @@ import { site } from '@/data/site'
 import { findSujet, type IntentEvent } from '@/data/sujets'
 import { captureAcquisition, persistAcquisition } from '@/lib/acquisition'
 import { track } from '@/lib/analytics'
+import { setConsent } from '@/lib/consent'
 
 const WAKE_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'] as const
 const FALLBACK_DELAY_MS = 8000
@@ -56,6 +57,7 @@ export default function ThirdParties({
     window._axcb = window._axcb || []
     window._axcb.push((sdk) => {
       sdk.on('cookies:complete', (choices) => {
+        setConsent(choices)
         setClarityAllowed(Boolean(choices[AXEPTIO_CLARITY_VENDOR]))
         persistAcquisition(Boolean(choices[AXEPTIO_ANALYTICS_VENDOR]))
       })

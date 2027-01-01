@@ -30,6 +30,8 @@ export type ArticleBlock =
    * `kind: 'capture'` : capture d’écran d’interface, toujours anonymisée (mention « Capture anonymisée »).
    */
   | { type: 'image'; src: string; width: number; height: number; alt: string; caption?: string; kind?: 'ai' | 'capture' }
+  /** Vidéo de src/data/videos.ts, par son identifiant. Masquée si elle n’est pas publiée. */
+  | { type: 'video'; id: string }
   /** Signature de fin d’article. */
   | { type: 'signature'; text: string }
   /** Questions fréquentes : affichées en accordéon et déclarées à Google (FAQPage). */
@@ -113,6 +115,7 @@ export function readingTime(article: Article) {
         case 'faq':
           return [block.title, ...block.items.map((item) => `${item.question} ${item.answer}`)].join(' ')
         case 'image':
+        case 'video':
           return ''
         default:
           return block.text

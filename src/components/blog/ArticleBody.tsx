@@ -1,3 +1,5 @@
+import VideoPlayer from '@/components/VideoPlayer'
+import { findVideo } from '@/data/videos'
 import Image from 'next/image'
 import Button from '@/components/ui/Button'
 import Faq from '@/components/ui/Faq'
@@ -43,6 +45,10 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
             )
           case 'list':
             return <Items key={i} items={block.items} ordered={block.ordered} />
+          case 'video': {
+            const video = findVideo(block.id)
+            return video ? <VideoPlayer key={i} video={video} /> : null
+          }
           case 'callout':
             return (
               <div key={i} className="border-l-2 border-signal py-1 pl-6">

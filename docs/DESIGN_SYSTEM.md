@@ -21,4 +21,5 @@ La direction artistique « Flux » n’a pas changé avec la refonte 2027. La r�
 - `ui/Button` : texte centré quand il passe sur deux lignes. Aucun autre changement.
 - `layout/Nav` : les libellés ne passent jamais sur deux lignes ; menu complet dès 1024 px.
 - `ContactForm` : champ « Sujet » prérempli par `?sujet=`.
-- `visuals/PersonCard` : version courte horizontale pour l’accueil. `visuals/Ecosystem` : section complète sur `/a-propos`, `MemberLogos` seul sur l’accueil.
+- `visuals/PersonCard` : version courte horizontale pour l’accueil. `visuals/Ecosystem` : ancrage territorial sur `/a-propos`, `MemberLogos` seul sous le hero de l’accueil et dans le footer.
+- `ui/Icon` (trait fin, toujours à côté d’un texte), `visuals/Photo` (`PHOTOS.md`), `VideoPlayer` (`VIDEOS.md`).

@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/ui/Icon'
 import { workshopPricing } from './ateliers-config'
 import { contact } from './contact'
 import { cta } from './site'
@@ -69,11 +70,11 @@ export const ateliers = {
   deliverables: {
     title: { lead: 'Ce que vous', rest: 'emportez.' },
     items: [
-      { title: 'Bibliothèque de prompts professionnels', text: 'Des demandes prêtes à adapter pour vos e-mails, vos rendez-vous et vos documents.' },
-      { title: 'Fiche de bonnes pratiques et de confidentialité', text: 'Ce que vous pouvez confier à une IA, ce qu’il faut anonymiser, ce qu’il faut vérifier.' },
-      { title: 'Premier cas d’usage personnalisé', text: 'Une tâche de votre quotidien, travaillée pendant l’atelier.' },
-      { title: 'Feuille de route sur 30 jours', text: 'Vos premières actions, dans l’ordre, avec un premier pas pour chacune.' },
-    ],
+      { icon: 'prompts', title: 'Bibliothèque de prompts professionnels', text: 'Des demandes prêtes à adapter pour vos e-mails, vos rendez-vous et vos documents.' },
+      { icon: 'confidentialite', title: 'Fiche de bonnes pratiques et de confidentialité', text: 'Ce que vous pouvez confier à une IA, ce qu’il faut anonymiser, ce qu’il faut vérifier.' },
+      { icon: 'personnalise', title: 'Premier cas d’usage personnalisé', text: 'Une tâche de votre quotidien, travaillée pendant l’atelier.' },
+      { icon: 'calendrier', title: 'Feuille de route sur 30 jours', text: 'Vos premières actions, dans l’ordre, avec un premier pas pour chacune.' },
+    ] satisfies { icon: IconName; title: string; text: string }[],
   },
   programme: {
     title: { lead: 'Le programme', rest: 'de la demi-journée.' },

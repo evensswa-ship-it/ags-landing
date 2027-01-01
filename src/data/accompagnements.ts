@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/ui/Icon'
 import { workshopPricing } from './ateliers-config'
 import { cta } from './site'
 import { contactHref } from './sujets'
@@ -7,6 +8,7 @@ type LinkText = { label: string; href: string }
 
 /** Une étape de l’échelle (visuals/OfferLadder). */
 export type LadderItem = {
+  icon?: IconName
   id: string
   name: string
   /** Nom de l’accompagnement, affiché sous la situation (accueil). */
@@ -36,30 +38,34 @@ export const maturite = {
   steps: [
     {
       id: 'decouvre',
+      icon: 'atelier',
       name: 'Je découvre',
       offer: 'Ateliers IA',
-      promise: 'Prenez les outils en main et voyez ce qu’ils changent dans votre métier.',
+      promise: 'Prenez les outils en main, sur vos propres sujets.',
       link: { label: 'Voir les ateliers', href: '/ateliers-ia' },
     },
     {
       id: 'structure',
+      icon: 'strategie',
       name: 'Je structure',
       offer: 'Conseil et stratégie IA',
-      promise: 'Sachez où investir, dans quel ordre, et ce qu’il vaut mieux laisser de côté.',
+      promise: 'Sachez où investir, et dans quel ordre.',
       link: { label: 'Voir le conseil', href: paths.conseil },
     },
     {
       id: 'deploie',
+      icon: 'connexion',
       name: 'Je déploie',
       offer: 'Intégration et automatisation',
-      promise: 'Faites avancer le travail répétitif dans vos outils, avec des automatisations et des agents IA.',
+      promise: 'Confiez le travail répétitif à des agents IA, dans vos outils.',
       link: { label: 'Voir l’intégration', href: paths.integration },
     },
     {
       id: 'pilote',
+      icon: 'pilotage',
       name: 'Je pilote',
       offer: 'Direction IA externalisée',
-      promise: 'Un interlocuteur dédié, une feuille de route suivie, des prestataires coordonnés.',
+      promise: 'Un interlocuteur dédié suit vos projets chaque mois.',
       link: { label: 'Voir la direction IA', href: paths.direction },
       highlight: 'Chaque mois',
     },

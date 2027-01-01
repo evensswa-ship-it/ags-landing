@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import Logo from '@/components/ui/Logo'
+import { MemberLogos } from '@/components/visuals/Ecosystem'
+import { ecosystem } from '@/data/home'
 import { footer, site } from '@/data/site'
 
 const linkClass = 'text-mist transition-colors duration-200 hover:text-ink'
@@ -67,7 +69,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="t-small mt-14 flex flex-col gap-4 border-t border-line pt-6 text-mist md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-5 border-t border-line pt-7 md:flex-row md:items-center md:gap-10">
+          <p className="t-small font-medium text-mist">{ecosystem.shortLabel}</p>
+          <ul className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <MemberLogos members={ecosystem.members} size="footer" />
+          </ul>
+        </div>
+
+        <div className="t-small mt-7 flex flex-col gap-4 border-t border-line pt-6 text-mist md:flex-row md:items-center md:justify-between">
           <p>
             {footer.partners.text}{' '}
             <Link

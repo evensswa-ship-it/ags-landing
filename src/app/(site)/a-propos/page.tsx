@@ -69,7 +69,13 @@ export default function AProposPage() {
       ) : null}
 
       <Section labelledBy="ecosystem-title">
-        <Ecosystem {...ecosystem} />
+        <Ecosystem
+          title={ecosystem.title}
+          text={ecosystem.text}
+          photo={ecosystem.photo}
+          members={ecosystem.members}
+          note={ecosystem.note}
+        />
       </Section>
 
       <Section tone="deep" labelledBy="principles-title">

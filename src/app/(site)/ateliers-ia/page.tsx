@@ -7,10 +7,12 @@ import Faq from '@/components/ui/Faq'
 import JsonLd from '@/components/ui/JsonLd'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
+import Icon from '@/components/ui/Icon'
+import Photo from '@/components/visuals/Photo'
 import Badges from '@/components/visuals/Badges'
 import { faqTitle } from '@/data/accompagnements'
 import { ateliers } from '@/data/ateliers'
-import { workshopPricing, workshopSessions } from '@/data/ateliers-config'
+import { workshopPhoto, workshopPricing, workshopSessions } from '@/data/ateliers-config'
 import { formatDate } from '@/data/blog'
 import { certifications } from '@/data/certifications'
 import { getMarque } from '@/data/marques'
@@ -102,11 +104,17 @@ export default function AteliersPage() {
 
       <Section tone="deep" labelledBy="deliverables-title">
         <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
-          <Title id="deliverables-title" stacked {...deliverables.title} />
+          <div>
+            <Title id="deliverables-title" stacked {...deliverables.title} />
+            {workshopPhoto ? <Photo photo={workshopPhoto} sizes="(min-width: 1024px) 380px, 100vw" className="mt-10" /> : null}
+          </div>
           <dl className="border-t border-line">
             {deliverables.items.map((item) => (
-              <div key={item.title} className="border-b border-line py-6">
-                <dt className="t-h3">{item.title}</dt>
+              <div key={item.title} className="relative border-b border-line py-6 pl-14">
+                <dt className="t-h3">
+                  <Icon name={item.icon} className="absolute left-0 top-6 size-8" />
+                  {item.title}
+                </dt>
                 <dd className="mt-2 text-mist">{item.text}</dd>
               </div>
             ))}

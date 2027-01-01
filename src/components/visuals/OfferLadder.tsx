@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
+import Icon from '@/components/ui/Icon'
 import type { LadderItem } from '@/data/accompagnements'
 
 type Labels = { list: string; audience?: string }
@@ -36,6 +37,7 @@ export default function OfferLadder({
           <div
             className={`ladder-body rounded-card border ${item.highlight ? 'border-signal/50 bg-deep' : 'border-transparent'}`}
           >
+            {item.icon ? <Icon name={item.icon} className="mb-5 size-9" /> : null}
             <p className="t-num t-small font-medium text-mist">
               {String(i + 1).padStart(2, '0')}
               {item.highlight ? <span className="text-signal"> · {item.highlight}</span> : null}

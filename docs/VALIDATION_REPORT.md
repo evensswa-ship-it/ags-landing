@@ -2,7 +2,23 @@
 
 Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en local sur les deux affichages : avec logos et avec noms en texte.
 
-## Longueur de l’accueil
+## Optimisation visuelle (1er janvier 2027)
+
+| Mesure | Avant | Après |
+|---|---|---|
+| Accueil à 1440 px | 6 615 px | 6 778 px |
+| Accueil à 390 px | 9 887 px | 10 233 px |
+| Lighthouse mobile, accueil (trois mesures) | 84, 86, 90 | 90, 90, 90 |
+| Lighthouse mobile, `/a-propos` (quatre mesures) | non mesuré | 67, 73, 85, 89 |
+| Lighthouse mobile, `/ateliers-ia` | 88 | 89 |
+| Décalage de mise en page | | 0 |
+
+- `node scripts/tester.mjs` : 7 contrôles sur 7. Nouveau test : réseaux du footer, crédit photo, aucun appel à YouTube avant l’accord du visiteur.
+- Lecteur vidéo testé avec des fiches temporaires, retirées ensuite. Aucune vidéo publiée : section masquée.
+- Lecture par les titres, images, logos et boutons seuls : l’offre (ateliers, conseil, intégration, direction IA), le prix de l’atelier et la façon de commencer se comprennent. Relecture interne, pas un test avec de vrais dirigeants.
+- Captures : `docs/captures/9`, `10` et `11`.
+
+## Longueur de l’accueil (première optimisation)
 
 | Largeur | Avant | Après | Réduction |
 |---|---|---|---|
@@ -90,6 +106,8 @@ Le réglage se fait dans admin.axeptio.eu et s’applique aussi au site en ligne
 
 ## À confirmer avant publication
 
+- Photos : accord de Johann Boulanger et des personnes reconnaissables, auteur de la photo au Rouen Normandie Rugby (`docs/PHOTOS.md`).
+- Vidéo retenue : lien YouTube (`docs/VIDEOS.md`), puis ajout de YouTube à la page Cookies.
 - Atelier : lieu, nombre de places, dates, relecture du programme.
 - Mots « former » et « formation » pour une prestation vendue : déclaration d’activité.
 - Textes « Ce que vous recevez » des pages intégration et direction IA : ils engagent AGS & Co.

@@ -45,6 +45,15 @@ await Promise.all([
    const open2=await x.p.locator('header a[href="/ateliers-ia"]:visible').count();log(`${open2?'KO':'OK'}  Menu mobile | ${n} liens, refermé après clic | ${x.ev}`)}catch(e){log('KO  menu',e.message.split('\n')[0])}await x.c.close()})(),
  (async()=>{const x=await open('/',{width:1024,height:800});const seq=[];for(let i=0;i<10;i++){await x.p.keyboard.press('Tab');seq.push(await x.p.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e);return e.textContent.trim().slice(0,22)+(s.outlineStyle==='none'&&s.boxShadow==='none'?' SANS FOCUS':'')}))}
    log('Clavier :',seq.join(' > '));await x.c.close()})(),
+ (async()=>{const x=await open('/',{width:1280,height:900});try{ // réseaux, crédit photo, vidéo sans YouTube avant accord
+   const yt=[];await x.c.route(/youtube|ytimg|googlevideo/,r=>{yt.push(r.request().url());return r.fulfill({status:200,contentType:'text/html',body:'ok'})})
+   const t=await x.p.locator('main').innerText();const nets=await x.p.locator('footer a[target=_blank] img').count()
+   log(`${nets===4&&t.includes('Photo : Johann Boulanger')?'OK':'KO'}  Réseaux du footer (${nets}) et crédit photo`)
+   const play=x.p.getByRole('button',{name:/^Lire la vidéo/});if(!await play.count())log('--  Vidéo : aucune publiée, section masquée')
+   else{await play.first().click();await settle(x.p);const before=yt.length;const ask=await x.p.getByRole('button',{name:'Accepter et lire'}).isVisible()
+    await x.p.getByRole('button',{name:'Accepter et lire'}).click();await settle(x.p)
+    log(`${ask&&before===0&&yt[0]?.startsWith('https://www.youtube-nocookie.com/embed/')?'OK':'KO'}  Vidéo : rien chez YouTube avant accord (${before}), puis lecteur sans cookies | ${x.ev}`)}
+  }catch(e){log('KO  accueil',e.message.split('\n')[0])}await x.c.close()})(),
  (async()=>{const x=await open('/calculateur',{width:1280,height:900});try{const f=x.p.locator('main input[inputmode], main input[type=number]');const v=['45','10','4','3','2600'];const n=await f.count();for(let i=0;i<Math.min(n,5);i++)await f.nth(i).fill(v[i])
    await x.p.fill('[name=firstName]','TEST');await x.p.fill('[name=email]','test@example.com');for(const k of await x.p.locator('main form input[type=checkbox]').all())await k.check();await x.p.getByRole('button',{name:'Voir mon résultat'}).click();await settle(x.p)
    const t=await x.p.locator('main').innerText();log(`${/15\s688/.test(t)?'OK':'KO'}  Calculateur | ${x.sent[0]?.coutParAn} | ${x.ev}`)}catch(e){log('KO  calculateur',e.message.split('\n')[0])}await x.c.close()})(),

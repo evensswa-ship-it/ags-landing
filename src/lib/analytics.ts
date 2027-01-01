@@ -10,6 +10,7 @@ import type { IntentEvent, SujetId } from '@/data/sujets'
 export type TrackEvent =
   | { name: IntentEvent; params: { from: string } }
   | { name: 'diagnostic_click'; params: { from: string } }
+  | { name: 'video_open' | 'video_play' | 'video_youtube'; params: { video: string; from: string } }
   | { name: 'calculator_result'; params: { processus: string } }
   | { name: 'diag_result'; params: { src: string } }
   | { name: 'generate_lead'; params: { form: 'calculateur' | 'contact' | 'diag' | 'atelier'; sujet?: SujetId } }
