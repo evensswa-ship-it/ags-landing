@@ -6,6 +6,7 @@ import JsonLd from '@/components/ui/JsonLd'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
 import Flow from '@/components/visuals/Flow'
+import FundingNote from '@/components/visuals/FundingNote'
 import OfferLadder from '@/components/visuals/OfferLadder'
 import { accompagnements, ladderLabels, piliers } from '@/data/accompagnements'
 import { site } from '@/data/site'
@@ -101,7 +102,10 @@ export default function AccompagnementsPage() {
 
       <Section labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
-          <Title id="faq-title" stacked {...faq.title} />
+          <div>
+            <Title id="faq-title" stacked {...faq.title} />
+            <FundingNote />
+          </div>
           <Faq items={faq.items} />
         </div>
       </Section>

@@ -48,7 +48,8 @@ for (const [path, html] of pages) {
     // Texte affiché seulement (sans scripts). « ETI » est permis pour citer l’objectif public officiel.
     const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')
     for (const re of forbidden) {
-      if (re.source.includes('ETI') && path === '/dispositifs-financements') continue
+      // « PME et ETI » : formulation officielle de l’objectif national, seulement sur ces deux pages.
+      if (re.source.includes('ETI') && ['/', '/dispositifs-financements'].includes(path)) continue
       if (re.test(text) || re.test(description ?? '')) fail(`${path} : ancienne mention ${re}`)
     }
     if (html.includes('calendly.com')) fail(`${path} : lien Calendly`)

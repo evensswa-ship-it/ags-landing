@@ -219,6 +219,8 @@ export type ServicePageData = {
   technologies?: boolean
   pricing: { title: TitleText; text: string; link: LinkText }
   faq: { question: string; answer: string }[]
+  /** Affiche la mention des dispositifs publics sous les questions fréquentes. */
+  fundingNote?: boolean
   closing: { title: TitleText; text: string; primary: LinkText; secondary?: LinkText }
 }
 
@@ -226,6 +228,7 @@ export const faqTitle = { lead: 'Questions', rest: 'fréquentes.' }
 
 export const conseil: ServicePageData = {
   path: paths.conseil,
+  fundingNote: true,
   breadcrumb: 'Conseil et stratégie IA',
   meta: {
     title: 'Conseil IA pour PME : diagnostic et feuille de route · AGS & Co',
@@ -320,6 +323,7 @@ export const conseil: ServicePageData = {
 
 export const integration: ServicePageData = {
   path: paths.integration,
+  fundingNote: true,
   breadcrumb: 'Intégration et automatisation',
   meta: {
     title: 'Agents IA pour PME : intégration et automatisation · AGS & Co',

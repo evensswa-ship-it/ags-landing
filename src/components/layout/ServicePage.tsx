@@ -6,6 +6,7 @@ import Section from '@/components/ui/Section'
 import Tag from '@/components/ui/Tag'
 import Title from '@/components/ui/Title'
 import Flow from '@/components/visuals/Flow'
+import FundingNote from '@/components/visuals/FundingNote'
 import TechStack from '@/components/visuals/TechStack'
 import { accompagnements, faqTitle, type ServicePageData } from '@/data/accompagnements'
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/seo'
@@ -156,7 +157,10 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
 
       <Section tone={tone()} labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
-          <Title id="faq-title" stacked {...faqTitle} />
+          <div>
+            <Title id="faq-title" stacked {...faqTitle} />
+            {data.fundingNote ? <FundingNote /> : null}
+          </div>
           <Faq items={data.faq} />
         </div>
       </Section>

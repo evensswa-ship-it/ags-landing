@@ -1,4 +1,7 @@
-type Item = { question: string; answer: string }
+import Button from '@/components/ui/Button'
+
+/** `\n\n` dans la réponse : nouveau paragraphe. `links` : sources ou pages utiles. */
+type Item = { question: string; answer: string; links?: { label: string; href: string }[] }
 
 export default function Faq({ items }: { items: Item[] }) {
   return (
@@ -15,7 +18,18 @@ export default function Faq({ items }: { items: Item[] }) {
               <path d="M12 5v14M5 12h14" strokeLinecap="round" />
             </svg>
           </summary>
-          <p className="t-lede max-w-[44rem] pb-7">{item.answer}</p>
+          <div className="grid max-w-[44rem] gap-4 pb-7">
+            {item.answer.split('\n\n').map((paragraph) => (
+              <p key={paragraph} className="t-lede">
+                {paragraph}
+              </p>
+            ))}
+            {item.links?.map((link) => (
+              <Button key={link.href} href={link.href} variant="link" className="justify-self-start">
+                {link.label}
+              </Button>
+            ))}
+          </div>
         </details>
       ))}
     </div>

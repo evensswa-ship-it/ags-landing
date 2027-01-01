@@ -33,7 +33,6 @@ await Promise.all([
  journey('2b Investir dans un projet IA','/',[m+'a[href="/accompagnements/integration-automatisation"]',m+'a[href="/contact?sujet=integration"]'],contact),
  journey('3b Courtier, atelier','/courtiers',[m+'a[href="/ateliers-ia#participer"]',m+'a[href="/contact?sujet=atelier-entreprise"]'],contact),
  journey('4b Réseau de courtiers','/courtiers',[m+'a[href="/contact?sujet=atelier-reseau"]'],contact),
- journey('6b Dispositifs direct','/',[m+'a[href="/contact?sujet=dispositifs"]'],contact),
  journey('3 Stratégie IA','/',[m+'a[href="/accompagnements/conseil-strategie-ia"]',m+'a[href="/contact?sujet=conseil"]'],contact),
  journey('4 Réseau','/',[m+'a[href="/contact?sujet=atelier-reseau"]'],contact),
  journey('5 Dispositifs','/',[m+'a[href="/dispositifs-financements"]',m+'a[href="/contact?sujet=dispositifs"]'],contact),
@@ -54,6 +53,12 @@ await Promise.all([
     await x.p.getByRole('button',{name:'Accepter et lire'}).click();await settle(x.p)
     log(`${ask&&before===0&&yt[0]?.startsWith('https://www.youtube-nocookie.com/embed/')?'OK':'KO'}  Vidéo : rien chez YouTube avant accord (${before}), puis lecteur sans cookies | ${x.ev}`)}
   }catch(e){log('KO  accueil',e.message.split('\n')[0])}await x.c.close()})(),
+ (async()=>{const x=await open('/',{width:390,height:844});try{ // section Osez l’IA : un seul événement par clic
+   const z=x.p.locator('[data-zone="osez-ia"]');const t=await z.innerText();const src=await z.locator('a[href*="economie.gouv.fr"]').count()
+   await z.locator('a[href="/dispositifs-financements"]').click();await x.p.waitForURL('**/dispositifs-financements');await settle(x.p)
+   const n=x.ev.length;const goals=await x.p.locator('main').innerText()
+   log(`${/80\s%/.test(t)&&t.includes('Objectif 2030')&&src===1&&n===1&&/osez_ia_click/.test(x.ev[0])&&/100\s%/.test(goals)&&/50\s%/.test(goals)?'OK':'KO'}  Section Osez l’IA | source officielle ${src} | ${x.ev}`)
+  }catch(e){log('KO  osez-ia',e.message.split('\n')[0])}await x.c.close()})(),
  (async()=>{const x=await open('/calculateur',{width:1280,height:900});try{const f=x.p.locator('main input[inputmode], main input[type=number]');const v=['45','10','4','3','2600'];const n=await f.count();for(let i=0;i<Math.min(n,5);i++)await f.nth(i).fill(v[i])
    await x.p.fill('[name=firstName]','TEST');await x.p.fill('[name=email]','test@example.com');for(const k of await x.p.locator('main form input[type=checkbox]').all())await k.check();await x.p.getByRole('button',{name:'Voir mon résultat'}).click();await settle(x.p)
    const t=await x.p.locator('main').innerText();log(`${/15\s688/.test(t)?'OK':'KO'}  Calculateur | ${x.sent[0]?.coutParAn} | ${x.ev}`)}catch(e){log('KO  calculateur',e.message.split('\n')[0])}await x.c.close()})(),

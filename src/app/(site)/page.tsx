@@ -8,6 +8,7 @@ import Section from '@/components/ui/Section'
 import Tag from '@/components/ui/Tag'
 import Title from '@/components/ui/Title'
 import { MemberLogos } from '@/components/visuals/Ecosystem'
+import Goal from '@/components/visuals/Goal'
 import OfferLadder from '@/components/visuals/OfferLadder'
 import PersonCard from '@/components/visuals/PersonCard'
 import Photo from '@/components/visuals/Photo'
@@ -18,8 +19,8 @@ import { maturite } from '@/data/accompagnements'
 import { ateliers } from '@/data/ateliers'
 import { workshopPhoto, workshopPricing } from '@/data/ateliers-config'
 import { casUsage, pickCases } from '@/data/cas-usage'
-import { dispositifs } from '@/data/dispositifs'
-import { about, ecosystem, finalCta, fundingTeaser, hero, resourcesTeaser, results, workshops } from '@/data/home'
+import { objectifs2030, osezIa } from '@/data/dispositifs'
+import { about, ecosystem, finalCta, hero, resourcesTeaser, results, workshops } from '@/data/home'
 import { getMarque, technologies } from '@/data/marques'
 import { ressources } from '@/data/ressources'
 import { featuredVideo, videoGroups, videoTexts } from '@/data/videos'
@@ -100,16 +101,39 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 4 — Quatre accompagnements */}
-      <Section tone="deep" labelledBy="maturite-title">
+      {/* 4 — Dimension nationale : un objectif, une question */}
+      <section aria-labelledby="osez-ia-title" data-zone="osez-ia" className="border-y border-line bg-deep px-5 py-[clamp(3.5rem,7vw,6rem)] sm:px-8">
+        <div className="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Goal value={osezIa.value} label={objectifs2030.label} size="hero">
+            {osezIa.legend}
+          </Goal>
+          <div>
+            <p className="t-lede !text-ink">{osezIa.text}</p>
+            <Title id="osez-ia-title" stacked className="mt-5" {...osezIa.title} />
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
+              <Button href={osezIa.primary.href}>{osezIa.primary.label}</Button>
+              <Button href={osezIa.secondary.href} variant="link">
+                {osezIa.secondary.label}
+              </Button>
+            </div>
+            <p className="t-small mt-8 max-w-[32rem] text-mist">{osezIa.notice}</p>
+            <Button href={objectifs2030.source.href} variant="link" className="t-small mt-2">
+              {objectifs2030.source.label}
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 5 — Quatre accompagnements */}
+      <Section labelledBy="maturite-title">
         <Title id="maturite-title" stacked {...maturite.title} />
         <div className="mt-12">
           <OfferLadder items={maturite.steps} labels={{ list: maturite.listLabel }} variant="compact" headingLevel="h3" />
         </div>
       </Section>
 
-      {/* 5 — Technologies */}
-      <section aria-labelledby="tech-title" className="border-t border-line bg-deep px-5 py-9 sm:px-8">
+      {/* 6 — Technologies */}
+      <section aria-labelledby="tech-title" className="border-t border-line bg-night px-5 py-9 sm:px-8">
         <div className="mx-auto max-w-page">
           <h2 id="tech-title" className="t-small font-medium text-mist">
             {technologies.heroLabel}
@@ -124,8 +148,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6 — Cas d’usage */}
-      <Section id="cas-usage" labelledBy="cas-usage-title">
+      {/* 7 — Cas d’usage */}
+      <Section tone="deep" id="cas-usage" labelledBy="cas-usage-title">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <Title id="cas-usage-title" stacked {...casUsage.home.title} />
           <Tag />
@@ -142,8 +166,8 @@ export default function Home() {
 
       {results.enabled ? <Results {...results} /> : null}
 
-      {/* 7 — Le cabinet et la vidéo choisie par Evens */}
-      <Section tone="deep" labelledBy="about-title">
+      {/* 8 — Le cabinet et la vidéo choisie par Evens */}
+      <Section labelledBy="about-title">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <Title id="about-title" stacked {...about.title} />
           <Button href={about.link.href} variant="link">
@@ -171,32 +195,6 @@ export default function Home() {
             <VideoPlayer video={featuredVideo} headingLevel="h4" />
           </div>
         ) : null}
-      </Section>
-
-      {/* 8 — Dispositifs publics */}
-      <Section labelledBy="funding-title">
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <Title id="funding-title" stacked {...fundingTeaser.title} />
-          <div>
-            <p className="t-lede text-ink">{fundingTeaser.text}</p>
-            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
-              {dispositifs.list.items.map((item) => (
-                <li
-                  key={item.id}
-                  className="font-display text-[1.125rem] font-semibold leading-tight tracking-[-0.02em] text-ink"
-                >
-                  {getMarque(item.id).nom}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-col items-start gap-5">
-              <Button href={fundingTeaser.primary.href}>{fundingTeaser.primary.label}</Button>
-              <Button href={fundingTeaser.link.href} variant="link">
-                {fundingTeaser.link.label}
-              </Button>
-            </div>
-          </div>
-        </div>
       </Section>
 
       {/* 9 — Ressources gratuites */}

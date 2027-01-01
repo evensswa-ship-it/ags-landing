@@ -77,6 +77,12 @@ export default function ThirdParties({
         track({ name: 'diagnostic_click', params })
         return
       }
+      // Ces liens ne portent aucune autre intention : un clic, un seul événement.
+      if (link.closest('[data-zone="osez-ia"]')) {
+        const cible = link.pathname === '/diag' ? 'diag' : link.pathname === '/dispositifs-financements' ? 'dispositifs' : 'source'
+        track({ name: 'osez_ia_click', params: { ...params, cible } })
+        return
+      }
       const intent = intentOf(link)
       if (intent) track({ name: intent, params })
     }

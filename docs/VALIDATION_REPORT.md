@@ -6,8 +6,8 @@ Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en l
 
 | Mesure | Avant | Après |
 |---|---|---|
-| Accueil à 1440 px | 6 615 px | 6 778 px |
-| Accueil à 390 px | 9 887 px | 10 233 px |
+| Accueil à 1440 px, section Osez l’IA comprise | 6 615 px | 6 794 px |
+| Accueil à 390 px, section Osez l’IA comprise | 9 887 px | 10 416 px |
 | Lighthouse mobile, accueil (trois mesures) | 84, 86, 90 | 90, 90, 90 |
 | Lighthouse mobile, `/a-propos` (quatre mesures) | non mesuré | 67, 73, 85, 89 |
 | Lighthouse mobile, `/ateliers-ia` | 88 | 89 |
@@ -16,7 +16,21 @@ Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en l
 - `node scripts/tester.mjs` : 7 contrôles sur 7. Nouveau test : réseaux du footer, crédit photo, aucun appel à YouTube avant l’accord du visiteur.
 - Lecteur vidéo testé avec des fiches temporaires, retirées ensuite. Aucune vidéo publiée : section masquée.
 - Lecture par les titres, images, logos et boutons seuls : l’offre (ateliers, conseil, intégration, direction IA), le prix de l’atelier et la façon de commencer se comprennent. Relecture interne, pas un test avec de vrais dirigeants.
-- Captures : `docs/captures/9`, `10` et `11`.
+- Captures : `docs/captures/9` à `12`.
+
+### Sources officielles relues le 1er janvier 2027
+
+| Information | Source | Lecture |
+|---|---|---|
+| Objectifs 2030 : 100 %, 80 %, 50 % ; 615 Ambassadeurs ; plus de 75 cas d’usage | [Ministère de l’Économie, 18 juin 2026](https://www.economie.gouv.fr/actualites/entreprises-le-plan-national-osez-lia-renforce) | Lue |
+| Diag Data IA : 10 000 € HT au maximum, 40 %, reste 6 000 € HT, critères | [Bpifrance, catalogue](https://www.bpifrance.fr/catalogue-offres/diag-data-ia) | Lue |
+| Accélérateurs IA : critères | [Direction générale des entreprises, 7 décembre 2026](https://entreprises.gouv.fr/priorites-et-actions/transition-numerique/accompagner-les-entreprises-dans-leur-transition/le-plan) | Lue |
+| Fonds de garantie France Num | [Communiqué du 2 décembre 2026](https://presse.economie.gouv.fr/plan-osez-lia-roland-lescure-et-anne-le-henanff-mobilisent-les-275-meur-du-fonds-de-garantie-francenum-afin-de-soutenir-plus-de-130-meur-de-prets-aux-entreprises/) | Lue |
+| France 2030 : 54 milliards d’euros | [info.gouv.fr](https://www.info.gouv.fr/grand-dossier/france-2030) | Lue |
+| Page du Diag Data IA | `diag.bpifrance.fr/diag-data-ia` | En panne (erreur 503) : lien remplacé par le catalogue |
+| Site de France Num | `francenum.gouv.fr` | Illisible automatiquement, à relire |
+
+Mesure : `osez_ia_click` (`cible`) pour la section de l’accueil, vue de page pour `/dispositifs-financements`, `funding_interest` puis `generate_lead[dispositifs]` pour les demandes. Un clic ne produit qu’un événement.
 
 ## Longueur de l’accueil (première optimisation)
 

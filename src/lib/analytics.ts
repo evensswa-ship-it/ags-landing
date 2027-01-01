@@ -9,6 +9,8 @@ import type { IntentEvent, SujetId } from '@/data/sujets'
  */
 export type TrackEvent =
   | { name: IntentEvent; params: { from: string } }
+  /** Clics dans la section Osez l’IA de l’accueil : diagnostic, dispositifs ou source officielle. */
+  | { name: 'osez_ia_click'; params: { from: string; cible: 'diag' | 'dispositifs' | 'source' } }
   | { name: 'diagnostic_click'; params: { from: string } }
   | { name: 'video_open' | 'video_play' | 'video_youtube'; params: { video: string; from: string } }
   | { name: 'calculator_result'; params: { processus: string } }

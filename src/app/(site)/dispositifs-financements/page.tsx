@@ -7,21 +7,39 @@ import Faq from '@/components/ui/Faq'
 import JsonLd from '@/components/ui/JsonLd'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
+import Goal from '@/components/visuals/Goal'
 import { faqTitle } from '@/data/accompagnements'
-import { dispositifs } from '@/data/dispositifs'
+import { dispositifs, objectifs2030 } from '@/data/dispositifs'
 import { getMarque } from '@/data/marques'
 import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(dispositifs)
 
 export default function DispositifsPage() {
-  const { hero, list, role, support } = dispositifs
+  const { hero, goals, list, role, support } = dispositifs
   return (
     <>
       <JsonLd data={[breadcrumbSchema(dispositifs), faqSchema(dispositifs.faq)]} />
       <PageHero title={hero.title} intro={hero.intro} />
 
-      <Section tone="deep" labelledBy="list-title">
+      <Section tone="deep" labelledBy="goals-title">
+        <Title id="goals-title" stacked {...goals.title} />
+        <p className="t-lede mt-6 max-w-[38rem]">{goals.text}</p>
+        <ul className="mt-12 grid gap-x-12 gap-y-12 sm:grid-cols-3">
+          {objectifs2030.items.map((item) => (
+            <li key={item.who}>
+              <Goal value={item.value} label={objectifs2030.label}>
+                {item.who}
+              </Goal>
+            </li>
+          ))}
+        </ul>
+        <Button href={objectifs2030.source.href} variant="link" className="t-small mt-10">
+          {objectifs2030.source.label}
+        </Button>
+      </Section>
+
+      <Section labelledBy="list-title">
         <Title id="list-title" stacked {...list.title} />
         <div className="mt-14 border-t border-line">
           {list.items.map((item) => (
@@ -50,12 +68,19 @@ export default function DispositifsPage() {
           ))}
         </div>
         <p className="t-small mt-8 text-mist">{list.checked}</p>
-        <Button href={list.extraSource.href} variant="link" className="t-small mt-3">
-          {list.extraSource.label}
-        </Button>
+        <p className="t-small mt-6 font-medium text-mist">{list.sourcesLabel}</p>
+        <ul className="mt-2 grid justify-items-start gap-2">
+          {list.sources.map((source) => (
+            <li key={source.href}>
+              <Button href={source.href} variant="link" className="t-small">
+                {source.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section labelledBy="role-title">
+      <Section tone="deep" labelledBy="role-title">
         <Title id="role-title" stacked {...role.title} />
         <p className="t-lede mt-6 max-w-[38rem]">{role.intro}</p>
         <ol className="mt-14 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -69,7 +94,7 @@ export default function DispositifsPage() {
         </ol>
       </Section>
 
-      <Section tone="deep" labelledBy="support-title">
+      <Section labelledBy="support-title">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <Title id="support-title" stacked {...support.title} />
           <div>
@@ -82,14 +107,14 @@ export default function DispositifsPage() {
         </div>
       </Section>
 
-      <Section labelledBy="faq-title">
+      <Section tone="deep" labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
           <Title id="faq-title" stacked {...faqTitle} />
           <Faq items={dispositifs.faq} />
         </div>
       </Section>
 
-      <FinalCta tone="deep" {...dispositifs.closing} />
+      <FinalCta {...dispositifs.closing} />
     </>
   )
 }

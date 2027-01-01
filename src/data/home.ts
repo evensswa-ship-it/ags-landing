@@ -97,14 +97,6 @@ export const ecosystem = {
   note: 'Ce sont des adhésions, pas des partenariats commerciaux.',
 }
 
-/** Dispositifs publics, en version courte. Les faits sont dans dispositifs.ts. */
-export const fundingTeaser = {
-  title: { lead: 'Votre projet peut-il', rest: 'être accompagné ?' },
-  text: 'Nous structurons votre projet et repérons avec vous les aides et les accompagnements qui lui correspondent.',
-  primary: cta.funding,
-  link: { label: 'Comprendre les dispositifs', href: '/dispositifs-financements' },
-}
-
 export const resourcesTeaser = {
   title: { lead: 'Faites le point vous-même,', rest: 'gratuitement.' },
   link: { label: 'Toutes les ressources', href: '/ressources' },

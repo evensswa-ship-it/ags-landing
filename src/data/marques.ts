@@ -219,8 +219,8 @@ export const marques = [
     source: 'https://www.info.gouv.fr/grand-dossier/france-2030', conditions: ETAT, verifie: VERIFIE,
   },
   {
-    id: 'bpifrance', nom: 'Bpifrance', categorie: 'dispositif', usage: 'institution', url: 'https://diag.bpifrance.fr/diag-data-ia', statut: 'texte', alt: 'Bpifrance',
-    source: 'https://diag.bpifrance.fr/diag-data-ia', conditions: ETAT, verifie: VERIFIE,
+    id: 'bpifrance', nom: 'Bpifrance', categorie: 'dispositif', usage: 'institution', url: 'https://www.bpifrance.fr/catalogue-offres/diag-data-ia', statut: 'texte', alt: 'Bpifrance',
+    source: 'https://www.bpifrance.fr/catalogue-offres/diag-data-ia', conditions: ETAT, verifie: VERIFIE,
   },
   {
     id: 'france-num', nom: 'France Num', categorie: 'dispositif', usage: 'institution', url: 'https://www.francenum.gouv.fr/', statut: 'texte', alt: 'France Num',
