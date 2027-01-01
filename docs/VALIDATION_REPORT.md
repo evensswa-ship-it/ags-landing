@@ -24,6 +24,17 @@ Mesure identique en aperçu et en production. Tailles de texte et marges du desi
 | Calculateur, exemple de référence | 15 688 € |
 | Diag IA | Résultat affiché, avec la synthèse de secours |
 
+## Sécurité (1er janvier 2027)
+
+Batterie complète : `node scripts/tester.mjs`, 7 contrôles sur 7.
+
+- Next.js 16.2.6 présentait des failles critiques publiées : passage à 16.5.3, React à 19.2.9. De 52 vulnérabilités signalées à 0 ; 47 venaient de la CLI `vercel`, inutile dans le projet, retirée.
+- Formulaires serveur (Diag IA, `/rencontre`) : refus des autres sites, des envois trop lourds et des rafales ; quatre envois par heure au plus vers une même adresse e-mail.
+- En-têtes ajoutés : `object-src`, `base-uri`, `form-action`, `frame-ancestors`. Bandeau Axeptio et Google Analytics vérifiés avec ces en-têtes.
+- Aucun secret dans le dépôt ni dans le code envoyé au navigateur, aucun fichier interne accessible.
+
+Limites : le compteur d’envois vit en mémoire sur chaque instance Vercel, une règle du pare-feu Vercel le compléterait contre une attaque répartie. Les formulaires Contact et Calculateur vont directement chez Formspree, qui applique ses propres filtres. Ce contrôle ne remplace pas un test d’intrusion par un spécialiste.
+
 ## Lighthouse mobile (en local, version production)
 
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO |

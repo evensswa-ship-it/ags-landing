@@ -1,4 +1,5 @@
 import { diag } from '@/data/diag'
+import { readGuarded } from '@/lib/garde'
 import { signSynthese } from '@/lib/diag-sign'
 import { computeProfile, fallbackSynthese, isValidAnswers, selectPistes, type DiagAnswers } from '@/lib/diag'
 
@@ -88,12 +89,9 @@ async function mistralSynthese(payload: Record<string, unknown>, key: string): P
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>
-  try {
-    body = (await request.json()) as Record<string, unknown>
-  } catch {
-    return Response.json({ ok: false }, { status: 400 })
-  }
+  // Seuil large : lors d’un événement, tous les participants partagent la même adresse.
+  const { body, refused } = await readGuarded(request, { name: 'diag', max: 40, windowMs: 10 * 60_000 })
+  if (refused) return refused
 
   if (!isValidAnswers(body.answers)) return Response.json({ ok: false }, { status: 400 })
 

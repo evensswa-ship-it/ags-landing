@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
+/** Limites sans risque pour GA4, Clarity et Axeptio : ni module externe, ni détournement des liens ou des formulaires. */
+const csp = "object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   turbopack: {
     root: process.cwd(),
   },
@@ -35,12 +39,15 @@ const nextConfig: NextConfig = {
       {
         // Aucune page du site ne s'affiche dans un cadre extérieur…
         source: '/((?!diag).*)',
-        headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: `frame-ancestors 'none'; ${csp}` },
+        ],
       },
       {
         // …sauf le Diag IA, intégré en iframe et via widget.js sur les sites des réseaux (HTTPS uniquement).
         source: '/diag',
-        headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'self' https:" }],
+        headers: [{ key: 'Content-Security-Policy', value: `frame-ancestors 'self' https:; ${csp}` }],
       },
     ]
   },

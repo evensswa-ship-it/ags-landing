@@ -2,6 +2,7 @@ import { diag } from '@/data/diag'
 import { computeProfile, fallbackSynthese, isValidAnswers, selectPistes } from '@/lib/diag'
 import { renderDiagReport } from '@/lib/diag-pdf'
 import { isSignedSynthese } from '@/lib/diag-sign'
+import { readGuarded, tooMany } from '@/lib/garde'
 
 /**
  * Envoi du rapport du Diag IA. Le serveur recalcule tout à partir des réponses,
@@ -17,12 +18,9 @@ function text(value: unknown, max: number): string {
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>
-  try {
-    body = (await request.json()) as Record<string, unknown>
-  } catch {
-    return Response.json({ ok: false }, { status: 400 })
-  }
+  // Seuil large : lors d’un événement, tous les participants partagent la même adresse.
+  const { body, refused } = await readGuarded(request, { name: 'diag-lead', max: 30, windowMs: 10 * 60_000 })
+  if (refused) return refused
 
   // Pot de miel rempli : un robot. On répond comme si tout allait bien, sans rien envoyer.
   if (text(body.website, 200)) return Response.json({ ok: true })
@@ -39,6 +37,9 @@ export async function POST(request: Request) {
     console.error('[diag/lead] N8N_DIAG_WEBHOOK_URL absente : rapport non envoyé')
     return Response.json({ ok: false }, { status: 503 })
   }
+
+  // Personne ne peut remplir la boîte d’un tiers avec nos rapports.
+  if (tooMany(`email:${email}`, 4, 60 * 60_000)) return Response.json({ ok: false }, { status: 429 })
 
   const src = text(body.src, 20)
   const networkSlug = src && diag.networks[src] ? src : null

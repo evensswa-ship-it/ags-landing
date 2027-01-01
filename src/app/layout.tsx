@@ -1,3 +1,4 @@
+import JsonLd from '@/components/ui/JsonLd'
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -99,10 +100,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${interTight.variable}`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchemas) }}
-        />
+        <JsonLd data={siteSchemas} />
       </head>
       <body>
         <a

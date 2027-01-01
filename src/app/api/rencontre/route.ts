@@ -1,4 +1,5 @@
 import { cleanSrc } from '@/data/rencontre'
+import { readGuarded, tooMany } from '@/lib/garde'
 
 /**
  * Reçoit les visites et les demandes de fiche de /rencontre et les transmet au webhook n8n
@@ -31,12 +32,9 @@ async function forward(payload: Record<string, unknown>) {
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>
-  try {
-    body = (await request.json()) as Record<string, unknown>
-  } catch {
-    return Response.json({ ok: false }, { status: 400 })
-  }
+  // Seuil large : lors d’un événement, tous les participants partagent la même adresse.
+  const { body, refused } = await readGuarded(request, { name: 'rencontre', max: 100, windowMs: 10 * 60_000 })
+  if (refused) return refused
 
   const date = new Date().toISOString()
   const src = cleanSrc(body.src)
@@ -56,6 +54,8 @@ export async function POST(request: Request) {
   if (!prenom || !EMAIL.test(email) || body.consentement !== true) {
     return Response.json({ ok: false }, { status: 400 })
   }
+
+  if (tooMany(`email:${email}`, 4, 60 * 60_000)) return Response.json({ ok: true })
 
   await forward({
     type: 'fiche',
