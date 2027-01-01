@@ -148,8 +148,7 @@ export const casUsage = {
   groups,
   /** Sélection de l’accueil. */
   home: {
-    title: { lead: 'Des situations', rest: 'que vous connaissez.' },
-    text: 'Quatre exemples parmi ceux que nous étudions avec les PME.',
+    title: { lead: 'Où l’IA peut-elle', rest: 'vous faire gagner du temps ?' },
     cases: ['Gestion de la messagerie', 'Préparation de rendez-vous', 'Collecte de pièces', 'Reporting de direction'],
     link: cta.useCases,
   },

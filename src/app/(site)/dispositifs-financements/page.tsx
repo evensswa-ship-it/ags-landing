@@ -15,7 +15,7 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo'
 export const metadata: Metadata = pageMetadata(dispositifs)
 
 export default function DispositifsPage() {
-  const { hero, list, role, limits } = dispositifs
+  const { hero, list, role, support } = dispositifs
   return (
     <>
       <JsonLd data={[breadcrumbSchema(dispositifs), faqSchema(dispositifs.faq)]} />
@@ -67,21 +67,18 @@ export default function DispositifsPage() {
             </li>
           ))}
         </ol>
-        <Button href={role.cta.href} className="mt-10">
-          {role.cta.label}
-        </Button>
       </Section>
 
-      <Section tone="deep" labelledBy="limits-title">
+      <Section tone="deep" labelledBy="support-title">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <Title id="limits-title" stacked {...limits.title} />
-          <ul className="border-t border-line">
-            {limits.items.map((item) => (
-              <li key={item} className="t-lede border-b border-line py-5 !text-ink">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <Title id="support-title" stacked {...support.title} />
+          <div>
+            <p className="t-lede !text-ink">{support.text}</p>
+            <Button href={role.cta.href} className="mt-9">
+              {role.cta.label}
+            </Button>
+            <p className="t-small mt-9 border-t border-line pt-5 text-mist">{support.notice}</p>
+          </div>
         </div>
       </Section>
 

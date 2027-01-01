@@ -29,3 +29,9 @@
 | direction IA externalisée | `/accompagnements/direction-ia-externalisee` |
 | atelier IA dirigeants | `/ateliers-ia` |
 | intégrateur IA Normandie, agence IA Paris | pages locales |
+
+## Message d’accueil
+
+« Par où commencer avec l’IA dans votre entreprise ? » (1er janvier 2027). La direction IA externalisée est l’offre récurrente à mettre en avant.
+
+`/courtiers` présente les quatre accompagnements du cabinet, plus seulement les agents IA.

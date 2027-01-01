@@ -13,8 +13,9 @@ export const ateliers = {
   serviceName: 'Ateliers IA pour dirigeants',
   hero: {
     eyebrow: 'Ateliers et montée en compétences',
-    title: { lead: 'L’IA expliquée aux dirigeants,', rest: 'et pratiquée sur vos sujets.' },
-    intro: 'Une demi-journée pour savoir ce que l’IA peut faire dans votre entreprise, l’essayer vous-même et décider de la suite.',
+    title: { lead: 'Une demi-journée pour intégrer l’IA', rest: 'dans votre quotidien de dirigeant.' },
+    intro:
+      'Travaillez sur vos propres situations professionnelles, prenez en main les outils et identifiez les premières actions à mettre en œuvre dans votre entreprise.',
     primary: { label: 'Choisir mon format', href: '#participer' },
   },
   formats: {
@@ -26,7 +27,7 @@ export const ateliers = {
         price: workshopPricing.label,
         unit: workshopPricing.unit,
         format: `${workshopPricing.duration}, avec des dirigeants d’autres entreprises`,
-        text: 'Pour vous faire votre propre avis et comparer vos questions à celles d’autres dirigeants.',
+        text: 'Vous avancez sur vos sujets et vous profitez des questions et des idées d’autres dirigeants.',
         link: { label: 'Être informé', href: '#prochaine-session', hint: 'de la prochaine session' },
         highlight: true,
       },
@@ -36,7 +37,7 @@ export const ateliers = {
         price: 'Sur devis',
         unit: '',
         format: 'Dans vos locaux ou à distance',
-        text: 'Pour que toute l’équipe parte des mêmes bases, avec des exemples tirés de votre activité.',
+        text: 'Toute l’équipe part des mêmes bases, avec des exercices tirés de votre activité.',
         link: { label: 'Demander un devis', href: cta.workshopCompany.href, hint: 'pour un atelier dans mon entreprise' },
         highlight: false,
       },
@@ -46,46 +47,58 @@ export const ateliers = {
         price: 'Sur devis',
         unit: '',
         format: 'Clubs, associations, CGP, fédérations, prescripteurs',
-        text: 'Pour proposer à vos membres une rencontre utile, adaptée à leur métier et à votre calendrier.',
+        text: 'Vos membres repartent avec du concret, sur des exemples choisis pour leur métier.',
         link: { label: 'Proposer un atelier', href: cta.workshopNetwork.href, hint: 'à mon réseau professionnel' },
         highlight: false,
       },
     ],
   },
+  exercises: {
+    title: { lead: 'Ce que vous allez réaliser', rest: 'pendant l’atelier.' },
+    items: [
+      { title: 'Exploiter votre messagerie', text: 'Résumer des échanges, repérer les priorités, préparer les réponses.' },
+      { title: 'Préparer un rendez-vous commercial', text: 'Réunir l’essentiel sur un client et les bonnes questions à poser.' },
+      { title: 'Analyser un document professionnel', text: 'Trouver l’information dans un contrat ou un rapport, et la vérifier.' },
+      { title: 'Structurer votre prospection', text: 'Définir vos cibles, vos messages et le rythme de vos relances.' },
+      { title: 'Répondre à un appel d’offres', text: 'Lister les exigences et construire le plan d’une première réponse.' },
+      { title: 'Configurer un premier assistant métier', text: 'Lui donner votre contexte, vos consignes et ses limites.' },
+    ],
+    note: 'Les exercices sont sélectionnés en fonction de votre activité et des priorités du groupe, afin de privilégier les situations les plus utiles à votre quotidien.',
+  },
+  /** Livrables validés par Evens le 1er janvier 2027. */
+  deliverables: {
+    title: { lead: 'Ce que vous', rest: 'emportez.' },
+    items: [
+      { title: 'Bibliothèque de prompts professionnels', text: 'Des demandes prêtes à adapter pour vos e-mails, vos rendez-vous et vos documents.' },
+      { title: 'Fiche de bonnes pratiques et de confidentialité', text: 'Ce que vous pouvez confier à une IA, ce qu’il faut anonymiser, ce qu’il faut vérifier.' },
+      { title: 'Premier cas d’usage personnalisé', text: 'Une tâche de votre quotidien, travaillée pendant l’atelier.' },
+      { title: 'Feuille de route sur 30 jours', text: 'Vos premières actions, dans l’ordre, avec un premier pas pour chacune.' },
+    ],
+  },
   programme: {
     title: { lead: 'Le programme', rest: 'de la demi-journée.' },
-    intro: 'Le fil est le même partout. Les exemples changent selon les participants.',
     items: [
       { title: 'Comprendre', text: 'Ce que l’IA sait faire, ce qu’elle fait mal et comment reconnaître une réponse fausse.' },
-      { title: 'Pratiquer', text: 'Vous travaillez sur une tâche que vous avez apportée : un e-mail, un document, un tableau.' },
+      { title: 'Pratiquer', text: 'Vous travaillez sur une tâche que vous avez apportée, guidé pas à pas.' },
       { title: 'Encadrer', text: 'Les données à ne pas partager, les règles à fixer et les bases de l’AI Act.' },
-      { title: 'Décider', text: 'Vous choisissez trois actions pour votre entreprise, avec un premier pas pour chacune.' },
+      { title: 'Décider', text: 'Vous choisissez vos trois premières actions et vous les placez sur 30 jours.' },
     ],
   },
   audience: {
     title: { lead: 'Pour qui.' },
     items: ['Dirigeants et associés de PME', 'Responsables d’équipe ou de service', 'Indépendants et professions du conseil'],
-    note: 'Aucune connaissance technique n’est demandée. Venez avec un ordinateur et une tâche qui vous prend du temps.',
-  },
-  outcomes: {
-    title: { lead: 'En repartant,', rest: 'vous saurez :' },
-    items: [
-      'Choisir l’outil adapté à une tâche, et savoir quand s’en passer.',
-      'Formuler une demande claire et vérifier la réponse obtenue.',
-      'Fixer des règles d’usage simples pour votre équipe.',
-      'Expliquer vos priorités IA à vos associés ou à vos salariés.',
-    ],
+    note: 'Venez avec un ordinateur et une tâche qui vous prend du temps. Aucune connaissance technique n’est demandée.',
   },
   tools: {
     title: { lead: 'Les outils abordés.' },
-    text: 'Le choix dépend du groupe. Nous montrons plusieurs outils pour que vous puissiez comparer.',
+    text: 'Vous en comparez plusieurs, selon ce que vous utilisez déjà.',
     items: ['claude', 'chatgpt', 'gemini', 'mistral', 'copilot'] as const,
   },
   speaker: {
     title: { lead: 'Votre intervenant.' },
     name: 'Evens Augustin',
     role: 'Fondateur d’AGS & Co',
-    text: 'Chef de projet, il a travaillé sur une migration cloud, des projets télécoms et pour un grand acteur de l’assurance. Il accompagne aujourd’hui des PME dans leur usage de l’IA et anime lui-même l’atelier.',
+    text: 'Chef de projet informatique, il connaît les systèmes d’information comme les contraintes d’un métier, notamment dans l’assurance. Il anime lui-même l’atelier et part de vos situations, pas d’un cours.',
     badges: 'Badges Claude Academy (Anthropic), vérifiables en ligne :',
     photo: { src: '/team/evens-augustin.jpg', alt: 'Portrait d’Evens Augustin' },
     link: { label: 'Découvrir son parcours', href: '/a-propos' },
@@ -121,7 +134,7 @@ export const ateliers = {
     },
     {
       question: 'Et après l’atelier ?',
-      answer: 'Vous repartez avec vos trois actions. Si vous voulez aller plus loin, nous pouvons vous accompagner, mais rien ne vous y oblige.',
+      answer: 'Vous suivez votre feuille de route sur 30 jours. Si vous voulez aller plus loin, nous pouvons prendre le relais avec une mission de conseil ou un atelier pour vos équipes.',
     },
   ],
   closing: {

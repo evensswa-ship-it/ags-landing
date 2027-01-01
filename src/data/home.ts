@@ -2,59 +2,42 @@ import { cta } from './site'
 
 export const hero = {
   eyebrow: 'Cabinet de conseil en transformation IA · Rouen & Paris',
-  title: { lead: 'Faites de l’intelligence artificielle un levier de croissance', rest: 'pour votre entreprise.' },
+  title: { lead: 'Par où commencer avec l’IA', rest: 'dans votre entreprise ?' },
   subtitle:
-    'Nous accompagnons les dirigeants et leurs équipes dans l’adoption de l’IA, de la maîtrise des outils au déploiement de solutions métiers.',
+    'Identifiez les usages rentables, accompagnez vos équipes et déployez les bonnes solutions avec un interlocuteur unique.',
   primary: cta.services,
   secondary: cta.workshop,
-  /** Déroulement d’une mission : à ne pas confondre avec les quatre situations de la section suivante. */
-  flowLabel: 'Comment se déroule une mission',
-  flow: [
-    { label: 'Votre besoin, vu sur le terrain' },
-    { label: 'Les options comparées et chiffrées' },
-    { label: 'Vous décidez', human: true },
-    { label: 'On met en œuvre et on mesure' },
-  ],
 }
 
-/** Section 3 : les ateliers, en version courte. Le détail est sur /ateliers-ia. */
-export const workshops = {
-  title: { lead: 'Une demi-journée pour y voir clair,', rest: 'entre dirigeants.' },
-  text: 'Vous pratiquez sur vos propres sujets, avec les outils du moment, et vous repartez avec trois actions à lancer.',
-  cardLabel: 'Atelier interentreprises',
-  cardLink: { label: 'Voir le programme', href: '/ateliers-ia' },
-  other: {
-    label: 'Deux autres formats, sur devis',
-    items: [
-      { title: 'Dans votre entreprise', text: 'Le contenu part de vos outils et de vos processus.', link: cta.workshopCompany },
-      { title: 'Pour votre réseau', text: 'Clubs de dirigeants, associations, fédérations, prescripteurs.', link: cta.workshopNetwork },
-    ],
-  },
-}
-
+/** Section 4 : le cabinet et ses réseaux, réunis. Version longue sur /a-propos. */
 export const about = {
-  title: { lead: 'Qui vous accompagne.' } as { lead: string; rest?: string },
+  title: { lead: 'À qui confiez-vous', rest: 'votre projet ?' },
   people: [
     {
       name: 'Evens Augustin',
-      role: 'Fondateur · Conseil IA et pilotage de projets',
-      bio: 'Chef de projet, il a suivi une migration cloud et des projets télécoms pour des acteurs normands et parisiens, puis a passé deux ans en mission chez un grand acteur de l’assurance.',
+      role: 'Fondateur · Conseil et transformation IA',
+      bio: 'Chef de projet informatique, Evens accompagne les dirigeants dans leurs décisions et le pilotage de leurs projets IA. Son expérience des systèmes d’information et du secteur de l’assurance lui permet de faire le lien entre les enjeux métiers et les équipes techniques.',
       photo: { src: '/team/evens-augustin.jpg', alt: 'Portrait d’Evens Augustin' },
     },
     {
       name: 'Naomie',
       role: 'Développement commercial et stratégie de marque',
-      bio: 'Ancienne dirigeante de l’agence de communication DesignByNao, elle mène les premiers échanges avec les entreprises et les réseaux.',
+      bio: 'Entrepreneure, elle a dirigé DesignByNao, son agence de communication. Elle mène les premiers échanges et s’assure que votre besoin est bien compris avant de parler de solution.',
       photo: { src: '/team/naomie.jpg', alt: 'Portrait de Naomie' },
     },
   ],
-  strengthsLabel: 'Ce que cette expérience vous apporte',
-  strengths: [
-    { title: 'Un projet tenu', text: 'Des étapes, des responsables et des risques suivis, comme dans une grande organisation.' },
-    { title: 'Un langage commun', text: 'Nous parlons à vos équipes métier et à vos informaticiens, et nous faisons le lien.' },
-    { title: 'Des intervenants coordonnés', text: 'Éditeurs, prestataires, équipes internes : quelqu’un veille à l’ensemble.' },
-  ],
+  networksLabel: 'Membre de',
   link: { label: 'Découvrir le cabinet', href: '/a-propos' },
+}
+
+/** Section 5 : les ateliers, en version courte. Le détail est sur /ateliers-ia. */
+export const workshops = {
+  title: { lead: 'Une demi-journée pour pratiquer,', rest: 'sur vos propres sujets.' },
+  text: 'Vous prenez les outils en main et vous repartez avec de quoi continuer seul dès le lendemain.',
+  cardLabel: 'Atelier pour dirigeants',
+  cardLink: { label: 'Voir le programme', href: '/ateliers-ia' },
+  otherLabel: 'Aussi sur devis',
+  other: [cta.workshopCompany, cta.workshopNetwork],
 }
 
 export const ecosystem = {
@@ -98,16 +81,17 @@ export const ecosystem = {
   note: 'Ce sont des adhésions, pas des partenariats commerciaux.',
 }
 
-/** Section 6 : dispositifs publics, en version courte. Les faits sont dans dispositifs.ts. */
+/** Section 7 : dispositifs publics, en version courte. Les faits sont dans dispositifs.ts. */
 export const fundingTeaser = {
-  title: { lead: 'Des dispositifs existent', rest: 'pour accompagner votre transformation IA.' },
-  text: 'L’État et Bpifrance proposent des diagnostics, des ressources et des accompagnements. Nous vous aidons à repérer ceux qui correspondent à votre projet.',
+  title: { lead: 'Votre projet peut-il', rest: 'être accompagné ?' },
+  text: 'L’État et Bpifrance proposent des diagnostics, des ressources et des accompagnements. Nous structurons votre projet et repérons avec vous ceux qui lui correspondent.',
+  primary: cta.funding,
   link: { label: 'Comprendre les dispositifs', href: '/dispositifs-financements' },
 }
 
-/** Section 9. */
+/** Section 8. */
 export const resourcesTeaser = {
-  title: { lead: 'Commencez seul,', rest: 'gratuitement.' },
+  title: { lead: 'Faites le point vous-même,', rest: 'gratuitement.' },
   link: { label: 'Toutes les ressources', href: '/ressources' },
 }
 

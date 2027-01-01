@@ -11,6 +11,35 @@ export type EcosystemMember = {
   plate?: boolean
 }
 
+/** Logos des réseaux, en éléments de liste. Partagé par l’accueil et /a-propos. */
+export function MemberLogos({ members }: { members: EcosystemMember[] }) {
+  return (
+    <>
+      {members.map((member) => (
+        <li key={member.name}>
+          <a
+            href={member.href}
+            target="_blank"
+            rel="noopener"
+            aria-label={member.linkLabel}
+            className={`block transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${member.plate ? 'rounded-card bg-ink px-5 py-3' : 'rounded-sm'}`}
+          >
+            <Image
+              src={member.logo.src}
+              alt={member.name}
+              width={member.logo.width}
+              height={member.logo.height}
+              sizes="200px"
+              className="w-auto"
+              style={{ height: `${member.logo.display / 16}rem` }}
+            />
+          </a>
+        </li>
+      ))}
+    </>
+  )
+}
+
 /**
  * Réseaux dont AGS & Co est membre. Logos officiels, jamais recolorés ni redessinés.
  * Ce sont des adhésions : ne pas les présenter comme des partenaires ou des cautions.
@@ -38,27 +67,7 @@ export default function Ecosystem({
       </div>
       <div className="lg:pt-3">
         <ul className="flex flex-col items-start gap-x-16 gap-y-12 border-t border-line pt-12 sm:flex-row sm:flex-wrap sm:items-center">
-          {members.map((member) => (
-            <li key={member.name}>
-              <a
-                href={member.href}
-                target="_blank"
-                rel="noopener"
-                aria-label={member.linkLabel}
-                className={`block transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${member.plate ? 'rounded-card bg-ink px-5 py-3' : 'rounded-sm'}`}
-              >
-                <Image
-                  src={member.logo.src}
-                  alt={member.name}
-                  width={member.logo.width}
-                  height={member.logo.height}
-                  sizes="200px"
-                  className="w-auto"
-                  style={{ height: `${member.logo.display / 16}rem` }}
-                />
-              </a>
-            </li>
-          ))}
+          <MemberLogos members={members} />
         </ul>
         <p className="t-small mt-12 text-mist">{note}</p>
       </div>

@@ -3,14 +3,13 @@ import FinalCta from '@/components/layout/FinalCta'
 import BrandLogo from '@/components/ui/BrandLogo'
 import Button from '@/components/ui/Button'
 import Section from '@/components/ui/Section'
+import Tag from '@/components/ui/Tag'
 import Title from '@/components/ui/Title'
-import Ecosystem from '@/components/visuals/Ecosystem'
-import Flow from '@/components/visuals/Flow'
+import { MemberLogos } from '@/components/visuals/Ecosystem'
 import OfferLadder from '@/components/visuals/OfferLadder'
 import PersonCard from '@/components/visuals/PersonCard'
 import ResourceList from '@/components/visuals/ResourceList'
 import Results from '@/components/visuals/Results'
-import TechStack from '@/components/visuals/TechStack'
 import UseCaseCard from '@/components/visuals/UseCaseCard'
 import { maturite } from '@/data/accompagnements'
 import { ateliers } from '@/data/ateliers'
@@ -27,11 +26,11 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
 export default function Home() {
   return (
     <>
-      {/* 1 — Hero */}
-      <section aria-labelledby="hero-title" className="hero-bg px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:pb-28">
+      {/* 1 et 2 — Hero et technologies */}
+      <section aria-labelledby="hero-title" className="hero-bg px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-20">
         <div className="mx-auto max-w-page">
           <p className="t-small font-medium text-mist">{hero.eyebrow}</p>
-          <Title as="h1" size="h2" id="hero-title" stacked className="mt-6 max-w-[24ch]" {...hero.title} />
+          <Title as="h1" size="h2" id="hero-title" stacked className="mt-6 max-w-[26ch]" {...hero.title} />
           <p className="t-lede mt-8 max-w-[38rem] text-ink">{hero.subtitle}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button href={hero.primary.href}>{hero.primary.label}</Button>
@@ -42,7 +41,7 @@ export default function Home() {
 
           <div className="mt-14 border-t border-line pt-6 lg:mt-16">
             <p className="t-small text-mist">{technologies.heroLabel}</p>
-            <ul className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 xl:flex xl:justify-between">
               {technologies.hero.map((id) => (
                 <li key={id}>
                   <BrandLogo id={id} />
@@ -50,36 +49,50 @@ export default function Home() {
               ))}
             </ul>
           </div>
-
-          <div className="mt-14 lg:mt-20">
-            <p className="t-small mb-8 text-mist">{hero.flowLabel}</p>
-            <Flow steps={hero.flow} label={hero.flowLabel} />
-          </div>
         </div>
       </section>
 
-      {/* 2 — Où en êtes-vous ? */}
-      <Section labelledBy="maturite-title">
+      {/* 3 — Quatre parcours */}
+      <Section tone="deep" labelledBy="maturite-title">
         <Title id="maturite-title" stacked {...maturite.title} />
-        <div className="mt-14">
+        <div className="mt-12">
           <OfferLadder items={maturite.steps} labels={{ list: maturite.listLabel }} variant="compact" headingLevel="h3" />
         </div>
       </Section>
 
-      {/* 3 — Ateliers */}
+      {/* 4 — Le cabinet et ses réseaux */}
+      <Section labelledBy="about-title">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <Title id="about-title" stacked {...about.title} />
+          <Button href={about.link.href} variant="link">
+            {about.link.label}
+          </Button>
+        </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
+          {about.people.map((person) => (
+            <PersonCard key={person.name} {...person} />
+          ))}
+        </div>
+        <div className="mt-12 grid gap-7 border-t border-line pt-8 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
+          <h3 className="t-small font-medium text-mist">{about.networksLabel}</h3>
+          <ul className="flex flex-wrap items-center gap-x-10 gap-y-7 lg:justify-between">
+            <MemberLogos members={ecosystem.members} />
+          </ul>
+        </div>
+      </Section>
+
+      {/* 5 — Ateliers */}
       <Section tone="deep" labelledBy="workshops-title">
-        <div className="grid gap-14 lg:grid-cols-[6fr_6fr] lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[6fr_6fr] lg:gap-20">
           <div>
             <Title id="workshops-title" stacked {...workshops.title} />
-            <p className="t-lede mt-8 text-ink">{workshops.text}</p>
-            <h3 className="t-small mt-12 font-medium text-mist">{workshops.other.label}</h3>
-            <ul className="mt-4 border-t border-line">
-              {workshops.other.items.map((item) => (
-                <li key={item.title} className="border-b border-line py-5">
-                  <p className="font-display text-[1.125rem] font-semibold tracking-[-0.02em] text-ink">{item.title}</p>
-                  <p className="mt-1 text-mist">{item.text}</p>
-                  <Button href={item.link.href} variant="link" className="t-small mt-3">
-                    {item.link.label}
+            <p className="t-lede mt-7 text-ink">{workshops.text}</p>
+            <p className="t-small mt-9 font-medium text-mist">{workshops.otherLabel}</p>
+            <ul className="mt-3 grid gap-3">
+              {workshops.other.map((link) => (
+                <li key={link.href}>
+                  <Button href={link.href} variant="link">
+                    {link.label}
                   </Button>
                 </li>
               ))}
@@ -92,112 +105,84 @@ export default function Home() {
               <span className="t-small ml-2 font-sans font-medium tracking-normal text-mist">{workshopPricing.unit}</span>
             </p>
             <p className="t-small mt-3 text-mist">{workshopPricing.duration}</p>
-            <ol className="mt-7">
-              {ateliers.programme.items.map((item, i) => (
-                <li key={item.title} className="grid grid-cols-[2rem_1fr] gap-x-2 border-t border-line py-4">
-                  <span className="t-num t-small pt-0.5 font-medium text-signal">{i + 1}</span>
-                  <p className="text-mist">
-                    <span className="font-medium text-ink">{item.title}. </span>
-                    {item.text}
-                  </p>
+            <ul className="mt-6 border-b border-line">
+              {ateliers.deliverables.items.map((item) => (
+                <li key={item.title} className="border-t border-line py-3 text-ink">
+                  {item.title}
                 </li>
               ))}
-            </ol>
-            <Button href={hero.secondary.href} className="mt-5">
-              {hero.secondary.label}
-            </Button>
+            </ul>
+            <div className="mt-7 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button href={hero.secondary.href} className="sm:whitespace-nowrap">
+                {hero.secondary.label}
+              </Button>
+              <Button href={workshops.cardLink.href} variant="link">
+                {workshops.cardLink.label}
+              </Button>
+            </div>
           </article>
         </div>
       </Section>
 
-      {/* 4 — Cas d’usage */}
+      {/* 6 — Cas d’usage */}
       <Section id="cas-usage" labelledBy="cas-usage-title">
-        <Title id="cas-usage-title" stacked {...casUsage.home.title} />
-        <p className="t-lede mt-6 max-w-[38rem]">{casUsage.home.text}</p>
-        <div className="mt-14 grid gap-x-16 gap-y-14 md:grid-cols-2">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <Title id="cas-usage-title" stacked {...casUsage.home.title} />
+          <Tag />
+        </div>
+        <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {pickCases(casUsage.home.cases).map((item) => (
             <UseCaseCard key={item.title} item={item} compact />
           ))}
         </div>
-        <Button href={casUsage.home.link.href} variant="link" className="mt-12">
+        <Button href={casUsage.home.link.href} variant="link" className="mt-10">
           {casUsage.home.link.label}
         </Button>
       </Section>
 
-      {/* 5 — Technologies */}
-      <Section tone="deep" labelledBy="tech-title">
-        <TechStack />
-      </Section>
-
       {results.enabled ? <Results {...results} /> : null}
 
-      {/* 6 — Dispositifs publics */}
-      <Section labelledBy="funding-title">
-        <Title id="funding-title" stacked {...fundingTeaser.title} />
-        <div className="mt-10 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+      {/* 7 — Dispositifs publics */}
+      <Section tone="deep" labelledBy="funding-title">
+        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <Title id="funding-title" stacked {...fundingTeaser.title} />
           <div>
-            <p className="t-lede">{fundingTeaser.text}</p>
-            <Button href={fundingTeaser.link.href} variant="link" className="mt-8">
-              {fundingTeaser.link.label}
-            </Button>
-          </div>
-          <dl className="border-t border-line">
-            {dispositifs.list.items.map((item) => (
-              <div key={item.id} className="grid gap-2 border-b border-line py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
-                <dt className="font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+            <p className="t-lede text-ink">{fundingTeaser.text}</p>
+            <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
+              {dispositifs.list.items.map((item) => (
+                <li
+                  key={item.id}
+                  className="font-display text-[1.125rem] font-semibold leading-tight tracking-[-0.02em] text-ink"
+                >
                   {getMarque(item.id).nom}
-                </dt>
-                <dd className="text-mist">{item.kind}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-
-      {/* 7 — Le cabinet */}
-      <Section tone="deep" labelledBy="about-title">
-        <Title id="about-title" stacked {...about.title} />
-        <div className="mt-14 grid gap-12 lg:grid-cols-[8fr_4fr] lg:gap-16">
-          <div className="grid gap-6 md:grid-cols-2">
-            {about.people.map((person) => (
-              <PersonCard key={person.name} {...person} />
-            ))}
-          </div>
-          <div>
-            <h3 className="t-small font-medium text-mist">{about.strengthsLabel}</h3>
-            <dl className="mt-4 border-t border-line">
-              {about.strengths.map((item) => (
-                <div key={item.title} className="border-b border-line py-6">
-                  <dt className="t-h3">{item.title}</dt>
-                  <dd className="mt-2 text-mist">{item.text}</dd>
-                </div>
+                </li>
               ))}
-            </dl>
-            <Button href={about.link.href} variant="link" className="mt-8">
-              {about.link.label}
-            </Button>
+            </ul>
+            <div className="mt-8 flex flex-col items-start gap-5">
+              <Button href={fundingTeaser.primary.href}>{fundingTeaser.primary.label}</Button>
+              <Button href={fundingTeaser.link.href} variant="link">
+                {fundingTeaser.link.label}
+              </Button>
+            </div>
           </div>
         </div>
       </Section>
 
-      {/* 8 — Réseaux */}
-      <Section labelledBy="ecosystem-title">
-        <Ecosystem {...ecosystem} />
-      </Section>
-
-      {/* 9 — Ressources gratuites */}
-      <Section tone="deep" labelledBy="resources-title">
-        <Title id="resources-title" stacked {...resourcesTeaser.title} />
-        <div className="mt-14">
-          <ResourceList items={ressources.items.filter((item) => item.featured)} />
+      {/* 8 — Ressources gratuites */}
+      <Section labelledBy="resources-title">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <Title id="resources-title" stacked {...resourcesTeaser.title} />
+          <Button href={resourcesTeaser.link.href} variant="link">
+            {resourcesTeaser.link.label}
+          </Button>
         </div>
-        <Button href={resourcesTeaser.link.href} variant="link" className="mt-10">
-          {resourcesTeaser.link.label}
-        </Button>
+        <div className="mt-12">
+          <ResourceList items={ressources.items.filter((item) => item.featured)} columns />
+        </div>
       </Section>
 
-      {/* 10 — Appel final */}
-      <FinalCta {...finalCta} />
+      {/* 9 — Appel final */}
+      <FinalCta tone="deep" {...finalCta} />
     </>
   )
 }

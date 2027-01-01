@@ -53,9 +53,12 @@ export default function CourtiersPage() {
           <p className="t-small font-medium text-mist">{data.hero.eyebrow}</p>
           <Title as="h1" size="h2" id="page-title" stacked className="mt-6 max-w-[24ch]" {...data.hero.title} />
           <p className="t-lede mt-8 max-w-[38rem] text-ink">{data.hero.intro}</p>
-          <Button href={data.hero.primary.href} className="mt-9">
-            {data.hero.primary.label}
-          </Button>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button href={data.hero.primary.href}>{data.hero.primary.label}</Button>
+            <Button href={data.hero.secondary.href} variant="secondary">
+              {data.hero.secondary.label}
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -81,17 +84,33 @@ export default function CourtiersPage() {
         </div>
       </Section>
 
-      <Section labelledBy="method-title">
-        <Title id="method-title" stacked {...data.method.title} />
-        <p className="t-lede mt-6 max-w-[38rem]">{data.method.intro}</p>
-        <div className="mt-14">
-          <Flow steps={data.method.flow} label={data.method.flowLabel} />
-        </div>
+      <Section labelledBy="services-title">
+        <Title id="services-title" stacked {...data.services.title} />
+        <p className="t-lede mt-6 max-w-[38rem]">{data.services.intro}</p>
+        <ul className="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {data.services.items.map((item) => (
+            <li key={item.title} className="border-t border-line pt-7">
+              <h3 className="t-h3">{item.title}</h3>
+              <p className="mt-4 text-mist">{item.text}</p>
+              <p className="mt-4 text-ink">
+                <span className="font-medium text-signal">{data.services.receiveLabel} : </span>
+                {item.receive}
+              </p>
+              <Button href={item.link.href} variant="link" className="mt-5">
+                {item.link.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-12 max-w-[44rem] text-mist">{data.services.note}</p>
       </Section>
 
       <Section tone="deep" labelledBy="agents-title">
         <Title id="agents-title" stacked className="max-w-[24ch]" {...data.agents.title} />
         <p className="t-lede mt-6 max-w-[38rem]">{data.agents.intro}</p>
+        <div className="mt-14">
+          <Flow steps={data.method.flow} label={data.method.flowLabel} />
+        </div>
         <div className="mt-14 grid gap-12">
           {data.agents.items.map((item) => (
             <article key={item.title} className="border-t border-line pt-7">
@@ -169,7 +188,14 @@ export default function CourtiersPage() {
         </div>
       </Section>
 
-      <FinalCta tone={related.length > 0 ? 'night' : 'deep'} {...data.closing} />
+      <FinalCta tone={related.length > 0 ? 'night' : 'deep'} {...data.closing}>
+        <p className="mt-10 border-t border-line pt-7 text-mist">
+          {data.network.text}{' '}
+          <Button href={data.network.link.href} variant="link">
+            {data.network.link.label}
+          </Button>
+        </p>
+      </FinalCta>
     </>
   )
 }

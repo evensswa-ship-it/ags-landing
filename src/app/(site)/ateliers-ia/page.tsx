@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import WorkshopForm from '@/components/WorkshopForm'
 import FinalCta from '@/components/layout/FinalCta'
-import BrandLogo from '@/components/ui/BrandLogo'
 import Button from '@/components/ui/Button'
 import Faq from '@/components/ui/Faq'
 import JsonLd from '@/components/ui/JsonLd'
@@ -14,6 +13,7 @@ import { ateliers } from '@/data/ateliers'
 import { workshopPricing, workshopSessions } from '@/data/ateliers-config'
 import { formatDate } from '@/data/blog'
 import { certifications } from '@/data/certifications'
+import { getMarque } from '@/data/marques'
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(ateliers)
@@ -41,7 +41,7 @@ const schemas = [
 ]
 
 export default function AteliersPage() {
-  const { hero, formats, programme, audience, outcomes, tools, speaker, sessions } = ateliers
+  const { hero, formats, exercises, deliverables, programme, audience, tools, speaker, sessions } = ateliers
   return (
     <>
       <JsonLd data={schemas} />
@@ -87,9 +87,35 @@ export default function AteliersPage() {
         </ul>
       </Section>
 
+      <Section labelledBy="exercises-title">
+        <Title id="exercises-title" stacked {...exercises.title} />
+        <ul className="mt-14 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          {exercises.items.map((item) => (
+            <li key={item.title} className="border-t border-line py-6">
+              <h3 className="t-h3">{item.title}</h3>
+              <p className="mt-3 text-mist">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 max-w-[44rem] text-ink">{exercises.note}</p>
+      </Section>
+
+      <Section tone="deep" labelledBy="deliverables-title">
+        <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
+          <Title id="deliverables-title" stacked {...deliverables.title} />
+          <dl className="border-t border-line">
+            {deliverables.items.map((item) => (
+              <div key={item.title} className="border-b border-line py-6">
+                <dt className="t-h3">{item.title}</dt>
+                <dd className="mt-2 text-mist">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+
       <Section labelledBy="programme-title">
         <Title id="programme-title" stacked {...programme.title} />
-        <p className="t-lede mt-6 max-w-[38rem]">{programme.intro}</p>
         <ol className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
           {programme.items.map((item, i) => (
             <li key={item.title} className="border-t border-line py-6">
@@ -99,46 +125,21 @@ export default function AteliersPage() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section tone="deep" labelledBy="outcomes-title">
-        <div className="grid gap-14 lg:grid-cols-[7fr_5fr] lg:gap-20">
+        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-x-16">
           <div>
-            <Title id="outcomes-title" stacked {...outcomes.title} />
-            <ul className="mt-10 border-t border-line">
-              {outcomes.items.map((item) => (
-                <li key={item} className="border-b border-line py-5 text-ink">
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <Title as="h3" {...audience.title} />
+            <p className="mt-4 text-ink">{audience.items.join(' · ')}</p>
+            <p className="mt-3 text-mist">{audience.note}</p>
           </div>
-          <div className="grid content-start gap-12">
-            <div>
-              <Title as="h2" size="h3" {...audience.title} />
-              <ul className="mt-5 grid gap-2 text-ink">
-                {audience.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-5 text-mist">{audience.note}</p>
-            </div>
-            <div>
-              <Title as="h2" size="h3" {...tools.title} />
-              <ul className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-                {tools.items.map((id) => (
-                  <li key={id}>
-                    <BrandLogo id={id} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 text-mist">{tools.text}</p>
-            </div>
+          <div>
+            <Title as="h3" {...tools.title} />
+            <p className="mt-4 text-ink">{tools.items.map((id) => getMarque(id).nom).join(' · ')}</p>
+            <p className="mt-3 text-mist">{tools.text}</p>
           </div>
         </div>
       </Section>
 
-      <Section labelledBy="speaker-title">
+      <Section tone="deep" labelledBy="speaker-title">
         <div className="grid gap-10 md:grid-cols-[minmax(0,16rem)_1fr] md:gap-16">
           <div className="relative aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-card border border-line">
             <Image
@@ -167,7 +168,7 @@ export default function AteliersPage() {
         </div>
       </Section>
 
-      <Section id="prochaine-session" tone="deep" labelledBy="session-title">
+      <Section id="prochaine-session" labelledBy="session-title">
         <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
             <Title id="session-title" stacked {...sessions.title} />
@@ -186,14 +187,14 @@ export default function AteliersPage() {
         </div>
       </Section>
 
-      <Section labelledBy="faq-title">
+      <Section tone="deep" labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
           <Title id="faq-title" stacked {...faqTitle} />
           <Faq items={ateliers.faq} />
         </div>
       </Section>
 
-      <FinalCta tone="deep" {...ateliers.closing} />
+      <FinalCta {...ateliers.closing} />
     </>
   )
 }

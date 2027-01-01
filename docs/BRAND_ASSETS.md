@@ -1,51 +1,65 @@
 # Marques et logos
 
-Registre : `src/data/marques.ts`. Affichage : `components/ui/BrandLogo`. Relevé du 31 décembre 2026.
+Registre : `src/data/marques.ts`. Affichage : `components/ui/BrandLogo`, sur une petite plaque claire identique pour toutes les marques, nom en texte à côté. Relevé du 1er janvier 2027.
 
 ## Statuts
 
-- **Logo** : usage permis, affiché partout.
-- **Logo à confirmer** : visible en aperçu Vercel seulement (ou en local avec `BRAND_PREVIEW=1`). En production, le nom s’affiche en texte.
-- **Nom en texte** : le logo exige un accord écrit, ou ses règles n’ont pas été trouvées.
+- **Logo** (`autorise`) : affiché partout. Aucune marque à ce jour.
+- **Logo en aperçu** (`a-confirmer`) : visible en aperçu Vercel seulement, ou en local avec `BRAND_PREVIEW=1` au moment du build. En production, le nom s’affiche en texte.
+- **Nom en texte** (`texte`) : pas de fichier, ou règles non trouvées.
 
-Pour activer un logo après accord : enregistrer la preuve de l’accord, puis passer `statut` à `autorise`.
+Pour publier un logo : enregistrer la preuve de l’accord, puis passer `statut` à `autorise`. Les fichiers fournis ne valent pas autorisation.
 **Ne jamais promouvoir un aperçu Vercel en production** : il contient les logos à confirmer. Toujours reconstruire depuis `main`.
 
-## Relevé
+## Conditions par usage
 
-| Marque | Usage | Affichage | Conditions | Source |
-|---|---|---|---|---|
-| Claude | Utilisée | Nom en texte | Logo réservé aux supports approuvés au préalable par Anthropic. | https://www.anthropic.com/legal/trademark-guidelines |
-| ChatGPT | Utilisée | Nom en texte | Logo soumis à autorisation ; ne pas suggérer de partenariat. | https://openai.com/brand/ |
-| Gemini | Utilisée | Nom en texte | Demande préalable à Google ; ne pas employer le logo pour indiquer un partenariat. | https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/ |
-| Mistral AI | Utilisée | Nom en texte | Usage par un cabinet de conseil non précisé, kit non téléchargeable automatiquement : à récupérer et à faire confirmer. Ni déformation, ni recoloration, ni cadre. | https://mistral.ai/fr/brand/ |
-| Microsoft Copilot | Utilisée | Nom en texte | Logos et icônes soumis à licence ; le nom seul est permis. | https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks |
-| Dust | Utilisée | **Logo à confirmer** | Kit officiel public. Usage par un cabinet de conseil non précisé : accord à demander. Hauteur minimale 24 px, ni rotation, ni recoloration. | https://dust.tt/home/brand-resources |
-| n8n | Utilisée | **Logo à confirmer** | Kit officiel public. Usage par un cabinet de conseil non précisé : accord à demander. Marge égale à la hauteur du symbole. | https://guidelines.n8n.design/logo |
-| Make | À étudier | Nom en texte | Règles d’usage du logo non trouvées sur le site officiel : nom en texte. | https://www.make.com |
-| Microsoft 365 | Utilisée | Nom en texte | Logos et icônes soumis à licence ; le nom seul est permis. | https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks |
-| Google Workspace | Utilisée | Nom en texte | Demande préalable à Google ; ne pas employer le logo pour indiquer un partenariat. | https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/ |
-| Slack | Utilisée | Nom en texte | Logo soumis à licence écrite. | https://slack.com/terms-of-service/slack-brand |
-| Notion | Utilisée | Nom en texte | Règles d’usage du logo non trouvées sur le site officiel : nom en texte. | https://www.notion.com |
-| HubSpot | Utilisée | Nom en texte | Logo interdit sur un site tiers sans accord écrit ; citation du nom permise. | https://legal.hubspot.com/tm-usage-guidelines |
-| Pipedrive | À étudier | Nom en texte | Règles d’usage du logo non trouvées sur le site officiel : nom en texte. | https://www.pipedrive.com |
-| Salesforce | À étudier | Nom en texte | La plupart des usages exigent une autorisation écrite. | https://www.salesforce.com/company/legal/tmcusageguidelines/ |
-| Pennylane | Utilisée | Nom en texte | Règles d’usage du logo non trouvées sur le site officiel : nom en texte. | https://www.pennylane.com/fr/conditions-generales |
-| Tiime | Utilisée | Nom en texte | Règles d’usage du logo non trouvées sur le site officiel : nom en texte. | https://www.tiime.fr |
-| Sage | À étudier | Nom en texte | Règles d’usage du logo non trouvées sur le site officiel : nom en texte. | https://www.sage.com |
-| Osez l’IA | Dispositif public | Nom en texte | Identité de l’État : pas de logo sans autorisation. | https://www.entreprises.gouv.fr/osez-lia |
-| France 2030 | Dispositif public | Nom en texte | Identité de l’État : pas de logo sans autorisation. | https://www.info.gouv.fr/grand-dossier/france-2030 |
-| Bpifrance | Dispositif public | Nom en texte | Logo institutionnel : pas d’usage sans autorisation. | https://diag.bpifrance.fr/diag-data-ia |
-| France Num | Dispositif public | Nom en texte | Identité de l’État : pas de logo sans autorisation. | https://www.entreprises.gouv.fr/osez-lia |
+- **Illustratif** : citer une technologie pour expliquer.
+- **Commercial** : la montrer sur un site qui vend une prestation. C’est le cas d’agsandco.fr, donc la colonne qui s’applique.
+- **Partenariat** : annoncer une relation officielle. AGS & Co n’en a aucune à ce jour avec ces marques.
 
-## Fichiers
+Résumés des pages officielles, pas un avis juridique.
+
+| Marque | Usage par AGS | Affichage | Illustratif | Commercial | Partenariat | Source | Lu le |
+|---|---|---|---|---|---|---|---|
+| Claude | Utilisée | **Logo en aperçu**, nom en production | Aucune règle pour la simple illustration : usage réservé à ce qu’Anthropic autorise. | Supports approuvés au préalable par Anthropic, logo non modifié. | Interdit de suggérer un lien. Relation existante : marketing@anthropic.com. | https://www.anthropic.com/legal/trademark-guidelines | 01/01/2027 |
+| ChatGPT | Utilisée | **Logo en aperçu**, nom en production | Logo seulement en lien direct avec les services d’OpenAI, et avec autorisation. Le nom en texte est permis si les faits sont exacts. | Pas de logo sans autorisation (partnercomms@openai.com), ni plus visible que le vôtre. | Utiliser les produits ne fait pas de vous un partenaire officiel. | https://openai.com/brand/ | 01/01/2027 |
+| Gemini | Utilisée | Nom en texte | Éléments graphiques approuvés par Google seulement. Accès au kit sur demande. | Jamais l’élément le plus visible, ni associé à votre nom ou à vos offres. | Logo interdit pour indiquer un partenariat. Le co-marketing relève d’un accord séparé. | https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/ | 01/01/2027 |
+| Mistral AI | Utilisée | **Logo en aperçu**, nom en production | Non précisé sur la page de marque. | Non précisé sur la page de marque. Les conditions commerciales (14.4) exigent un accord écrit, un e-mail suffit, entre Mistral et ses clients. | « Partners and collaborators are welcome to use our brand » : statut de partenaire à faire confirmer par Mistral. | https://mistral.ai/brand/ | 01/01/2027 |
+| Microsoft Copilot | Utilisée | Nom en texte | Licence expresse exigée pour tout logo ou icône. Le nom en texte est permis pour décrire une compatibilité. | Licence expresse exigée. | Interdit de suggérer une affiliation. Programme partenaires : règles séparées, non consultées. | https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks | 01/01/2027 |
+| Dust | Utilisée | **Logo en aperçu**, nom en production | Non précisé sur la page de marque. | Non précisé sur la page de marque. | Non précisé. Un programme partenaires existe : à demander à Dust. | https://dust.tt/home/brand-resources | 01/01/2027 |
+| n8n | Utilisée | **Logo en aperçu**, nom en production | Non précisé. La page presse demande d’employer les fichiers officiels dans les publications. | Non précisé sur les pages officielles. | Présentation à deux logos décrite, sans dire qui peut l’employer : accord à demander. | https://guidelines.n8n.design/logo | 01/01/2027 |
+| Make | À étudier | Nom en texte | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | https://www.make.com | 31/12/2026 |
+| Microsoft | Utilisée | **Logo en aperçu**, nom en production | Licence expresse exigée pour tout logo ou icône. Le nom en texte est permis pour décrire une compatibilité. | Licence expresse exigée. | Interdit de suggérer une affiliation. Programme partenaires : règles séparées, non consultées. | https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks | 01/01/2027 |
+| Google | Utilisée | **Logo en aperçu**, nom en production | Éléments graphiques approuvés par Google seulement. Accès au kit sur demande. | Jamais l’élément le plus visible, ni associé à votre nom ou à vos offres. | Logo interdit pour indiquer un partenariat. Le co-marketing relève d’un accord séparé. | https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/ | 01/01/2027 |
+| Microsoft 365 | Utilisée | Nom en texte | Licence expresse exigée pour tout logo ou icône. Le nom en texte est permis pour décrire une compatibilité. | Licence expresse exigée. | Interdit de suggérer une affiliation. Programme partenaires : règles séparées, non consultées. | https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks | 01/01/2027 |
+| Google Workspace | Utilisée | Nom en texte | Éléments graphiques approuvés par Google seulement. Accès au kit sur demande. | Jamais l’élément le plus visible, ni associé à votre nom ou à vos offres. | Logo interdit pour indiquer un partenariat. Le co-marketing relève d’un accord séparé. | https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/ | 01/01/2027 |
+| Slack | Utilisée | **Logo en aperçu**, nom en production | Captures d’écran permises pour expliquer. Logo : licence écrite dans la plupart des cas. | Logo interdit sans licence écrite. Les consultants sont cités dans les règles. | Interdit de suggérer un parrainage ou une recommandation. | https://slack.com/terms-of-service/slack-brand | 01/01/2027 |
+| Notion | Utilisée | Nom en texte | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | https://www.notion.com | 31/12/2026 |
+| HubSpot | Utilisée | **Logo en aperçu**, nom en production | Nom en texte permis, moins visible que le vôtre. Logo : accord écrit. | Logo interdit sur un site tiers sans accord écrit. | Réservé aux membres du programme partenaires, avec les badges fournis. | https://legal.hubspot.com/tm-usage-guidelines | 01/01/2027 |
+| Pipedrive | À étudier | Nom en texte | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | https://www.pipedrive.com | 31/12/2026 |
+| Salesforce | À étudier | **Logo en aperçu**, nom en production | Logo produit permis seulement dans un schéma technique d’intégration. Nom en texte permis avec une formule de référence. | Interdit dans la publicité sans autorisation écrite. | Badges du programme partenaires seulement. Interdit de suggérer une affiliation. | https://www.salesforce.com/company/legal/tmcusageguidelines/ | 01/01/2027 |
+| Pennylane | Utilisée | Nom en texte | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | https://www.pennylane.com/fr/conditions-generales | 31/12/2026 |
+| Tiime | Utilisée | Nom en texte | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | https://www.tiime.fr | 31/12/2026 |
+| Sage | À étudier | Nom en texte | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | Règle non trouvée sur le site officiel. | https://www.sage.com | 31/12/2026 |
+| Osez l’IA | Dispositif public | Nom en texte | Nom en texte et lien officiel. Pas de logo sans autorisation. | Identité institutionnelle : pas d’usage commercial sans autorisation. | Aucun partenariat ni agrément à laisser entendre. | https://www.entreprises.gouv.fr/osez-lia | 31/12/2026 |
+| France 2030 | Dispositif public | Nom en texte | Nom en texte et lien officiel. Pas de logo sans autorisation. | Identité institutionnelle : pas d’usage commercial sans autorisation. | Aucun partenariat ni agrément à laisser entendre. | https://www.info.gouv.fr/grand-dossier/france-2030 | 31/12/2026 |
+| Bpifrance | Dispositif public | Nom en texte | Nom en texte et lien officiel. Pas de logo sans autorisation. | Identité institutionnelle : pas d’usage commercial sans autorisation. | Aucun partenariat ni agrément à laisser entendre. | https://diag.bpifrance.fr/diag-data-ia | 31/12/2026 |
+| France Num | Dispositif public | Nom en texte | Nom en texte et lien officiel. Pas de logo sans autorisation. | Identité institutionnelle : pas d’usage commercial sans autorisation. | Aucun partenariat ni agrément à laisser entendre. | https://www.entreprises.gouv.fr/osez-lia | 31/12/2026 |
+
+## Points d’attention
+
+- **Mistral AI** : sa page de marque déconseille les fonds colorés et les cadres. La plaque claire peut être lue ainsi : à faire confirmer avec l’accord.
+- **n8n** : marge demandée égale à la hauteur du symbole. Dust : 24 px au minimum pour le logo, 23 px affichés sur la plaque de 40 px, à ajuster si Dust le demande.
+- **Microsoft et Google** sont des logos d’entreprise. Copilot et Gemini sont des produits : ils restent en texte.
+
+## Fichiers (`public/marques/`, copies dans `brand/marques/`)
 
 | Fichier | Origine | Modification |
 |---|---|---|
-| `public/marques/dust.svg` | Kit officiel Dust, `SVG/Dust_Logo.svg` | Aucune |
-| `public/marques/n8n.svg` | guidelines.n8n.design, `n8n-logo-white-accent.svg` | Aucune |
-
-Copies d’origine dans `brand/marques/`. Le kit de Mistral AI n’a pas pu être téléchargé automatiquement (refus du serveur) : à récupérer à la main sur mistral.ai/fr/brand.
+| `claude`, `chatgpt`, `microsoft`, `google`, `hubspot`, `slack`, `salesforce` `-symbole.svg` | Fournis par Evens le 1er janvier 2027, origine à rattacher aux kits officiels | Aucune |
+| `dust-symbole.svg` | Kit officiel Dust, `Dust_LogoSquare.svg` | Aucune |
+| `n8n-symbole.svg` | guidelines.n8n.design, `n8n-symbol.svg` | Aucune |
+| `mistral-symbole.svg` | Icône en dégradé affichée sur mistral.ai/brand, 1er janvier 2027 | Aucune |
 
 ## Réseaux et badges
 

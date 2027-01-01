@@ -25,7 +25,7 @@ const attr = (html, re) => html.match(re)?.[1]
 const seen = { title: new Map(), description: new Map() }
 const ids = new Map([...pages].map(([path, html]) => [path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]))
 const links = new Map()
-const forbidden = [/diagnostic (?:initial )?gratuit/i, /45[\s\u00a0]min/i, /1[\s\u00a0\u202f]500[\s\u00a0\u202f]€/, /250[\s\u00a0\u202f]€/, /AGS Care/, /Atelier d’idéation/, /\bETI\b/]
+const forbidden = [/diagnostic (?:initial )?gratuit/i, /45[\s\u00a0]min/i, /1[\s\u00a0\u202f]500[\s\u00a0\u202f]€/, /250[\s\u00a0\u202f]€/, /AGS Care/, /Atelier d’idéation/, /À valider par/, /\bETI\b/]
 
 for (const [path, html] of pages) {
   const title = attr(html, /<title>([^<]*)<\/title>/)

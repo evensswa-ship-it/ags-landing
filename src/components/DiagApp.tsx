@@ -538,7 +538,7 @@ export default function DiagApp({ networkSlug, embed }: { networkSlug: string | 
       {/* Pied de page minimal, hors impression. */}
       <footer className="border-t border-line px-5 py-6 sm:px-8" data-noprint="">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-2 t-small text-mist">
-          <p>© 2026 AGS &amp; Co · {diag.footer.place}</p>
+          <p>© 2027 AGS &amp; Co · {diag.footer.place}</p>
           <p className="flex flex-wrap gap-x-6 gap-y-2">
             <a href={diag.footer.governanceHref} className="underline decoration-mist/40 underline-offset-4 hover:decoration-mist">
               {diag.footer.governance}

@@ -1,45 +1,53 @@
 import Image from 'next/image'
-import { getMarque, type MarqueId } from '@/data/marques'
+import { getMarque, technologies, type MarqueId } from '@/data/marques'
 
 /**
  * Un logo « à confirmer » ne s’affiche qu’en aperçu Vercel, ou en local avec BRAND_PREVIEW=1.
- * Partout ailleurs, production comprise, le nom s’affiche en texte.
+ * Partout ailleurs, production comprise, seul le nom s’affiche.
  */
 const previewLogos = process.env.VERCEL_ENV === 'preview' || process.env.BRAND_PREVIEW === '1'
 
-/** Nom d’une marque, avec son logo officiel quand son usage est permis. Composant serveur uniquement. */
+/**
+ * Nom d’une marque, précédé de son symbole officiel quand son usage est permis. Le symbole n’est jamais
+ * recoloré : il est posé sur une plaque claire, de même taille pour toutes les marques.
+ * Composant serveur uniquement.
+ */
 export default function BrandLogo({
   id,
   detail = false,
-  muted = false,
 }: {
   id: MarqueId
-  /** Affiche la précision du registre (Outlook, Teams…). */
+  /** Affiche les produits concernés (Outlook, Teams…) et la mention « à étudier ». */
   detail?: boolean
-  muted?: boolean
 }) {
   const marque = getMarque(id)
-  const showLogo = marque.logo && (marque.statut === 'autorise' || (marque.statut === 'a-confirmer' && previewLogos))
+  const { logo } = marque
+  const showLogo = logo && (marque.statut === 'autorise' || (marque.statut === 'a-confirmer' && previewLogos))
+  const study = detail && marque.usage === 'a-etudier'
+  const note = study ? technologies.studyLabel : detail ? marque.detail : undefined
   return (
-    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-      {showLogo && marque.logo ? (
-        <Image
-          src={marque.logo.src}
-          alt={marque.alt}
-          width={marque.logo.width}
-          height={marque.logo.height}
-          unoptimized
-          className="w-auto"
-          style={{ height: `${marque.logo.display / 16}rem` }}
-        />
-      ) : (
+    <span className="inline-flex items-center gap-3">
+      {showLogo ? (
+        <span className="grid size-10 shrink-0 place-items-center rounded-[0.625rem] bg-ink">
+          <Image
+            src={logo.src}
+            alt={marque.alt}
+            width={logo.width}
+            height={logo.height}
+            unoptimized
+            className="w-auto"
+            style={{ height: `${logo.display / 16}rem` }}
+          />
+        </span>
+      ) : null}
+      <span>
         <span
-          className={`font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] ${muted ? 'text-mist' : 'text-ink'}`}
+          className={`block font-display text-[1.125rem] font-semibold leading-tight tracking-[-0.02em] ${study ? 'text-mist' : 'text-ink'}`}
         >
           {marque.nom}
         </span>
-      )}
-      {detail && marque.detail ? <span className="t-small text-mist">{marque.detail}</span> : null}
+        {note ? <span className="t-small mt-0.5 block text-mist">{note}</span> : null}
+      </span>
     </span>
   )
 }

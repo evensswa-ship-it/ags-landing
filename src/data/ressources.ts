@@ -12,7 +12,7 @@ export const ressources = {
     title: { lead: 'Des ressources gratuites', rest: 'pour avancer à votre rythme.' },
     intro: 'Deux outils à utiliser tout de suite, et de quoi lire avant de décider.',
   },
-  labels: { open: 'Ouvrir' },
+  reading: { lead: 'À lire', rest: 'avant de décider.' },
   items: [
     { name: 'Diag IA', meta: 'En ligne · 3 minutes', text: 'Votre maturité IA sur cinq axes et trois actions à lancer vous-même.', href: '/diag', featured: true },
     { name: 'Calculateur de rentabilité', meta: 'En ligne · 2 minutes', text: 'Ce que coûte vraiment un processus manuel, temps perdu et reprises compris.', href: '/calculateur', featured: true },

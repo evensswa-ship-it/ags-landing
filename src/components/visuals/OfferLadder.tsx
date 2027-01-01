@@ -43,6 +43,7 @@ export default function OfferLadder({
             <Heading className="mt-2 font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
               {item.name}
             </Heading>
+            {item.offer ? <p className="mt-2 font-medium text-signal">{item.offer}</p> : null}
             {full && item.headline ? (
               <p className="t-num mt-3 font-display text-[clamp(1.75rem,2.3vw,2.1rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
                 {item.headline}

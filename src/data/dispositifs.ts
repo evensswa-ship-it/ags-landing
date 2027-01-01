@@ -64,7 +64,7 @@ export const dispositifs = {
   },
   role: {
     title: { lead: 'Ce que nous faisons', rest: 'avec vous.' },
-    intro: 'Un dispositif aide un projet clair. Nous commençons donc par le projet.',
+    intro: 'Un dispositif aide un projet clair. Vous repartez avec un projet écrit (besoin, budget, étapes, indicateur) et la liste des dispositifs à vérifier.',
     steps: [
       { title: 'Identifier le besoin', text: 'Le processus concerné, les personnes, le résultat attendu.' },
       { title: 'Structurer le projet', text: 'Un périmètre, un budget, des étapes et un indicateur.' },
@@ -74,13 +74,11 @@ export const dispositifs = {
     ],
     cta: cta.funding,
   },
-  limits: {
-    title: { lead: 'Ce que nous ne faisons pas.' },
-    items: [
-      'Nous ne montons pas de dossier de financement.',
-      'Nous ne garantissons ni aide, ni éligibilité, ni délai.',
-      'AGS & Co n’est ni agréé, ni mandaté, ni partenaire des organismes cités sur cette page.',
-    ],
+  support: {
+    title: { lead: 'Un accompagnement', rest: 'adapté à votre projet.' },
+    text: 'Nous vous aidons à structurer votre démarche et à identifier les dispositifs pertinents. Lorsque votre projet nécessite une expertise spécifique en financement, nous pouvons vous orienter vers les interlocuteurs compétents.',
+    notice:
+      'À savoir : chaque organisme décide seul de l’éligibilité, du montant et des délais. AGS & Co n’est ni habilité ni mandaté par les organismes cités, ne monte pas les dossiers de financement et ne garantit pas l’obtention d’une aide.',
   },
   faq: [
     {
@@ -93,7 +91,7 @@ export const dispositifs = {
     },
     {
       question: 'Vaut-il mieux attendre une aide pour se lancer ?',
-      answer: 'Pas forcément. Un projet qui n’est rentable qu’avec une aide mérite d’être revu. Un premier essai limité suffit souvent pour savoir s’il faut aller plus loin.',
+      answer: 'Un premier essai limité peut démarrer sans attendre, et il aide à préciser votre projet. Celui-ci doit rester rentable, même sans aide.',
     },
   ],
   closing: {

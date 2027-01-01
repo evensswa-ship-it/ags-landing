@@ -3,26 +3,28 @@ import { contactHref } from './sujets'
 
 /**
  * Page /courtiers : destination des articles de la série « courtage en assurance et CGP ».
- * Règles propres : aucun prix, aucun nom d’assureur ou de comparateur, jamais le mot « outil »
+ * Règles propres : aucun prix, aucun nom d’assureur ou de comparateur, aucune connexion présentée comme
+ * acquise (compagnies, API, extranets), jamais le mot « outil »
  * pour ce que vend AGS, AGS n’est jamais présenté comme « spécialiste du courtage ».
  */
 export const courtiers = {
   path: '/courtiers',
   breadcrumb: 'Courtiers et CGP',
   meta: {
-    title: 'Agents IA pour cabinets de courtage et CGP · AGS & Co',
+    title: 'IA pour courtiers et CGP : conseil, ateliers, intégration · AGS & Co',
     description:
-      'Ressaisie, pièces, e-mails, conformité : un agent IA prépare le travail de votre cabinet, vous validez. Conseil, ateliers et intégration pour courtiers et CGP.',
+      'L’IA au service des cabinets de courtage et des CGP : ateliers, conseil, cadre d’usage, agents IA et automatisations. Moins d’administratif, vous validez tout.',
   },
-  serviceName: 'Agents IA pour cabinets de courtage en assurance et conseillers en gestion de patrimoine',
+  serviceName: 'Conseil, ateliers et intégration IA pour cabinets de courtage en assurance et conseillers en gestion de patrimoine',
   audience: 'Cabinets de courtage en assurance et conseillers en gestion de patrimoine',
 
   hero: {
     eyebrow: 'Courtiers en assurance · CGP',
-    title: { lead: 'Moins de ressaisie, plus de conseil.', rest: 'L’agent prépare, vous décidez.' },
+    title: { lead: 'L’IA au service de votre cabinet', rest: 'de courtage et de conseil.' },
     intro:
-      'Un agent IA prend en charge le travail répétitif de votre cabinet : il lit les pièces, prépare les dossiers, trie les e-mails, relance. Le conseil, la validation et la signature restent à vous.',
-    primary: { label: 'Présenter mon projet', href: contactHref('integration') },
+      'Réduisez le temps consacré à l’administratif, accompagnez vos collaborateurs et identifiez les usages de l’IA adaptés aux exigences de votre métier.',
+    primary: { label: 'Étudier un projet pour mon cabinet', href: contactHref('courtage') },
+    secondary: { label: 'Découvrir les ateliers pour mon cabinet', href: '/ateliers-ia#participer' },
   },
 
   pains: {
@@ -40,9 +42,40 @@ export const courtiers = {
     link: cta.calculator,
   },
 
+  services: {
+    title: { lead: 'Quatre façons', rest: 'de vous accompagner.' },
+    intro: 'Commencez par celle qui répond à votre besoin. Chacune peut se suffire à elle-même.',
+    receiveLabel: 'Vous recevez',
+    items: [
+      {
+        title: 'Former et accompagner les collaborateurs',
+        text: 'Messagerie, analyse de documents, préparation des rendez-vous, recherche d’informations : chacun gagne du temps sur son propre poste.',
+        receive: 'des exercices tirés de votre métier, des prompts prêts à l’emploi et une fiche de bonnes pratiques.',
+        link: { label: 'Voir les ateliers', href: '/ateliers-ia' },
+      },
+      {
+        title: 'Identifier les opportunités',
+        text: 'Nous regardons vos ressaisies, vos pièces manquantes, vos relances et la gestion des dossiers, puis nous chiffrons ce qu’elles coûtent.',
+        receive: 'vos cas d’usage classés par gain, et une feuille de route.',
+        link: { label: 'Voir le conseil', href: '/accompagnements/conseil-strategie-ia' },
+      },
+      {
+        title: 'Encadrer les usages',
+        text: 'Données clients, confidentialité, droits d’accès, validation humaine : les règles sont posées avant que les habitudes s’installent.',
+        receive: 'un cadre d’usage écrit, que votre équipe peut appliquer.',
+        link: cta.governance,
+      },
+      {
+        title: 'Intégrer et automatiser',
+        text: 'Agents IA, automatisations et gestion documentaire, reliés à vos logiciels lorsque c’est faisable et que l’accès est autorisé.',
+        receive: 'un premier processus en service, avec vos validations et un suivi du temps gagné.',
+        link: { label: 'Voir l’intégration', href: '/accompagnements/integration-automatisation' },
+      },
+    ],
+    note: 'Chaque compagnie, chaque éditeur a ses propres règles d’accès. Nous vérifions la faisabilité et les autorisations de chaque connexion avant de lancer un projet.',
+  },
+
   method: {
-    title: { lead: 'L’agent prépare,', rest: 'vous décidez.' },
-    intro: 'Chaque agent suit le même chemin. Rien ne part chez un client ou une compagnie sans votre validation.',
     flowLabel: 'Comment un agent IA traite un dossier dans votre cabinet',
     flow: [
       { label: 'Il reçoit' },
@@ -54,8 +87,8 @@ export const courtiers = {
   },
 
   agents: {
-    title: { lead: 'Ce qu’un agent IA', rest: 'peut prendre en charge.' },
-    intro: 'On commence par un seul processus : celui qui vous coûte le plus. Quelques exemples.',
+    title: { lead: 'L’agent IA prépare,', rest: 'vous décidez.' },
+    intro: 'Rien ne part chez un client ou une compagnie sans votre validation. Quelques exemples de ce qu’un agent peut prendre en charge.',
     labels: { agent: 'L’agent', human: 'Vous gardez' },
     items: [
       {
@@ -93,7 +126,7 @@ export const courtiers = {
     title: { lead: 'Les garde-fous,', rest: 'dès le premier jour.' },
     items: [
       { title: 'Votre devoir de conseil reste le vôtre', text: 'L’agent prépare, vous validez et signez. Il ne conseille pas le client.' },
-      { title: 'Vos accès restent à vous', text: 'L’agent travaille avec vos accès, dans votre session, sans stocker vos mots de passe.' },
+      { title: 'Vos accès restent à vous', text: 'L’agent travaille avec vos accès autorisés, dans votre session, sans stocker vos mots de passe.' },
       { title: 'Chaque action est tracée', text: 'Qui a validé quoi, et quand : l’historique est consultable à tout moment.' },
       { title: 'Vos clients sont informés', text: 'Quand un client échange avec une IA, il le sait, et il peut toujours joindre une personne.' },
     ],
@@ -113,7 +146,7 @@ export const courtiers = {
       },
       {
         title: 'Intégration',
-        text: 'L’agent est branché sur les logiciels que vous utilisez déjà. Il ne les remplace pas. Le temps gagné est mesuré.',
+        text: 'Une fois les accès vérifiés, l’agent est relié aux logiciels que vous utilisez déjà. Le temps gagné est mesuré.',
       },
     ],
   },
@@ -129,11 +162,11 @@ export const courtiers = {
     {
       question: 'L’IA, est-ce vraiment pour un cabinet comme le nôtre ?',
       answer:
-        'On le vérifie sur vos vrais dossiers avant de construire quoi que ce soit. Si un agent ne vous fait pas gagner de temps, on vous le dit.',
+        'On le vérifie sur vos vrais dossiers avant de construire quoi que ce soit. Souvent, un atelier ou une meilleure organisation suffit pour commencer.',
     },
     {
       question: 'Nous avons déjà un comparateur et un logiciel de gestion.',
-      answer: 'L’agent se branche sur ce que vous avez déjà. Il ne le remplace pas, et vos équipes gardent leurs habitudes.',
+      answer: 'Nous partons de ce que vous avez déjà. Nous vérifions d’abord ce qui peut être relié, avec quel accès, puis nous vous disons ce qui vaut la peine d’être automatisé.',
     },
     {
       question: 'Et nos mots de passe d’extranet ?',
@@ -154,8 +187,13 @@ export const courtiers = {
 
   closing: {
     title: { lead: 'Quel processus vous fait perdre le plus de temps ?' },
-    text: 'Décrivez-le en quelques lignes. Nous vous répondons sous 24 h. Vous animez un réseau de courtiers ou de CGP ? Nous pouvons aussi intervenir auprès de vos membres.',
-    primary: { label: 'Présenter mon projet', href: contactHref('integration') },
-    secondary: cta.workshopNetwork,
+    text: 'Décrivez-le en quelques lignes. Nous vous répondons sous 24 h.',
+    primary: { label: 'Étudier un projet pour mon cabinet', href: contactHref('courtage') },
+    secondary: { label: 'Découvrir les ateliers pour mon cabinet', href: '/ateliers-ia#participer' },
+  },
+
+  network: {
+    text: 'Vous animez un réseau de courtiers ou de CGP ?',
+    link: cta.workshopNetwork,
   },
 }

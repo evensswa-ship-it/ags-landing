@@ -17,7 +17,7 @@
 
 - AGS & Co est un cabinet de conseil et d’accompagnement en transformation IA pour les dirigeants, les PME et les entreprises de services (décision d’Evens, 31 décembre 2026). Les agents IA sont une expertise parmi d’autres. Posture indépendante : AGS peut recommander un outil déjà en place, une solution du marché ou de ne pas investir.
 - Cibles : PME (plus de mention des ETI sur le site, décision d’Evens, 16 novembre 2026). Segmentation par secteur (décision d’Evens, 13 novembre 2026) : **nous segmentons uniquement pour deux secteurs, les courtiers en assurance (et CGP) et les promoteurs en immobilier d’investissement**. Ces deux secteurs peuvent avoir leurs pages, articles et messages dédiés (blog : voir « Séries sectorielles » ; page `/courtiers`, données `src/data/courtiers.ts` ; page `/rencontre` des cartes de visite). Aucun autre secteur n’est ciblé. Les pages transversales (accueil, offres, pages locales) restent sans secteur : on y segmente par situation, processus, capacité, résultat. Pages sectorielles : sans prix, sans nom d’assureur ni de comparateur, jamais le mot « outil » pour ce que vend AGS, AGS jamais présenté comme spécialiste d’un secteur.
-- Message principal : « Faites de l’intelligence artificielle un levier de croissance pour votre entreprise. »
+- Message principal : « Par où commencer avec l’IA dans votre entreprise ? » (décision d’Evens, 1er janvier 2027).
 - Quatre piliers : Ateliers et montée en compétences (500 € HT par participant, une demi-journée, seul prix affiché ; en entreprise ou en réseau sur devis) · Conseil et stratégie IA · Intégration et automatisation · Direction IA externalisée (sur devis). Sources uniques : `src/data/accompagnements.ts` et `src/data/ateliers-config.ts`.
 - Plus aucun diagnostic humain gratuit. Le Diag IA automatisé et le calculateur restent gratuits. Ne pas employer « formation » pour une prestation d’AGS tant que la déclaration d’activité n’est pas confirmée.
 - Géographie : « Rouen · Paris » partout. Siège au 59 rue de Ponthieu (Paris 8e), activité à Rouen. Cibles locales : Normandie (Rouen, Caen, Le Havre, Évreux) et Paris / Île-de-France ; rendez-vous sur site ou à distance.
@@ -28,7 +28,7 @@
 
 ## Wording — règles éditoriales
 
-**Ton** : premium · sobre · direct · business · concret. Chaque phrase dit au lecteur ce qu'il y gagne.
+**Ton** : premium · sobre · direct · business · concret. Chaque phrase dit au lecteur ce qu'il y gagne. Chaque page commerciale répond à quatre questions : quel besoin, comment nous intervenons, ce que reçoit le client, prochaine action.
 
 **Simplicité PME (règle prioritaire)** :
 - Une section = un message. Titre court + 1 à 2 phrases. Listes de 3 à 5 éléments maximum.
@@ -101,10 +101,12 @@ Classes Tailwind : `bg-night`, `text-mist`, `border-line`, `rounded-pill`, `roun
 ### Composants
 
 - `ui/Button` : pilule. `primary` (fond `signal`, texte `night`), `secondary` (contour), `link`. CTA principal du site : « Présenter mon projet ».
-- `visuals/Ecosystem` : section « Notre écosystème » de l’accueil. Réseaux dont AGS est membre, logos officiels cliquables, pris sur le site de chaque réseau (sources dans `brand/ecosysteme/`, versions servies dans `public/ecosysteme/`). Ajouter un réseau = une ligne dans `ecosystem.members` (`src/data/home.ts`) et un fichier logo. Un logo sombre (texte foncé, comme le Hub France IA) reçoit `plate: true` : il est posé sur une plaque claire, jamais recoloré.
+- `visuals/Ecosystem` : section complète sur `/a-propos` ; les logos seuls (`MemberLogos`) sur l’accueil, avec le cabinet. Réseaux dont AGS est membre, logos officiels cliquables, pris sur le site de chaque réseau (sources dans `brand/ecosysteme/`, versions servies dans `public/ecosysteme/`). Ajouter un réseau = une ligne dans `ecosystem.members` (`src/data/home.ts`) et un fichier logo. Un logo sombre (texte foncé, comme le Hub France IA) reçoit `plate: true` : il est posé sur une plaque claire, jamais recoloré.
 - `ui/Title`, `ui/Section` (fond `night` ou `deep`, sans dégradé), `ui/Tag` (« Exemple illustratif », obligatoire sur tout chiffre non issu d’un vrai cas).
 - `visuals/Flow` : étapes numérotées reliées par une ligne ; l’étape marquée `human` est en couleur `human` avec halo. Horizontal dès 1024 px, vertical en dessous.
 - `visuals/OfferLadder` : échelle d’étapes génériques (`LadderItem`), mêmes nœuds et même ligne que `Flow`. `full` sur `/accompagnements` (prix, pour qui, 3 puces) ; `compact` sur l’accueil et les pages locales. `highlight` : une seule étape accentuée.
+- `ui/BrandLogo` : symbole officiel sur plaque claire, nom à côté. Catalogue complet (`visuals/TechStack`) seulement sur la page intégration, huit marques au plus sur l’accueil.
+- `visuals/RealisationCard` et `src/data/realisations.ts` : outils développés par AGS & Co, sur `/ressources`. Une fiche sans vraie capture reste masquée ; jamais présentée comme un cas client.
 - `visuals/BeforeAfter`, `visuals/PersonCard`, `visuals/Results` (masqué par `results.enabled`).
 - `layout/Nav` et `layout/Footer` sont rendus par `app/layout.tsx` : ne pas les répéter dans les pages.
 - `visuals/AgentAvatar` : portrait rond d’un collaborateur IA, avec la mention « Collaborateur IA · métier ». Il identifie un collaborateur IA : ce n’est pas une icône décorative.

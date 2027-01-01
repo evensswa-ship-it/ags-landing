@@ -15,7 +15,7 @@ export const cta = {
   workshop: { label: 'Participer à un atelier', href: '/ateliers-ia#participer' },
   workshopCompany: { label: 'Organiser un atelier dans mon entreprise', href: contactHref('atelier-entreprise') },
   workshopNetwork: { label: 'Organiser un atelier pour mon réseau', href: contactHref('atelier-reseau') },
-  direction: { label: 'Parler de la direction IA externalisée', href: contactHref('direction-ia') },
+  direction: { label: 'Échanger sur la direction IA externalisée', href: contactHref('direction-ia') },
   funding: { label: 'Étudier les possibilités d’accompagnement de mon projet', href: contactHref('dispositifs') },
   partner: { label: 'Échanger sur un partenariat', href: contactHref('partenariat') },
   useCases: { label: 'Voir les huit cas d’usage', href: '/cas-usage' },

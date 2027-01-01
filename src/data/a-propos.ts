@@ -13,13 +13,12 @@ export const aPropos = {
   people: [
     {
       name: 'Evens Augustin',
-      role: 'Fondateur · Conseil IA et pilotage de projets',
+      role: 'Fondateur · Conseil et transformation IA',
       photo: { src: '/team/evens-augustin.jpg', alt: 'Portrait d’Evens Augustin' },
       paragraphs: [
-        "Evens conseille les dirigeants et pilote leurs projets IA avec une double expertise : la gestion de projet et la technique.",
-        "Chef de projet depuis plusieurs années, il a été PMO sur une migration cloud et sur des projets télécoms pour des acteurs normands et parisiens, puis a passé deux ans en mission au sein d’un grand acteur de l’assurance en Normandie. Cette expérience lui a montré ce qui fait réussir un projet dans une organisation exigeante : comprendre le terrain, préparer les données, prévoir les validations, accompagner les équipes.",
-        "Chez AGS & Co, il anime les ateliers, mène les missions de conseil, conçoit les intégrations avec vos équipes et assure la direction IA externalisée.",
-        "Son approche est simple : comprendre un processus avant d’y mettre de l’IA, mesurer ce que l’on gagne, et savoir dire non quand le projet ne vaut pas son prix.",
+        "Chef de projet informatique, Evens a accompagné des organisations françaises dans leurs projets de transformation numérique, de migration cloud et d’évolution de leurs systèmes d’information, notamment dans le secteur de l’assurance.",
+        "Il met aujourd’hui cette expérience au service des PME pour structurer leur stratégie IA, accompagner leurs équipes et piloter le déploiement de solutions adaptées à leurs métiers.",
+        "Sa double compétence technique et fonctionnelle lui permet d’intervenir aussi bien auprès des dirigeants que des équipes opérationnelles et de leurs prestataires.",
       ],
     },
     {
@@ -63,5 +62,11 @@ export const aPropos = {
       { title: 'Sous-traitance', text: 'Nous réalisons la partie IA de votre mission, pour votre compte.' },
     ],
     link: cta.partner,
+  },
+  closing: {
+    title: { lead: 'Un sujet à faire avancer', rest: 'dans votre entreprise ?' },
+    text: 'Décrivez-le en quelques lignes. Nous vous répondons sous 24 h.',
+    primary: cta.project,
+    secondary: cta.services,
   },
 }

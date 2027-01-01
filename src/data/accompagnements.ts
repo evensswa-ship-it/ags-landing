@@ -9,7 +9,9 @@ type LinkText = { label: string; href: string }
 export type LadderItem = {
   id: string
   name: string
-  /** Ligne mise en avant : prix, ou nom de l’accompagnement. */
+  /** Nom de l’accompagnement, affiché sous la situation (accueil). */
+  offer?: string
+  /** Ligne mise en avant : prix. */
   headline?: string
   unit?: string
   format?: string
@@ -35,27 +37,31 @@ export const maturite = {
     {
       id: 'decouvre',
       name: 'Je découvre',
-      promise: 'Comprendre ce que l’IA change dans votre métier et prendre les outils en main.',
-      link: { label: 'Les ateliers', href: '/ateliers-ia' },
+      offer: 'Ateliers IA',
+      promise: 'Prenez les outils en main et voyez ce qu’ils changent dans votre métier.',
+      link: { label: 'Voir les ateliers', href: '/ateliers-ia' },
     },
     {
       id: 'structure',
       name: 'Je structure',
-      promise: 'Choisir où investir, dans quel ordre, et ce qu’il vaut mieux laisser de côté.',
-      link: { label: 'Le conseil', href: paths.conseil },
+      offer: 'Conseil et stratégie IA',
+      promise: 'Sachez où investir, dans quel ordre, et ce qu’il vaut mieux laisser de côté.',
+      link: { label: 'Voir le conseil', href: paths.conseil },
     },
     {
       id: 'deploie',
       name: 'Je déploie',
-      promise: 'Brancher l’IA sur vos outils : automatisations et agents IA, sous contrôle.',
-      link: { label: 'L’intégration', href: paths.integration },
+      offer: 'Intégration et automatisation',
+      promise: 'Faites avancer le travail répétitif dans vos outils, avec des automatisations et des agents IA.',
+      link: { label: 'Voir l’intégration', href: paths.integration },
     },
     {
       id: 'pilote',
       name: 'Je pilote',
-      promise: 'Garder le cap chaque mois, sans recruter un directeur IA à temps plein.',
-      link: { label: 'La direction IA externalisée', href: paths.direction },
-      highlight: 'Dans la durée',
+      offer: 'Direction IA externalisée',
+      promise: 'Un interlocuteur dédié, une feuille de route suivie, des prestataires coordonnés.',
+      link: { label: 'Voir la direction IA', href: paths.direction },
+      highlight: 'Chaque mois',
     },
   ] satisfies LadderItem[],
 }
@@ -111,7 +117,7 @@ export const ladderLabels = { list: 'Nos quatre accompagnements', audience: 'Pou
 /** Bande courte des pages locales. */
 export const pillarsTeaser = {
   title: { lead: 'Quatre façons', rest: 'de travailler avec nous.' },
-  text: 'Chaque accompagnement peut se suffire à lui-même. Vous commencez là où vous en êtes.',
+  text: 'Vous commencez là où vous en êtes. À chaque étape, vous gardez du concret : une feuille de route, des règles écrites, un processus en service ou un suivi régulier.',
   link: { label: 'Comparer les accompagnements', href: '/accompagnements' },
 }
 
@@ -139,15 +145,27 @@ export const accompagnements = {
       { situation: '« J’ai trois prestataires, deux projets en cours et aucune vue d’ensemble. »', link: { label: 'Direction IA externalisée', href: paths.direction } },
     ],
   },
+  /** Déroulement d’une mission (déplacé de l’accueil). */
+  mission: {
+    title: { lead: 'Comment se déroule', rest: 'une mission ?' },
+    text: 'Un interlocuteur unique, du premier échange à la mesure des résultats.',
+    label: 'Comment se déroule une mission',
+    steps: [
+      { label: 'Votre besoin, vu sur le terrain' },
+      { label: 'Les options comparées et chiffrées' },
+      { label: 'Vous décidez', human: true },
+      { label: 'On met en œuvre et on mesure' },
+    ],
+  },
   advice: {
     title: { lead: 'Un avis indépendant,', rest: 'y compris pour dire non.' },
     text: 'Nous ne vendons pas de logiciel. Selon ce que nous constatons, notre recommandation peut être :',
     items: [
       { title: 'Mieux utiliser l’existant', text: 'L’outil que vous payez déjà fait souvent plus que ce que vous en faites.' },
       { title: 'Changer l’organisation', text: 'Parfois une étape en trop coûte plus cher que l’absence d’IA.' },
-      { title: 'Choisir une solution du marché', text: 'Quand elle existe et qu’elle convient, inutile de la développer.' },
+      { title: 'Choisir une solution du marché', text: 'Quand elle existe et qu’elle convient, vous gagnez du temps et du budget.' },
       { title: 'Automatiser ou développer', text: 'Quand le gain justifie un travail sur mesure.' },
-      { title: 'Ne pas investir', text: 'Si le projet ne se rentabilise pas, nous vous le disons.' },
+      { title: 'Ne pas investir', text: 'Un projet qui ne se rentabilise pas libère un budget pour un autre.' },
     ],
   },
   faq: {
@@ -186,7 +204,7 @@ export type ServicePageData = {
   breadcrumb: string
   meta: { title: string; description: string }
   serviceName: string
-  hero: { eyebrow: string; title: TitleText; intro: string; primary: LinkText; secondary?: LinkText }
+  hero: { eyebrow: string; title: TitleText; intro: string; primary: LinkText; secondary?: LinkText; points?: string[] }
   situations: { title: TitleText; items: string[] }
   flow?: { title: TitleText; intro: string; label: string; steps: { label: string; human?: boolean }[] }
   blocks: { title: TitleText; intro?: string; groups: { name: string; items: { title: string; text: string }[] }[] }
@@ -338,7 +356,7 @@ export const integration: ServicePageData = {
         name: 'Construire',
         items: [
           { title: 'Test sur un cas réel', text: 'Un périmètre réduit, vos vraies données, un résultat à comparer.' },
-          { title: 'Connexion à vos logiciels', text: 'Après vérification technique et sécurité. Si c’est impossible, vous le savez avant de payer la suite.' },
+          { title: 'Connexion à vos logiciels', text: 'Faisabilité, sécurité et accès vérifiés avant de construire.' },
           { title: 'Automatisation ou agent IA', text: 'La solution la plus simple qui fait le travail.' },
         ],
       },
@@ -351,6 +369,16 @@ export const integration: ServicePageData = {
         ],
       },
     ],
+  },
+  deliverables: {
+    title: { lead: 'Ce que vous recevez', rest: 'à la mise en service.' },
+    items: [
+      'Un premier cas d’usage en service dans vos logiciels.',
+      'Les règles écrites : ce que l’IA fait seule, ce qui attend une validation.',
+      'Une équipe qui sait s’en servir et reprendre la main.',
+      'Une mesure avant et après, pour décider de la suite.',
+    ],
+    note: 'Le périmètre exact est écrit dans le devis.',
   },
   technologies: true,
   pricing: {
@@ -365,7 +393,7 @@ export const integration: ServicePageData = {
     },
     {
       question: 'Quelle différence entre une automatisation et un agent IA ?',
-      answer: 'Une automatisation suit toujours les mêmes étapes. Un agent IA sait aussi lire un texte, un document ou un e-mail et adapter la suite. Il coûte plus cher à encadrer : nous ne le proposons que s’il apporte quelque chose de plus.',
+      answer: 'Une automatisation suit toujours les mêmes étapes. Un agent IA sait aussi lire un texte, un document ou un e-mail et adapter la suite. Il demande plus d’encadrement : nous le réservons aux cas où il apporte un vrai gain.',
     },
     {
       question: 'Que se passe-t-il si l’IA se trompe ?',
@@ -395,10 +423,18 @@ export const direction: ServicePageData = {
   serviceName: 'Direction IA externalisée pour PME',
   hero: {
     eyebrow: 'Direction IA externalisée',
-    title: { lead: 'Quelqu’un pilote vos sujets IA.', rest: 'Sans recrutement à temps plein.' },
-    intro: 'Chaque mois, nous suivons vos projets, vos prestataires et vos dépenses IA. Vous gardez les décisions, avec les éléments pour les prendre.',
+    title: { lead: 'Une direction IA pour votre entreprise,', rest: 'sans recrutement à temps plein.' },
+    intro: 'Vos projets, vos prestataires et vos dépenses IA sont suivis chaque mois. Vous décidez, avec les bons éléments sous les yeux.',
     primary: cta.direction,
     secondary: { label: 'Voir un mois type', href: '#mois-type' },
+    points: [
+      'Un interlocuteur dédié',
+      'Une feuille de route suivie',
+      'Des investissements maîtrisés',
+      'Des prestataires coordonnés',
+      'Des équipes accompagnées',
+      'Des résultats pilotés régulièrement',
+    ],
   },
   situations: {
     title: { lead: 'Ce format est utile', rest: 'dans ces quatre cas.' },
@@ -449,6 +485,16 @@ export const direction: ServicePageData = {
       { when: 'Semaine 4', title: 'Comité de pilotage', text: 'Une synthèse courte, vos décisions, le plan du mois suivant.' },
     ],
     note: 'À adapter à la taille de votre entreprise et à vos projets.',
+  },
+  deliverables: {
+    title: { lead: 'Ce que vous recevez', rest: 'au fil des mois.' },
+    items: [
+      'Une feuille de route à jour : priorités, budget et responsable par sujet.',
+      'Une synthèse courte avant chaque comité de pilotage.',
+      'Le suivi de ce que coûtent et rapportent vos projets et vos abonnements IA.',
+      'Un avis écrit sur chaque outil ou devis important.',
+    ],
+    note: 'Ces documents vous appartiennent et restent utilisables par vos équipes.',
   },
   pricing: {
     title: { lead: 'Sur devis,', rest: 'selon le temps à y consacrer.' },

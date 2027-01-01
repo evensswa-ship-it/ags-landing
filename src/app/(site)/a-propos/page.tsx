@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import FinalCta from '@/components/layout/FinalCta'
 import PageHero from '@/components/layout/PageHero'
 import Button from '@/components/ui/Button'
 import JsonLd from '@/components/ui/JsonLd'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
 import Badges from '@/components/visuals/Badges'
+import Ecosystem from '@/components/visuals/Ecosystem'
 import { aPropos } from '@/data/a-propos'
 import { certifications } from '@/data/certifications'
+import { ecosystem } from '@/data/home'
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata(aPropos)
@@ -65,7 +68,11 @@ export default function AProposPage() {
         </Section>
       ) : null}
 
-      <Section labelledBy="principles-title">
+      <Section labelledBy="ecosystem-title">
+        <Ecosystem {...ecosystem} />
+      </Section>
+
+      <Section tone="deep" labelledBy="principles-title">
         <Title id="principles-title" stacked {...aPropos.principles.title} />
         <ul className="mt-14 grid gap-x-12 md:grid-cols-3">
           {aPropos.principles.items.map((item) => (
@@ -77,7 +84,7 @@ export default function AProposPage() {
         </ul>
       </Section>
 
-      <Section id={partners.id} tone="deep" labelledBy="partners-title">
+      <Section id={partners.id} labelledBy="partners-title">
         <Title id="partners-title" stacked className="max-w-[26ch]" {...partners.title} />
         <p className="t-lede mt-8 max-w-[40rem] !text-ink">{partners.intro}</p>
 
@@ -104,6 +111,8 @@ export default function AProposPage() {
           {partners.link.label}
         </Button>
       </Section>
+
+      <FinalCta tone="deep" {...aPropos.closing} />
     </>
   )
 }

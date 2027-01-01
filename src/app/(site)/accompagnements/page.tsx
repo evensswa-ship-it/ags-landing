@@ -5,6 +5,7 @@ import Faq from '@/components/ui/Faq'
 import JsonLd from '@/components/ui/JsonLd'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
+import Flow from '@/components/visuals/Flow'
 import OfferLadder from '@/components/visuals/OfferLadder'
 import { accompagnements, ladderLabels, piliers } from '@/data/accompagnements'
 import { site } from '@/data/site'
@@ -13,7 +14,7 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo'
 export const metadata: Metadata = pageMetadata(accompagnements)
 
 export default function AccompagnementsPage() {
-  const { hero, start, advice, faq } = accompagnements
+  const { hero, start, mission, advice, faq } = accompagnements
   return (
     <>
       <JsonLd
@@ -73,7 +74,15 @@ export default function AccompagnementsPage() {
         </div>
       </Section>
 
-      <Section labelledBy="advice-title">
+      <Section labelledBy="mission-title">
+        <Title id="mission-title" stacked {...mission.title} />
+        <p className="t-lede mt-6 max-w-[38rem]">{mission.text}</p>
+        <div className="mt-14">
+          <Flow steps={mission.steps} label={mission.label} />
+        </div>
+      </Section>
+
+      <Section tone="deep" labelledBy="advice-title">
         <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
             <Title id="advice-title" stacked {...advice.title} />
@@ -90,14 +99,14 @@ export default function AccompagnementsPage() {
         </div>
       </Section>
 
-      <Section tone="deep" labelledBy="faq-title">
+      <Section labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20">
           <Title id="faq-title" stacked {...faq.title} />
           <Faq items={faq.items} />
         </div>
       </Section>
 
-      <FinalCta {...accompagnements.closing} />
+      <FinalCta tone="deep" {...accompagnements.closing} />
     </>
   )
 }

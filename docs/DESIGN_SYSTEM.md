@@ -6,9 +6,10 @@ La direction artistique « Flux » n’a pas changé avec la refonte 2027. La r�
 
 | Composant | Rôle |
 |---|---|
-| `ui/BrandLogo` | Nom d’une marque du registre, avec son logo officiel si son usage est permis. |
-| `visuals/TechStack` | Technologies par catégorie : déjà utilisées, puis à étudier. |
+| `ui/BrandLogo` | Nom d’une marque du registre, avec son symbole officiel sur une plaque claire de 40 px si son usage est permis. |
+| `visuals/TechStack` | Catalogue par catégorie, sur la page intégration. Une légende unique, mention « à étudier » par marque. |
 | `visuals/UseCaseCard` | Un cas d’usage illustratif, version complète ou courte. |
+| `visuals/RealisationCard` | Outil ou démonstrateur d’AGS & Co : besoin, fonctionnement, technologies, vraie capture, statut. Affiché si `visible` et `capture`. |
 | `visuals/Badges` | Badges personnels, chacun avec son lien de vérification. |
 | `visuals/ResourceList` | Liste de ressources cliquables. |
 | `layout/ServicePage` | Trame des trois pages d’accompagnement, blocs optionnels. |
@@ -20,3 +21,4 @@ La direction artistique « Flux » n’a pas changé avec la refonte 2027. La r�
 - `ui/Button` : texte centré quand il passe sur deux lignes. Aucun autre changement.
 - `layout/Nav` : les libellés ne passent jamais sur deux lignes ; menu complet dès 1024 px.
 - `ContactForm` : champ « Sujet » prérempli par `?sujet=`.
+- `visuals/PersonCard` : version courte horizontale pour l’accueil. `visuals/Ecosystem` : section complète sur `/a-propos`, `MemberLogos` seul sur l’accueil.

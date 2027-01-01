@@ -14,6 +14,9 @@ export type MarqueStatut = 'autorise' | 'a-confirmer' | 'texte'
 /** `utilisee` : déjà employée par AGS & Co. `a-etudier` : envisageable selon le contexte du client. */
 export type MarqueUsage = 'utilisee' | 'a-etudier' | 'institution'
 
+/** Trois usages à distinguer : citer, vendre, ou annoncer un partenariat. */
+export type MarqueConditions = { illustratif: string; commercial: string; partenariat: string }
+
 export type Marque = {
   id: string
   nom: string
@@ -27,87 +30,171 @@ export type Marque = {
   logo?: { src: string; width: number; height: number; display: number }
   alt: string
   source: string
-  conditions: string
+  conditions: MarqueConditions
+  /** Date de lecture de la source. */
   verifie: string
+  /** `false` : produit cité dans les cas d’usage, regroupé sous son entreprise dans le catalogue. */
+  catalogue?: false
 }
 
 const VERIFIE = '2026-12-31'
-const INCONNU = 'Règles d’usage du logo non trouvées sur le site officiel : nom en texte.'
+const LU = '2027-01-01'
+const PAS_TROUVE = 'Règle non trouvée sur le site officiel.'
+const INCONNU: MarqueConditions = { illustratif: PAS_TROUVE, commercial: PAS_TROUVE, partenariat: PAS_TROUVE }
+const ETAT: MarqueConditions = {
+  illustratif: 'Nom en texte et lien officiel. Pas de logo sans autorisation.',
+  commercial: 'Identité institutionnelle : pas d’usage commercial sans autorisation.',
+  partenariat: 'Aucun partenariat ni agrément à laisser entendre.',
+}
 
 export const marques = [
   {
-    id: 'claude', nom: 'Claude', categorie: 'modeles', usage: 'utilisee', url: 'https://claude.com', statut: 'texte', alt: 'Claude',
+    id: 'claude', nom: 'Claude', categorie: 'modeles', usage: 'utilisee', url: 'https://claude.com', statut: 'a-confirmer', alt: 'Logo Claude',
+    logo: { src: '/marques/claude-symbole.svg', width: 256, height: 257, display: 24 },
     source: 'https://www.anthropic.com/legal/trademark-guidelines',
-    conditions: 'Logo réservé aux supports approuvés au préalable par Anthropic.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Aucune règle pour la simple illustration : usage réservé à ce qu’Anthropic autorise.',
+      commercial: 'Supports approuvés au préalable par Anthropic, logo non modifié.',
+      partenariat: 'Interdit de suggérer un lien. Relation existante : marketing@anthropic.com.',
+    }, verifie: LU,
   },
   {
-    id: 'chatgpt', nom: 'ChatGPT', categorie: 'modeles', usage: 'utilisee', url: 'https://chatgpt.com', statut: 'texte', alt: 'ChatGPT',
+    id: 'chatgpt', nom: 'ChatGPT', categorie: 'modeles', usage: 'utilisee', url: 'https://chatgpt.com', statut: 'a-confirmer', alt: 'Logo ChatGPT',
+    logo: { src: '/marques/chatgpt-symbole.svg', width: 256, height: 260, display: 25 },
     source: 'https://openai.com/brand/',
-    conditions: 'Logo soumis à autorisation ; ne pas suggérer de partenariat.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Logo seulement en lien direct avec les services d’OpenAI, et avec autorisation. Le nom en texte est permis si les faits sont exacts.',
+      commercial: 'Pas de logo sans autorisation (partnercomms@openai.com), ni plus visible que le vôtre.',
+      partenariat: 'Utiliser les produits ne fait pas de vous un partenaire officiel.',
+    }, verifie: LU,
   },
   {
     id: 'gemini', nom: 'Gemini', categorie: 'modeles', usage: 'utilisee', url: 'https://gemini.google.com', statut: 'texte', alt: 'Gemini',
     source: 'https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/',
-    conditions: 'Demande préalable à Google ; ne pas employer le logo pour indiquer un partenariat.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Éléments graphiques approuvés par Google seulement. Accès au kit sur demande.',
+      commercial: 'Jamais l’élément le plus visible, ni associé à votre nom ou à vos offres.',
+      partenariat: 'Logo interdit pour indiquer un partenariat. Le co-marketing relève d’un accord séparé.',
+    }, verifie: LU,
   },
   {
-    id: 'mistral', nom: 'Mistral AI', categorie: 'modeles', usage: 'utilisee', url: 'https://mistral.ai', statut: 'texte', alt: 'Mistral AI',
-    source: 'https://mistral.ai/fr/brand/',
-    conditions: 'Usage par un cabinet de conseil non précisé, kit non téléchargeable automatiquement : à récupérer et à faire confirmer. Ni déformation, ni recoloration, ni cadre.', verifie: VERIFIE,
+    id: 'mistral', nom: 'Mistral AI', categorie: 'modeles', usage: 'utilisee', url: 'https://mistral.ai', statut: 'a-confirmer', alt: 'Logo Mistral AI',
+    logo: { src: '/marques/mistral-symbole.svg', width: 21, height: 15, display: 20 },
+    source: 'https://mistral.ai/brand/',
+    conditions: {
+      illustratif: 'Non précisé sur la page de marque.',
+      commercial: 'Non précisé sur la page de marque. Les conditions commerciales (14.4) exigent un accord écrit, un e-mail suffit, entre Mistral et ses clients.',
+      partenariat: '« Partners and collaborators are welcome to use our brand » : statut de partenaire à faire confirmer par Mistral.',
+    }, verifie: LU,
   },
   {
     id: 'copilot', nom: 'Microsoft Copilot', categorie: 'modeles', usage: 'utilisee', url: 'https://copilot.microsoft.com', statut: 'texte', alt: 'Microsoft Copilot',
     source: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks',
-    conditions: 'Logos et icônes soumis à licence ; le nom seul est permis.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Licence expresse exigée pour tout logo ou icône. Le nom en texte est permis pour décrire une compatibilité.',
+      commercial: 'Licence expresse exigée.',
+      partenariat: 'Interdit de suggérer une affiliation. Programme partenaires : règles séparées, non consultées.',
+    }, verifie: LU,
   },
   {
-    id: 'dust', nom: 'Dust', categorie: 'agents', usage: 'utilisee', url: 'https://dust.tt', statut: 'a-confirmer', alt: 'Dust',
-    logo: { src: '/marques/dust.svg', width: 96, height: 24, display: 24 },
+    id: 'dust', nom: 'Dust', categorie: 'agents', usage: 'utilisee', url: 'https://dust.tt', statut: 'a-confirmer', alt: 'Logo Dust',
+    logo: { src: '/marques/dust-symbole.svg', width: 48, height: 48, display: 23 },
     source: 'https://dust.tt/home/brand-resources',
-    conditions: 'Kit officiel public. Usage par un cabinet de conseil non précisé : accord à demander. Hauteur minimale 24 px, ni rotation, ni recoloration.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Non précisé sur la page de marque.',
+      commercial: 'Non précisé sur la page de marque.',
+      partenariat: 'Non précisé. Un programme partenaires existe : à demander à Dust.',
+    }, verifie: LU,
   },
   {
-    id: 'n8n', nom: 'n8n', categorie: 'agents', usage: 'utilisee', url: 'https://n8n.io', statut: 'a-confirmer', alt: 'n8n',
-    logo: { src: '/marques/n8n.svg', width: 480, height: 96, display: 20 },
+    id: 'n8n', nom: 'n8n', categorie: 'agents', usage: 'utilisee', url: 'https://n8n.io', statut: 'a-confirmer', alt: 'Logo n8n',
+    logo: { src: '/marques/n8n-symbole.svg', width: 75, height: 30, display: 13 },
     source: 'https://guidelines.n8n.design/logo',
-    conditions: 'Kit officiel public. Usage par un cabinet de conseil non précisé : accord à demander. Marge égale à la hauteur du symbole.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Non précisé. La page presse demande d’employer les fichiers officiels dans les publications.',
+      commercial: 'Non précisé sur les pages officielles.',
+      partenariat: 'Présentation à deux logos décrite, sans dire qui peut l’employer : accord à demander.',
+    }, verifie: LU,
   },
   {
     id: 'make', nom: 'Make', categorie: 'agents', usage: 'a-etudier', url: 'https://www.make.com', statut: 'texte', alt: 'Make',
     source: 'https://www.make.com', conditions: INCONNU, verifie: VERIFIE,
   },
   {
-    id: 'microsoft-365', nom: 'Microsoft 365', detail: 'Outlook, Teams, SharePoint', categorie: 'travail', usage: 'utilisee', url: 'https://www.microsoft.com/microsoft-365', statut: 'texte', alt: 'Microsoft 365',
+    id: 'microsoft', nom: 'Microsoft', detail: 'Microsoft 365, Outlook, Teams, SharePoint', categorie: 'travail', usage: 'utilisee', url: 'https://www.microsoft.com', statut: 'a-confirmer', alt: 'Logo Microsoft',
+    logo: { src: '/marques/microsoft-symbole.svg', width: 256, height: 256, display: 21 },
     source: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks',
-    conditions: 'Logos et icônes soumis à licence ; le nom seul est permis.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Licence expresse exigée pour tout logo ou icône. Le nom en texte est permis pour décrire une compatibilité.',
+      commercial: 'Licence expresse exigée.',
+      partenariat: 'Interdit de suggérer une affiliation. Programme partenaires : règles séparées, non consultées.',
+    }, verifie: LU,
   },
   {
-    id: 'google-workspace', nom: 'Google Workspace', detail: 'Gmail, Drive, Sheets', categorie: 'travail', usage: 'utilisee', url: 'https://workspace.google.com', statut: 'texte', alt: 'Google Workspace',
+    id: 'google', nom: 'Google', detail: 'Workspace, Gmail, Drive, Sheets', categorie: 'travail', usage: 'utilisee', url: 'https://about.google', statut: 'a-confirmer', alt: 'Logo Google',
+    logo: { src: '/marques/google-symbole.svg', width: 256, height: 262, display: 23 },
     source: 'https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/',
-    conditions: 'Demande préalable à Google ; ne pas employer le logo pour indiquer un partenariat.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Éléments graphiques approuvés par Google seulement. Accès au kit sur demande.',
+      commercial: 'Jamais l’élément le plus visible, ni associé à votre nom ou à vos offres.',
+      partenariat: 'Logo interdit pour indiquer un partenariat. Le co-marketing relève d’un accord séparé.',
+    }, verifie: LU,
   },
   {
-    id: 'slack', nom: 'Slack', categorie: 'travail', usage: 'utilisee', url: 'https://slack.com', statut: 'texte', alt: 'Slack',
+    id: 'microsoft-365', nom: 'Microsoft 365', detail: 'Outlook, Teams, SharePoint', categorie: 'travail', usage: 'utilisee', catalogue: false, url: 'https://www.microsoft.com/microsoft-365', statut: 'texte', alt: 'Microsoft 365',
+    source: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks',
+    conditions: {
+      illustratif: 'Licence expresse exigée pour tout logo ou icône. Le nom en texte est permis pour décrire une compatibilité.',
+      commercial: 'Licence expresse exigée.',
+      partenariat: 'Interdit de suggérer une affiliation. Programme partenaires : règles séparées, non consultées.',
+    }, verifie: LU,
+  },
+  {
+    id: 'google-workspace', nom: 'Google Workspace', detail: 'Gmail, Drive, Sheets', categorie: 'travail', usage: 'utilisee', catalogue: false, url: 'https://workspace.google.com', statut: 'texte', alt: 'Google Workspace',
+    source: 'https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/',
+    conditions: {
+      illustratif: 'Éléments graphiques approuvés par Google seulement. Accès au kit sur demande.',
+      commercial: 'Jamais l’élément le plus visible, ni associé à votre nom ou à vos offres.',
+      partenariat: 'Logo interdit pour indiquer un partenariat. Le co-marketing relève d’un accord séparé.',
+    }, verifie: LU,
+  },
+  {
+    id: 'slack', nom: 'Slack', categorie: 'travail', usage: 'utilisee', url: 'https://slack.com', statut: 'a-confirmer', alt: 'Logo Slack',
+    logo: { src: '/marques/slack-symbole.svg', width: 256, height: 256, display: 22 },
     source: 'https://slack.com/terms-of-service/slack-brand',
-    conditions: 'Logo soumis à licence écrite.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Captures d’écran permises pour expliquer. Logo : licence écrite dans la plupart des cas.',
+      commercial: 'Logo interdit sans licence écrite. Les consultants sont cités dans les règles.',
+      partenariat: 'Interdit de suggérer un parrainage ou une recommandation.',
+    }, verifie: LU,
   },
   {
     id: 'notion', nom: 'Notion', categorie: 'travail', usage: 'utilisee', url: 'https://www.notion.com', statut: 'texte', alt: 'Notion',
     source: 'https://www.notion.com', conditions: INCONNU, verifie: VERIFIE,
   },
   {
-    id: 'hubspot', nom: 'HubSpot', categorie: 'commercial', usage: 'utilisee', url: 'https://www.hubspot.fr', statut: 'texte', alt: 'HubSpot',
+    id: 'hubspot', nom: 'HubSpot', categorie: 'commercial', usage: 'utilisee', url: 'https://www.hubspot.fr', statut: 'a-confirmer', alt: 'Logo HubSpot',
+    logo: { src: '/marques/hubspot-symbole.svg', width: 24, height: 24, display: 25 },
     source: 'https://legal.hubspot.com/tm-usage-guidelines',
-    conditions: 'Logo interdit sur un site tiers sans accord écrit ; citation du nom permise.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Nom en texte permis, moins visible que le vôtre. Logo : accord écrit.',
+      commercial: 'Logo interdit sur un site tiers sans accord écrit.',
+      partenariat: 'Réservé aux membres du programme partenaires, avec les badges fournis.',
+    }, verifie: LU,
   },
   {
     id: 'pipedrive', nom: 'Pipedrive', categorie: 'commercial', usage: 'a-etudier', url: 'https://www.pipedrive.com', statut: 'texte', alt: 'Pipedrive',
     source: 'https://www.pipedrive.com', conditions: INCONNU, verifie: VERIFIE,
   },
   {
-    id: 'salesforce', nom: 'Salesforce', categorie: 'commercial', usage: 'a-etudier', url: 'https://www.salesforce.com', statut: 'texte', alt: 'Salesforce',
+    id: 'salesforce', nom: 'Salesforce', categorie: 'commercial', usage: 'a-etudier', url: 'https://www.salesforce.com', statut: 'a-confirmer', alt: 'Logo Salesforce',
+    logo: { src: '/marques/salesforce-symbole.svg', width: 256, height: 180, display: 22 },
     source: 'https://www.salesforce.com/company/legal/tmcusageguidelines/',
-    conditions: 'La plupart des usages exigent une autorisation écrite.', verifie: VERIFIE,
+    conditions: {
+      illustratif: 'Logo produit permis seulement dans un schéma technique d’intégration. Nom en texte permis avec une formule de référence.',
+      commercial: 'Interdit dans la publicité sans autorisation écrite.',
+      partenariat: 'Badges du programme partenaires seulement. Interdit de suggérer une affiliation.',
+    }, verifie: LU,
   },
   {
     id: 'pennylane', nom: 'Pennylane', categorie: 'gestion', usage: 'utilisee', url: 'https://www.pennylane.com', statut: 'texte', alt: 'Pennylane',
@@ -123,19 +210,19 @@ export const marques = [
   },
   {
     id: 'osez-ia', nom: 'Osez l’IA', categorie: 'dispositif', usage: 'institution', url: 'https://www.entreprises.gouv.fr/osez-lia', statut: 'texte', alt: 'Osez l’IA',
-    source: 'https://www.entreprises.gouv.fr/osez-lia', conditions: 'Identité de l’État : pas de logo sans autorisation.', verifie: VERIFIE,
+    source: 'https://www.entreprises.gouv.fr/osez-lia', conditions: ETAT, verifie: VERIFIE,
   },
   {
     id: 'france-2030', nom: 'France 2030', categorie: 'dispositif', usage: 'institution', url: 'https://www.info.gouv.fr/grand-dossier/france-2030', statut: 'texte', alt: 'France 2030',
-    source: 'https://www.info.gouv.fr/grand-dossier/france-2030', conditions: 'Identité de l’État : pas de logo sans autorisation.', verifie: VERIFIE,
+    source: 'https://www.info.gouv.fr/grand-dossier/france-2030', conditions: ETAT, verifie: VERIFIE,
   },
   {
     id: 'bpifrance', nom: 'Bpifrance', categorie: 'dispositif', usage: 'institution', url: 'https://diag.bpifrance.fr/diag-data-ia', statut: 'texte', alt: 'Bpifrance',
-    source: 'https://diag.bpifrance.fr/diag-data-ia', conditions: 'Logo institutionnel : pas d’usage sans autorisation.', verifie: VERIFIE,
+    source: 'https://diag.bpifrance.fr/diag-data-ia', conditions: ETAT, verifie: VERIFIE,
   },
   {
     id: 'france-num', nom: 'France Num', categorie: 'dispositif', usage: 'institution', url: 'https://www.francenum.gouv.fr/', statut: 'texte', alt: 'France Num',
-    source: 'https://www.entreprises.gouv.fr/osez-lia', conditions: 'Identité de l’État : pas de logo sans autorisation.', verifie: VERIFIE,
+    source: 'https://www.entreprises.gouv.fr/osez-lia', conditions: ETAT, verifie: VERIFIE,
   },
 ] as const satisfies readonly Marque[]
 
@@ -149,10 +236,12 @@ export function getMarque(id: MarqueId): Marque {
 
 export const technologies = {
   title: { lead: 'L’IA dans les outils', rest: 'que vous utilisez déjà.' },
-  text: 'Nous ne vendons aucun de ces outils. Nous choisissons avec vous celui qui convient, et souvent celui que vous payez déjà.',
-  heroLabel: 'Nous travaillons notamment avec',
-  hero: ['claude', 'mistral', 'chatgpt', 'copilot', 'dust', 'n8n', 'google-workspace', 'hubspot'] satisfies MarqueId[],
-  labels: { utilisee: 'Déjà utilisés par AGS & Co', 'a-etudier': 'À étudier selon votre contexte' },
+  text: 'Nous privilégions les outils que vous utilisez déjà lorsqu’ils répondent à votre besoin.',
+  heroLabel: 'Les technologies que nous mobilisons',
+  /** Huit marques au plus, toutes avec un symbole : la ligne reste homogène en aperçu comme en production. */
+  hero: ['claude', 'chatgpt', 'mistral', 'microsoft', 'google', 'dust', 'n8n', 'hubspot'] satisfies MarqueId[],
+  legend: 'Nous utilisons déjà ces technologies. Celles marquées « à étudier » s’envisagent selon votre contexte.',
+  studyLabel: 'à étudier',
   categories: [
     { id: 'modeles', name: 'Modèles et assistants' },
     { id: 'agents', name: 'Agents et automatisation' },

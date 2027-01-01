@@ -40,6 +40,18 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
               </Button>
             ) : null}
           </div>
+          {hero.points ? (
+            <ul className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+              {hero.points.map((point) => (
+                <li
+                  key={point}
+                  className="border-t border-line py-4 font-display text-[1.125rem] font-semibold tracking-[-0.02em] text-ink"
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
 

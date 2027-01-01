@@ -34,7 +34,7 @@ export const expertises = {
   },
   approach: {
     title: { lead: 'Votre métier', rest: 'n’est pas cité ?' },
-    text: 'C’est souvent le cas, et ce n’est pas un obstacle. Nous passons d’abord du temps avec les personnes qui font le travail. Si votre activité demande un expert que nous n’avons pas, nous vous le disons.',
+    text: 'Nous commençons par passer du temps avec les personnes qui font le travail. Votre activité demande une expertise particulière ? Nous cherchons avec vous le bon spécialiste.',
   },
   closing: {
     title: { lead: 'Parlez-nous', rest: 'de votre métier.' },

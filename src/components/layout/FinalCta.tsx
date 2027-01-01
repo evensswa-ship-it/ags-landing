@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Button from '@/components/ui/Button'
 import Section from '@/components/ui/Section'
 import Title from '@/components/ui/Title'
@@ -10,12 +11,15 @@ export default function FinalCta({
   primary,
   secondary,
   tone = 'night',
+  children,
 }: {
   title: { lead: string; rest?: string }
   text?: string
   primary: Link
   secondary?: Link
   tone?: 'night' | 'deep'
+  /** Complément sous les boutons (entrée secondaire). */
+  children?: ReactNode
 }) {
   return (
     <Section tone={tone} labelledBy="final-title">
@@ -29,6 +33,7 @@ export default function FinalCta({
           </Button>
         ) : null}
       </div>
+      {children}
     </Section>
   )
 }
