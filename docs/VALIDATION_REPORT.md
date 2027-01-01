@@ -6,8 +6,8 @@ Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en l
 
 | Mesure | Avant | Après |
 |---|---|---|
-| Accueil à 1440 px, section Osez l’IA comprise | 6 615 px | 6 794 px |
-| Accueil à 390 px, section Osez l’IA comprise | 9 887 px | 10 416 px |
+| Accueil à 1440 px, section Osez l’IA comprise | 6 615 px | 6 851 px |
+| Accueil à 390 px, section Osez l’IA comprise | 9 887 px | 10 572 px |
 | Lighthouse mobile, accueil (trois mesures) | 84, 86, 90 | 90, 90, 90 avec les photos ; 87, 74, 90 avec la section Osez l’IA (mesures prises pendant d’autres tâches) |
 | Lighthouse mobile, `/dispositifs-financements` | non mesuré | 85 |
 | Lighthouse mobile, `/a-propos` (quatre mesures) | non mesuré | 67, 73, 85, 89 |
@@ -121,7 +121,7 @@ Le réglage se fait dans admin.axeptio.eu et s’applique aussi au site en ligne
 
 ## À confirmer avant publication
 
-- Photos : accord de Johann Boulanger et des personnes reconnaissables, auteur de la photo au Rouen Normandie Rugby (`docs/PHOTOS.md`).
+- Photos : accord de Johann Boulanger, recadrage sans signature compris, auteur de la photo au Rouen Normandie Rugby (`docs/PHOTOS.md`).
 - Vidéo retenue : lien YouTube (`docs/VIDEOS.md`), puis ajout de YouTube à la page Cookies.
 - Atelier : lieu, nombre de places, dates, relecture du programme.
 - Mots « former » et « formation » pour une prestation vendue : déclaration d’activité.

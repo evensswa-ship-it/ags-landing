@@ -33,7 +33,7 @@ export default function Home() {
     <>
       {/* 1 — Hero */}
       <section aria-labelledby="hero-title" className="hero-bg px-5 pb-14 pt-12 sm:px-8 sm:pt-16 lg:pb-16">
-        <div className="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-page items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
           <div>
             <p className="t-small font-medium text-mist">{hero.eyebrow}</p>
             <Title as="h1" size="h2" id="hero-title" stacked className="mt-6" {...hero.title} />
@@ -45,7 +45,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <Photo photo={hero.photo} sizes="(min-width: 1280px) 576px, (min-width: 1024px) 46vw, 100vw" eager />
+          <Photo photo={hero.photo} sizes="(min-width: 448px) 416px, 100vw" eager className="w-full max-w-[26rem] lg:justify-self-end" />
         </div>
       </section>
 
