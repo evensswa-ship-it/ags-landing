@@ -46,7 +46,7 @@
 - Le mot « problème » dans les textes affichés : dire « aujourd’hui », « la situation », « ce qui prend du temps ».
 - Arguments de remplacement : « remplace N salariés », « moins cher qu'un salarié ».
 - Chiffres, clients, logos clients ou témoignages inventés. Tout exemple chiffré est étiqueté « Exemple illustratif ».
-- Logo d’outil ou d’organisme hors du registre `src/data/marques.ts`, ou modifié. Un logo « à confirmer » ne s’affiche qu’en aperçu : ne jamais promouvoir un aperçu Vercel en production. AGS est agnostique technologiquement.
+- Logo d’outil ou d’organisme hors du registre `src/data/marques.ts`, ou modifié. Les dix logos du registre s’affichent en production sur décision d’Evens (1er janvier 2027), sans accord écrit : retirer un logo (`statut: 'texte'`) dès qu’une marque le demande. Un logo « à confirmer » ne s’affiche qu’en aperçu : ne jamais promouvoir un aperçu Vercel en production. AGS est agnostique technologiquement.
 - Jargon juridique lourd. AGS ne garantit pas la conformité : il conçoit, gouverne et accompagne, en lien avec les équipes conformité et le DPO du client.
 
 **À valoriser** :

@@ -3,12 +3,12 @@ import { getMarque, technologies, type MarqueId } from '@/data/marques'
 
 /**
  * Un logo « à confirmer » ne s’affiche qu’en aperçu Vercel, ou en local avec BRAND_PREVIEW=1.
- * Partout ailleurs, production comprise, seul le nom s’affiche.
+ * Les logos « affiche » et « autorise » sont visibles partout, production comprise.
  */
 const previewLogos = process.env.VERCEL_ENV === 'preview' || process.env.BRAND_PREVIEW === '1'
 
 /**
- * Nom d’une marque, précédé de son symbole officiel quand son usage est permis. Le symbole n’est jamais
+ * Nom d’une marque, précédé de son symbole officiel selon son statut dans le registre. Le symbole n’est jamais
  * recoloré : il est posé sur une plaque claire, de même taille pour toutes les marques.
  * Composant serveur uniquement.
  */
@@ -22,7 +22,7 @@ export default function BrandLogo({
 }) {
   const marque = getMarque(id)
   const { logo } = marque
-  const showLogo = logo && (marque.statut === 'autorise' || (marque.statut === 'a-confirmer' && previewLogos))
+  const showLogo = logo && (marque.statut === 'autorise' || marque.statut === 'affiche' || (marque.statut === 'a-confirmer' && previewLogos))
   const study = detail && marque.usage === 'a-etudier'
   const note = study ? technologies.studyLabel : detail ? marque.detail : undefined
   return (

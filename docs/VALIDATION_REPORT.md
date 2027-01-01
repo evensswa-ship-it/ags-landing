@@ -1,6 +1,6 @@
 # Rapport de validation, refonte 2027
 
-Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en local sur les deux versions : aperçu (logos) et production (noms en texte).
+Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en local sur les deux affichages : avec logos et avec noms en texte.
 
 ## Longueur de l’accueil
 
@@ -10,7 +10,7 @@ Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en l
 | 1024 px | 9 642 px | 6 194 px | 35,8 % |
 | 390 px | 15 168 px | 9 887 px | 34,8 % |
 
-Mesure sur l’aperçu. Version production : 6 600 px à 1440, 9 829 px à 390. Tailles de texte et marges du design system inchangées.
+Mesure identique en aperçu et en production. Tailles de texte et marges du design system inchangées.
 
 ## Contrôles techniques
 
@@ -18,7 +18,7 @@ Mesure sur l’aperçu. Version production : 6 600 px à 1440, 9 829 px à 390. 
 |---|---|
 | TypeScript, ESLint, build | Aucune erreur |
 | `node scripts/verifier-refonte.mjs --production` | 36 pages, 87 liens internes, 9 redirections : conforme |
-| Logos à confirmer dans la version production | Aucun |
+| Logos dans la version production | Les dix logos affichés, aucun logo non retenu |
 | Débordements à 375, 390, 768, 1024, 1440 et 1920 px | Aucun sur 19 pages |
 | Erreurs de console (services tiers bloqués pour le test) | Aucune |
 | Calculateur, exemple de référence | 15 688 € |
@@ -64,6 +64,8 @@ Depuis l’accueil, compter un clic de plus par le menu pour le courtier. `gener
 
 ## Comparaisons visuelles (`docs/captures/`)
 
+Depuis la décision du 1er janvier 2027, les logos s’affichent aussi en production : la colonne « Production » des images 2, 3 et 4 montre l’affichage de repli, celui d’un logo retiré.
+
 Accueil avant et après (1), logos aperçu et production sur ordinateur, mobile et catalogue (2, 3, 4), courtiers (5), ateliers (6), direction IA (7), dispositifs (8).
 
 ## Bandeau de cookies (à faire dans Axeptio)
@@ -77,7 +79,6 @@ Le réglage se fait dans admin.axeptio.eu et s’applique aussi au site en ligne
 
 ## À confirmer avant publication
 
-- Accords de marque, logo par logo (`docs/BRAND_ASSETS.md`).
 - Atelier : lieu, nombre de places, dates, relecture du programme.
 - Mots « former » et « formation » pour une prestation vendue : déclaration d’activité.
 - Textes « Ce que vous recevez » des pages intégration et direction IA : ils engagent AGS & Co.

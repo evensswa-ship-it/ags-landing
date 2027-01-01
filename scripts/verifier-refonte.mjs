@@ -21,6 +21,10 @@ await Promise.all(
   }),
 )
 
+// Logos du registre dont le statut interdit l’affichage en production.
+const registry = readFileSync(new URL('../src/data/marques.ts', import.meta.url), 'utf8')
+const hidden = [...registry.matchAll(/statut: '(?:a-confirmer|texte)'[^\n]*\n\s+logo: \{ src: '([^']+)'/g)].map((m) => m[1])
+
 const attr = (html, re) => html.match(re)?.[1]
 const seen = { title: new Map(), description: new Map() }
 const ids = new Map([...pages].map(([path, html]) => [path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]))
@@ -58,7 +62,7 @@ for (const [path, html] of pages) {
     const href = m[1].replaceAll('&amp;', '&')
     if (href.startsWith('/') || href.startsWith('#')) links.set(href.startsWith('#') ? path + href : href, path)
   }
-  if (production && html.includes('/marques/')) fail(`${path} : logo « à confirmer » servi en production`)
+  for (const src of production ? hidden : []) if (html.includes(src)) fail(`${path} : logo non affichable servi en production (${src})`)
 }
 
 await Promise.all(

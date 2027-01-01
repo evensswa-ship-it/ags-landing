@@ -4,13 +4,15 @@
  * personnels dans `certifications.ts` : six familles, jamais mélangées à l’écran.
  *
  * `statut` décide de l’affichage (components/ui/BrandLogo) :
- * - `autorise` : logo affiché partout ;
+ * - `autorise` : accord écrit reçu, logo affiché partout ;
+ * - `affiche` : logo affiché partout sur décision d’Evens (1er janvier 2027), sans accord écrit ;
+ *   si une marque demande son retrait, passer son statut à `texte` ;
  * - `a-confirmer` : logo visible en aperçu seulement, nom en texte en production ;
  * - `texte` : le logo exige un accord écrit ou ses règles sont inconnues, nom en texte partout.
  * Sources et citations : docs/BRAND_ASSETS.md.
  */
 export type MarqueCategorie = 'modeles' | 'agents' | 'travail' | 'commercial' | 'gestion' | 'dispositif'
-export type MarqueStatut = 'autorise' | 'a-confirmer' | 'texte'
+export type MarqueStatut = 'autorise' | 'affiche' | 'a-confirmer' | 'texte'
 /** `utilisee` : déjà employée par AGS & Co. `a-etudier` : envisageable selon le contexte du client. */
 export type MarqueUsage = 'utilisee' | 'a-etudier' | 'institution'
 
@@ -49,7 +51,7 @@ const ETAT: MarqueConditions = {
 
 export const marques = [
   {
-    id: 'claude', nom: 'Claude', categorie: 'modeles', usage: 'utilisee', url: 'https://claude.com', statut: 'a-confirmer', alt: 'Logo Claude',
+    id: 'claude', nom: 'Claude', categorie: 'modeles', usage: 'utilisee', url: 'https://claude.com', statut: 'affiche', alt: 'Logo Claude',
     logo: { src: '/marques/claude-symbole.svg', width: 256, height: 257, display: 24 },
     source: 'https://www.anthropic.com/legal/trademark-guidelines',
     conditions: {
@@ -59,7 +61,7 @@ export const marques = [
     }, verifie: LU,
   },
   {
-    id: 'chatgpt', nom: 'ChatGPT', categorie: 'modeles', usage: 'utilisee', url: 'https://chatgpt.com', statut: 'a-confirmer', alt: 'Logo ChatGPT',
+    id: 'chatgpt', nom: 'ChatGPT', categorie: 'modeles', usage: 'utilisee', url: 'https://chatgpt.com', statut: 'affiche', alt: 'Logo ChatGPT',
     logo: { src: '/marques/chatgpt-symbole.svg', width: 256, height: 260, display: 25 },
     source: 'https://openai.com/brand/',
     conditions: {
@@ -78,7 +80,7 @@ export const marques = [
     }, verifie: LU,
   },
   {
-    id: 'mistral', nom: 'Mistral AI', categorie: 'modeles', usage: 'utilisee', url: 'https://mistral.ai', statut: 'a-confirmer', alt: 'Logo Mistral AI',
+    id: 'mistral', nom: 'Mistral AI', categorie: 'modeles', usage: 'utilisee', url: 'https://mistral.ai', statut: 'affiche', alt: 'Logo Mistral AI',
     logo: { src: '/marques/mistral-symbole.svg', width: 21, height: 15, display: 20 },
     source: 'https://mistral.ai/brand/',
     conditions: {
@@ -97,7 +99,7 @@ export const marques = [
     }, verifie: LU,
   },
   {
-    id: 'dust', nom: 'Dust', categorie: 'agents', usage: 'utilisee', url: 'https://dust.tt', statut: 'a-confirmer', alt: 'Logo Dust',
+    id: 'dust', nom: 'Dust', categorie: 'agents', usage: 'utilisee', url: 'https://dust.tt', statut: 'affiche', alt: 'Logo Dust',
     logo: { src: '/marques/dust-symbole.svg', width: 48, height: 48, display: 23 },
     source: 'https://dust.tt/home/brand-resources',
     conditions: {
@@ -107,7 +109,7 @@ export const marques = [
     }, verifie: LU,
   },
   {
-    id: 'n8n', nom: 'n8n', categorie: 'agents', usage: 'utilisee', url: 'https://n8n.io', statut: 'a-confirmer', alt: 'Logo n8n',
+    id: 'n8n', nom: 'n8n', categorie: 'agents', usage: 'utilisee', url: 'https://n8n.io', statut: 'affiche', alt: 'Logo n8n',
     logo: { src: '/marques/n8n-symbole.svg', width: 75, height: 30, display: 13 },
     source: 'https://guidelines.n8n.design/logo',
     conditions: {
@@ -121,7 +123,7 @@ export const marques = [
     source: 'https://www.make.com', conditions: INCONNU, verifie: VERIFIE,
   },
   {
-    id: 'microsoft', nom: 'Microsoft', detail: 'Microsoft 365, Outlook, Teams, SharePoint', categorie: 'travail', usage: 'utilisee', url: 'https://www.microsoft.com', statut: 'a-confirmer', alt: 'Logo Microsoft',
+    id: 'microsoft', nom: 'Microsoft', detail: 'Microsoft 365, Outlook, Teams, SharePoint', categorie: 'travail', usage: 'utilisee', url: 'https://www.microsoft.com', statut: 'affiche', alt: 'Logo Microsoft',
     logo: { src: '/marques/microsoft-symbole.svg', width: 256, height: 256, display: 21 },
     source: 'https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks',
     conditions: {
@@ -131,7 +133,7 @@ export const marques = [
     }, verifie: LU,
   },
   {
-    id: 'google', nom: 'Google', detail: 'Workspace, Gmail, Drive, Sheets', categorie: 'travail', usage: 'utilisee', url: 'https://about.google', statut: 'a-confirmer', alt: 'Logo Google',
+    id: 'google', nom: 'Google', detail: 'Workspace, Gmail, Drive, Sheets', categorie: 'travail', usage: 'utilisee', url: 'https://about.google', statut: 'affiche', alt: 'Logo Google',
     logo: { src: '/marques/google-symbole.svg', width: 256, height: 262, display: 23 },
     source: 'https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/trademark-guidelines-for-proper-usage/',
     conditions: {
@@ -159,7 +161,7 @@ export const marques = [
     }, verifie: LU,
   },
   {
-    id: 'slack', nom: 'Slack', categorie: 'travail', usage: 'utilisee', url: 'https://slack.com', statut: 'a-confirmer', alt: 'Logo Slack',
+    id: 'slack', nom: 'Slack', categorie: 'travail', usage: 'utilisee', url: 'https://slack.com', statut: 'affiche', alt: 'Logo Slack',
     logo: { src: '/marques/slack-symbole.svg', width: 256, height: 256, display: 22 },
     source: 'https://slack.com/terms-of-service/slack-brand',
     conditions: {
@@ -173,7 +175,7 @@ export const marques = [
     source: 'https://www.notion.com', conditions: INCONNU, verifie: VERIFIE,
   },
   {
-    id: 'hubspot', nom: 'HubSpot', categorie: 'commercial', usage: 'utilisee', url: 'https://www.hubspot.fr', statut: 'a-confirmer', alt: 'Logo HubSpot',
+    id: 'hubspot', nom: 'HubSpot', categorie: 'commercial', usage: 'utilisee', url: 'https://www.hubspot.fr', statut: 'affiche', alt: 'Logo HubSpot',
     logo: { src: '/marques/hubspot-symbole.svg', width: 24, height: 24, display: 25 },
     source: 'https://legal.hubspot.com/tm-usage-guidelines',
     conditions: {
@@ -187,7 +189,7 @@ export const marques = [
     source: 'https://www.pipedrive.com', conditions: INCONNU, verifie: VERIFIE,
   },
   {
-    id: 'salesforce', nom: 'Salesforce', categorie: 'commercial', usage: 'a-etudier', url: 'https://www.salesforce.com', statut: 'a-confirmer', alt: 'Logo Salesforce',
+    id: 'salesforce', nom: 'Salesforce', categorie: 'commercial', usage: 'a-etudier', url: 'https://www.salesforce.com', statut: 'affiche', alt: 'Logo Salesforce',
     logo: { src: '/marques/salesforce-symbole.svg', width: 256, height: 180, display: 22 },
     source: 'https://www.salesforce.com/company/legal/tmcusageguidelines/',
     conditions: {
