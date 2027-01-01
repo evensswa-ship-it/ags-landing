@@ -8,13 +8,13 @@ export const hero = {
     'Identifiez les usages rentables, accompagnez vos équipes et déployez les bonnes solutions avec un interlocuteur unique.',
   primary: cta.services,
   secondary: cta.workshop,
-  /** Cadrée sur Evens seul, à sa demande (1er janvier 2027) : personne d’autre ne doit être reconnaissable. Garder le crédit. */
+  /** Cadrée sur Evens seul, à sa demande (1er janvier 2027) : personne d’autre ne doit être reconnaissable. Crédit « by-photographe » exigé par le photographe : ne pas le retirer. */
   photo: {
     src: '/photos/evens-evenement.webp',
     width: 464,
     height: 580,
     alt: 'Evens Augustin, fondateur d’AGS & Co, lors d’un événement professionnel.',
-    credit: 'Photo : Johann Boulanger',
+    credit: 'Photo : Yohann Boulanger · by-photographe',
   } satisfies PhotoData,
 }
 

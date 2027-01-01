@@ -121,7 +121,6 @@ Le réglage se fait dans admin.axeptio.eu et s’applique aussi au site en ligne
 
 ## À confirmer avant publication
 
-- Photos : accord de Johann Boulanger, recadrage sans signature compris, auteur de la photo au Rouen Normandie Rugby (`docs/PHOTOS.md`).
 - Vidéo retenue : lien YouTube (`docs/VIDEOS.md`), puis ajout de YouTube à la page Cookies.
 - Atelier : lieu, nombre de places, dates, relecture du programme.
 - Mots « former » et « formation » pour une prestation vendue : déclaration d’activité.

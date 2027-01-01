@@ -47,7 +47,7 @@ await Promise.all([
  (async()=>{const x=await open('/',{width:1280,height:900});try{ // réseaux, crédit photo, vidéo sans YouTube avant accord
    const yt=[];await x.c.route(/youtube|ytimg|googlevideo/,r=>{yt.push(r.request().url());return r.fulfill({status:200,contentType:'text/html',body:'ok'})})
    const t=await x.p.locator('main').innerText();const nets=await x.p.locator('footer a[target=_blank] img').count()
-   log(`${nets===4&&t.includes('Photo : Johann Boulanger')?'OK':'KO'}  Réseaux du footer (${nets}) et crédit photo`)
+   log(`${nets===4&&t.includes('Photo : Yohann Boulanger · by-photographe')?'OK':'KO'}  Réseaux du footer (${nets}) et crédit photo`)
    const play=x.p.getByRole('button',{name:/^Lire la vidéo/});if(!await play.count())log('--  Vidéo : aucune publiée, section masquée')
    else{await play.first().click();await settle(x.p);const before=yt.length;const ask=await x.p.getByRole('button',{name:'Accepter et lire'}).isVisible()
     await x.p.getByRole('button',{name:'Accepter et lire'}).click();await settle(x.p)

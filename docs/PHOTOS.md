@@ -4,8 +4,8 @@ Originaux intacts dans `brand/photos/evenements/`, versions du site dans `public
 
 | Photo | Emplacement | À confirmer avant publication |
 |---|---|---|
-| Evens, événement professionnel (cadré sur lui seul) | Hero de l’accueil (`hero.photo`, `src/data/home.ts`) | Accord de Johann Boulanger pour un usage commercial et pour ce recadrage, qui retire sa signature de l’image. |
-| Evens, rencontre du Rouen Normandie Rugby | `/a-propos` (`ecosystem.photo`, `src/data/home.ts`) | Auteur de la photo. Le logo du club est visible : ne pas parler de partenariat. |
+| Evens, événement professionnel (cadré sur lui seul) | Hero de l’accueil (`hero.photo`, `src/data/home.ts`) | Rien. Utilisation libre confirmée par Yohann Boulanger par e-mail, à condition de mentionner « by-photographe » sur chaque support. |
+| Evens, rencontre du Rouen Normandie Rugby | `/a-propos` (`ecosystem.photo`, `src/data/home.ts`) | Rien. Photo prise par Naomie. Le logo du club est visible : ne pas parler de partenariat. |
 
 - La photo d’origine montre aussi Naomie et d’autres personnes : ne pas la publier en entier (demande d’Evens, 1er janvier 2027). Le crédit du photographe reste écrit sous l’image.
 - Les portraits professionnels d’Evens et Naomie (`public/team/`) ne sont pas remplacés.
