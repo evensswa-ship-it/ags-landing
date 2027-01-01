@@ -8,7 +8,8 @@ Optimisation commerciale du 1er janvier 2027, branche `refonte-2027`. Tests en l
 |---|---|---|
 | Accueil à 1440 px, section Osez l’IA comprise | 6 615 px | 6 794 px |
 | Accueil à 390 px, section Osez l’IA comprise | 9 887 px | 10 416 px |
-| Lighthouse mobile, accueil (trois mesures) | 84, 86, 90 | 90, 90, 90 |
+| Lighthouse mobile, accueil (trois mesures) | 84, 86, 90 | 90, 90, 90 avec les photos ; 87, 74, 90 avec la section Osez l’IA (mesures prises pendant d’autres tâches) |
+| Lighthouse mobile, `/dispositifs-financements` | non mesuré | 85 |
 | Lighthouse mobile, `/a-propos` (quatre mesures) | non mesuré | 67, 73, 85, 89 |
 | Lighthouse mobile, `/ateliers-ia` | 88 | 89 |
 | Décalage de mise en page | | 0 |
